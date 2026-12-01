@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Startpaket · Bypassing statt Dementi</title>
+<meta name="theme-color" content="#1B2329">
+<!-- Startpaket für die Moderation, gleich gebaut wie das der Elections-Session (30.10.2026):
+     zwei grosse Links, sonst nur, was am Freitag nötig ist. Nur Dunkel, wie dort. -->
+<style>
+  @font-face{font-family:'Poppins';font-style:normal;font-weight:400;
+    src:url(../assets/fonts/poppins-400-latin.woff2) format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F;font-display:swap}
+  @font-face{font-family:'Poppins';font-style:normal;font-weight:400;
+    src:url(../assets/fonts/poppins-400-latin-ext.woff2) format('woff2');
+    unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
+  @font-face{font-family:'Poppins';font-style:normal;font-weight:800;
+    src:url(../assets/fonts/poppins-800-latin.woff2) format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F;font-display:swap}
+  @font-face{font-family:'Poppins';font-style:normal;font-weight:800;
+    src:url(../assets/fonts/poppins-800-latin-ext.woff2) format('woff2');
+    unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
+  :root{--blue:#435CC6;--green:#A8D272;--teal:#5EB9A9;--cream:#FDF2D0;--dark:#1B2329;--ink:#22313C;
+    --tile:rgba(255,255,255,.12);color-scheme:dark}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--dark)}
+  body{margin:0;background:var(--dark);color:#fff;font:400 17px/1.55 'Poppins',system-ui,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:56px 24px 88px;overflow-x:clip}
+  .eyebrow{font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+  h1{font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.08;margin:0 0 12px;max-width:22ch}
+  .sub{opacity:.85;max-width:66ch;margin:0}
+  b{font-weight:800}
+  a{color:var(--teal)}
+  .start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 12px;max-width:980px}
+  .big{display:flex;flex-direction:column;gap:6px;background:var(--blue);color:#fff;text-decoration:none;
+    border-radius:16px;padding:22px 24px;min-height:120px;justify-content:center}
+  .big b{font-size:24px;line-height:1.15}
+  .big span{font-size:15px;line-height:1.4;opacity:.92}
+  .big.alt{background:var(--tile);outline:2px solid var(--teal);outline-offset:-2px}
+  .big:hover{filter:brightness(1.08)}
+  .also{font-size:15px;opacity:.9;margin:0}
+  .also a{display:inline-block;padding:11px 2px;min-height:44px;font-weight:800}
+  details{max-width:980px;margin-top:28px;border-top:1px solid var(--tile);padding-top:4px}
+  summary{cursor:pointer;font-weight:800;color:var(--teal);min-height:44px;display:flex;align-items:center;
+    font-size:18px;gap:10px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"";width:9px;height:9px;border-right:3px solid var(--teal);border-bottom:3px solid var(--teal);
+    transform:rotate(-45deg);transition:transform .15s}
+  details[open] summary::before{transform:rotate(45deg)}
+  .time{margin:12px 0 0;max-width:80ch}
+  .kit{list-style:none;padding:0;margin:8px 0 0}
+  .kit li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;margin:0;
+    border-bottom:1px solid var(--tile)}
+  .what{min-width:0}
+  .what b{display:block}
+  .what span{display:block;opacity:.85;font-size:15px;line-height:1.4}
+  .lg{display:inline-flex;gap:6px;flex:none}
+  .lg a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;
+    border-radius:10px;background:var(--tile);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+  .lg a.one{background:var(--blue);padding:0 20px;font-size:15px}
+  @media (max-width:600px){
+    main{padding:36px 16px 64px}
+    .start{grid-template-columns:minmax(0,1fr)}
+    .big{min-height:96px;padding:18px 20px}
+    .big b{font-size:21px}
+    .kit li{flex-direction:column;align-items:stretch;gap:8px}
+    .lg{display:flex}
+    .lg a{flex:1 1 0}
+  }
+</style></head>
+<body><main>
+<p class="eyebrow">Democracy Matters</p>
+<h1>Session «Bypassing statt Dementi»: Startpaket</h1>
+<p class="sub">Freitag, 4. Dezember 2026, ab 15:00. Diese zwei Links reichen.</p>
+
+<div class="start">
+  <a class="big" href="https://dmatters.org/slides/bypassing.html?present=1" target="_blank" rel="noopener"><b>Folien starten</b><span>Öffnet die Folien im Präsentationsmodus, auf Deutsch.</span></a>
+  <a class="big alt" href="https://dmatters.org/?session=bypassing&amp;host=1" target="_blank" rel="noopener"><b>Spiel steuern</b><span>Das Live-Quiz auf dmatters.org: startet das Spiel, zeigt Fragen, Auflösung und Rangliste. Auf dem Laptop am Beamer öffnen.</span></a>
+</div>
+<p class="also">Folien in anderen Sprachen:
+  <a href="https://dmatters.org/slides/bypassing.html?lang=en&amp;present=1" target="_blank" rel="noopener" lang="en">English</a> ·
+  <a href="https://dmatters.org/slides/bypassing.html?lang=fr&amp;present=1" target="_blank" rel="noopener" lang="fr">Français</a> ·
+  <a href="https://dmatters.org/slides/bypassing.html?lang=it&amp;present=1" target="_blank" rel="noopener" lang="it">Italiano</a></p>
+
+<details>
+  <summary>Alle Unterlagen</summary>
+  <p class="time"><b>30 Minuten ab 15:00:</b> Einstieg 5 · Video 5 · Thema 7 · Diskussion 5 · Take-away 5, dann die Runde.</p>
+  <ul class="kit">
+    <li><span class="what"><b>Regie fürs Handy</b><span>Ablauf und was zu tun ist, Schritt für Schritt.</span></span><span class="lg"><a href="https://dmatters.org/content/regie-bypassing.html" target="_blank" rel="noopener" aria-label="Regie, Deutsch">DE</a><a href="https://dmatters.org/content/regie-bypassing.html?lang=en" target="_blank" rel="noopener" aria-label="Regie, Englisch">EN</a><a href="https://dmatters.org/content/regie-bypassing.html?lang=fr" target="_blank" rel="noopener" aria-label="Regie, Französisch">FR</a><a href="https://dmatters.org/content/regie-bypassing.html?lang=it" target="_blank" rel="noopener" aria-label="Regie, Italienisch">IT</a></span></li>
+    <li><span class="what"><b>Zettel A und B</b><span>Für das Live-Experiment. Auf A4 drucken und zuschneiden.</span></span><span class="lg"><a href="https://dmatters.org/slides/zettel-bypassing.pdf" target="_blank" rel="noopener" aria-label="Zettel als PDF, Deutsch">DE</a><a href="https://dmatters.org/slides/zettel-bypassing.en.pdf" target="_blank" rel="noopener" aria-label="Zettel als PDF, Englisch">EN</a><a href="https://dmatters.org/slides/zettel-bypassing.fr.pdf" target="_blank" rel="noopener" aria-label="Zettel als PDF, Französisch">FR</a><a href="https://dmatters.org/slides/zettel-bypassing.it.pdf" target="_blank" rel="noopener" aria-label="Zettel als PDF, Italienisch">IT</a></span></li>
+    <li><span class="what"><b>Folien als PDF</b><span>Dieselben Folien, fertig gerendert. Ersatz, falls der Browser streikt.</span></span><span class="lg"><a href="https://dmatters.org/slides/bypassing.pdf" target="_blank" rel="noopener" aria-label="Folien als PDF, Deutsch">DE</a><a href="https://dmatters.org/slides/bypassing.en.pdf" target="_blank" rel="noopener" aria-label="Folien als PDF, Englisch">EN</a><a href="https://dmatters.org/slides/bypassing.fr.pdf" target="_blank" rel="noopener" aria-label="Folien als PDF, Französisch">FR</a><a href="https://dmatters.org/slides/bypassing.it.pdf" target="_blank" rel="noopener" aria-label="Folien als PDF, Italienisch">IT</a></span></li>
+    <li><span class="what"><b>Teilnehmerseite</b><span>Was die Leute danach bekommen, mit Quelle.</span></span><span class="lg"><a class="one" href="https://dmatters.org/content/bypassing.html" target="_blank" rel="noopener" aria-label="Teilnehmerseite öffnen">Öffnen</a></span></li>
+  </ul>
+</details>
+</main></body></html>
