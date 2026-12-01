@@ -2948,7 +2948,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 30.11.2026 15:03"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 01.12.2026 17:50"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -2999,8 +2999,8 @@ const I18N = {
   removed:"You've been removed", removedSub:"The host removed you from this session.",
   noSession:"Unknown session", noSessionSub:"That session id is not in the registry.",
   loadFail:"Could not load the session data.",
-  hostNeedsDb:"Live mode needs Supabase",
-  hostNeedsDbSub:"The host view coordinates every phone through the database. Add the project URL and anon key to src/config.json, rebuild, and reload. Players can still use the solo mode in the meantime.",
+  hostNeedsDb:"Live mode not reachable right now",
+  hostNeedsDbSub:"The game carries on in solo mode: people scan the QR and each plays the questions on their own phone. Reload this page later to try live mode again.",
   myDM:"My DM", curriculum:"Curriculum",
   passportSub:"Your star passport — one star per session.",
   champion:"DM Champion", master:"DM Master",
@@ -3064,8 +3064,8 @@ const I18N = {
   removed:"Du wurdest entfernt", removedSub:"Der Host hat dich aus dieser Session entfernt.",
   noSession:"Unbekannte Session", noSessionSub:"Diese Session-ID steht nicht in der Registry.",
   loadFail:"Die Session-Daten konnten nicht geladen werden.",
-  hostNeedsDb:"Live-Modus braucht Supabase",
-  hostNeedsDbSub:"Die Host-Ansicht steuert alle Handys über die Datenbank. Projekt-URL und Anon-Key in src/config.json eintragen, neu bauen und neu laden. Solo-Modus funktioniert in der Zwischenzeit.",
+  hostNeedsDb:"Live-Modus gerade nicht erreichbar",
+  hostNeedsDbSub:"Das Spiel läuft im Solo-Modus weiter: QR scannen, jede Person spielt die Fragen auf dem eigenen Handy. Diese Seite später neu laden, um den Live-Modus nochmals zu versuchen.",
   myDM:"My DM", curriculum:"Curriculum",
   passportSub:"Dein Sterne-Pass — ein Stern pro Session.",
   champion:"DM Champion", master:"DM Master",
@@ -3133,8 +3133,8 @@ const I18N = {
   removedSub:"L'h\u00f4te t'a retir\u00e9 de cette session.",
   noSession:"Session inconnue", noSessionSub:"Cet identifiant de session n'est pas au registre.",
   loadFail:"Impossible de charger les donn\u00e9es de la session.",
-  hostNeedsDb:"Le mode direct n\u00e9cessite Supabase",
-  hostNeedsDbSub:"La vue h\u00f4te coordonne tous les t\u00e9l\u00e9phones via la base de donn\u00e9es. Ajoute l'URL du projet et la cl\u00e9 anon dans src/config.json, reconstruis, puis recharge. Le mode solo reste disponible entre-temps.",
+  hostNeedsDb:"Mode direct injoignable pour le moment",
+  hostNeedsDbSub:"Le jeu continue en mode solo : scanner le QR, chacun joue les questions sur son propre t\u00e9l\u00e9phone. Recharger cette page plus tard pour r\u00e9essayer le mode direct.",
   myDM:"My DM", curriculum:"Curriculum",
   passportSub:"Ton passeport d'\u00e9toiles \u2014 une \u00e9toile par session.",
   champion:"DM Champion", master:"DM Master",
@@ -3204,8 +3204,8 @@ const I18N = {
   removedSub:"La moderazione ti ha rimosso da questa sessione.",
   noSession:"Sessione sconosciuta", noSessionSub:"Questo ID di sessione non \u00e8 nel registro.",
   loadFail:"Impossibile caricare i dati della sessione.",
-  hostNeedsDb:"La modalit\u00e0 dal vivo richiede Supabase",
-  hostNeedsDbSub:"La vista beamer coordina tutti i telefoni attraverso il database. Inserisci l'URL del progetto e la chiave anon in src/config.json, ricostruisci e ricarica. Nel frattempo resta disponibile la modalit\u00e0 solo.",
+  hostNeedsDb:"Modalit\u00e0 dal vivo non raggiungibile al momento",
+  hostNeedsDbSub:"Il gioco continua in modalit\u00e0 solo: scansionare il QR, ognuno gioca le domande sul proprio telefono. Ricaricare questa pagina pi\u00f9 tardi per riprovare la modalit\u00e0 dal vivo.",
   myDM:"My DM", curriculum:"Curriculum",
   passportSub:"Il tuo passaporto delle stelle \u2014 una stella per sessione.",
   champion:"DM Champion", master:"DM Master",
@@ -3477,7 +3477,11 @@ async function boot(){
     document.body.classList.add("host");
     order = pack.questions.map((q,i)=>seededOrder(q, i, L(q.o).length));
     const st = await fetchState();
-    if(st===null) return fail("hostNeedsDb");
+    if(st===null){
+      /* The technical hint stays in the console; the beamer shows plain words. */
+      console.warn("dm-quiz: live mode unavailable. The database did not answer, or src/config.json has no Supabase URL/anon key (rebuild after adding them). Phones fall back to solo mode.");
+      return fail("hostNeedsDb");
+    }
     LIVE = true;
     liveState = st[0] || null;
     /* A sitting is a thing you rejoin, not something a reload destroys.
