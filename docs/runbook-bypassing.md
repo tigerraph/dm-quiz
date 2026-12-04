@@ -1,6 +1,6 @@
 # Runbook — Bypassing statt Dementi (Sprint 30' + Runde)
 
-Moderationsleitfaden für das Special Topic im 5/10/5/5-Format, danach die Runde.
+Moderationsleitfaden für das Special Topic in 30 Minuten (Einstieg 5, Video 5, Thema 9, Diskussion 3, Take-away 5), danach die Runde.
 Pillar: **Communication & Social Media**.
 Folien: [`slides/bypassing.pdf`](../slides/bypassing.pdf) ·
 Teilnehmerseite: [`content/bypassing.html`](../content/bypassing.html) ·
@@ -37,8 +37,8 @@ auf PubMed Central.
 | — | Ankommen | 1 DM-Hauptfolie | Pillar zeigen: heute gibt es den **Communication-Stern**. Zwei Slots: Sprint (30′), dann die Runde. |
 | 15:00 (5′) | **Einstieg** | 3 QR | «Handy raus.» QR scannen, Beamer-Ansicht per Klick öffnen, 3 Fragen spielen. Erklärungen zeigt die App — nicht doppelt erklären. |
 | 15:05 (5′) | **Video** | 4 Video, 5 Kurzfassung | Reel von Mini Philosophy (Facebook, 1:29, Englisch mit Untertiteln) über das offizielle Embed abspielen; blockiert → QR oder Link auf der Folie. Dann «Bypassing in vier Sätzen». Achtung: Das Video sagt «don't fact check» — die Studie sagt das nicht; die Fussnote auf Folie 5 hält das fest. |
-| 15:10 (7′) | **Thema** | 6 Rollen, 7 Runde, 8 Spielen, 9 Auswertung | **Übung 1, das Rollenspiel.** Folie 6 erklärt die drei Rollen. Folie 7 erklärt eine Runde und zeigt, wer wann welche Rolle spielt. Auf Folie 8 spielen die Dreiergruppen drei Runden zu je 2 Minuten. Der Timer ist auf der Folie. Danach kommt die Auswertung auf Folie 9. |
-| 15:17 (5′) | **Diskussion** | 10 Grenze, 11 Offene Runde | Zuerst die Folie «Fair oder Ausweichen?»: Du erklärst die zwei Grenzfälle, das dauert etwa eine Minute. Es gibt keinen Auftrag an den Raum. Danach kommt **Übung 2, die offene Runde.** Die drei Fragen auf der Folie sind Anstösse. |
+| 15:10 (9′) | **Thema** | 6 Rollen, 7 Runde, 8 Spielen, 9 Auswertung | **Übung 1, das Rollenspiel.** Folie 6 erklärt die drei Rollen. Folie 7 erklärt eine Runde und zeigt, wer wann welche Rolle spielt. Auf Folie 8 spielen die Dreiergruppen drei Runden zu je 2 Minuten. Der Timer ist auf der Folie. Danach kommt die Auswertung auf Folie 9. |
+| 15:19 (3′) | **Diskussion** | 10 Grenze, 11 Offene Runde | Zuerst die Folie «Fair oder Ausweichen?»: Du erklärst die zwei Grenzfälle, das dauert etwa eine Minute. Es gibt keinen Auftrag an den Raum. Danach kommt **Übung 2, die offene Runde.** Sie dauert 2 Minuten. Die drei Fragen auf der Folie sind Anstösse. |
 | 15:22 (5′) | **Take-away** | 12 Kit | Kit laut lesen lassen. Bottom Line auf die Master Checklist, Communication-Stern ★ vergeben. Nie streichen. Danach Puffer. |
 | danach | **Die Runde** | 13 | Nur die Titelfolie. Einstiegsfrage, falls es stockt: «Wann hast du zuletzt versucht, jemanden zu korrigieren? Wie wäre es mit Bypassing gelaufen?» |
 | Schluss | Abspann | 14 | Merci-Folie: QR auf die Teilnehmerseite (Folien, Quiz, Stern). |
@@ -50,9 +50,11 @@ Die Übungsfolien (6, 7, 8 und 11) folgen dem DM-Template: eine Zeile Stichworte
 dem Titel und unten links die grosse Minutenzahl. Die ganzen Sätze stehen darunter,
 das Wichtigste ist unterstrichen oder fett.
 
-**Achtung Zeit:** Das Rollenspiel braucht mit Erklären, drei Runden und Auswertung
-eher 9 als 7 Minuten. Hole die Zeit in der offenen Runde oder im Puffer nach dem
-Take-away. Das Take-away wird nie gekürzt.
+**Die Zeit (Entscheid vom 04.12.2026):** Das Rollenspiel hat 9 Minuten: etwa 1 Minute
+erklären, drei Runden zu je 2 Minuten und 2 Minuten Auswertung. Die 2 zusätzlichen
+Minuten kommen aus der Diskussion. Sie hat darum 3 Minuten: 1 Minute für die zwei
+Grenzfälle und 2 Minuten offene Runde. Der Sprint bleibt bei 30 Minuten. Reicht die
+offene Runde nicht, geht das Gespräch nach dem Take-away in «Die Runde» weiter.
 
 ## Was jede Folie soll
 
@@ -120,7 +122,7 @@ eigene Test des Raums: Funktioniert es, wenn mir die Sache wichtig ist? Der Raum
 zu klein für einen Beweis. Kommt es «falsch» heraus, ist das die Überleitung: Im
 Paper brauchte es Hunderte von Personen, um den kleinen Unterschied sicher zu sehen.
 
-## Die Grenzfälle und die offene Runde (~Minute 17)
+## Die Grenzfälle und die offene Runde (~Minute 19)
 
 Die Folie «Fair oder Ausweichen?» (Folie 10) eröffnet den Diskussionsblock. Sie ist
 reine Information, du führst in etwa einer Minute durch. Es gibt keinen Auftrag an den
