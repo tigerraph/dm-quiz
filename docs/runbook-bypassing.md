@@ -23,8 +23,10 @@ auf PubMed Central.
       `?session=bypassing&host=1`
 - [ ] **Rollenspiel**: Es braucht kein Papier. Alles steht auf den Folien 6 bis 8.
       Lies diese drei Folien vorher einmal durch.
-      Option: Mit `?qr=1` in der Folien-Adresse zeigt Folie 6 drei QR-Codes. Dann öffnet
-      jede Person ihre Rolle auf dem Handy ([`content/rolle-bypassing.html`](../content/rolle-bypassing.html)).
+      Folie 6 zeigt drei QR-Codes, einen pro Rolle. Damit öffnet jede Person ihre
+      Rolle auf dem Handy ([`content/rolle-bypassing.html`](../content/rolle-bypassing.html)).
+      Scanne einen davon vorher einmal selbst. Ohne Handys geht es auch: Die Folien
+      tragen alles. Mit `?qr=0` in der Folien-Adresse verschwinden die Codes.
 - [ ] Post-its + Stifte bereit (für die Bottom Line / Master Checklist)
 - [ ] Master Checklist und Sterne-Tafel dabei (Communication-Stern ★ wird heute vergeben)
 
@@ -44,6 +46,9 @@ auf PubMed Central.
 Die Session hat genau zwei Übungen: das Rollenspiel und die offene Runde (Entscheid vom
 04.12.2026). Auf allen anderen Folien schaut, liest oder hört der Raum zu. Jede Folie
 trägt oben einen Reiter, der in einem ganzen Satz sagt, was der Raum gerade tut.
+Die Übungsfolien (6, 7, 8 und 11) folgen dem DM-Template: eine Zeile Stichworte unter
+dem Titel und unten links die grosse Minutenzahl. Die ganzen Sätze stehen darunter,
+das Wichtigste ist unterstrichen oder fett.
 
 **Achtung Zeit:** Das Rollenspiel braucht mit Erklären, drei Runden und Auswertung
 eher 9 als 7 Minuten. Hole die Zeit in der offenen Runde oder im Puffer nach dem

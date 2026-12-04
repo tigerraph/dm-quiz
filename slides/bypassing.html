@@ -196,36 +196,59 @@
   .rp{list-style:none;padding:0;margin-top:18px;font-size:22px;line-height:1.36;display:grid;gap:6px}
   .foot ~ .rp,.rp.narrow{max-width:930px}
   html:not([lang=de]) h1.rh1{font-size:40px !important}
-  .goal{font-size:23px;line-height:1.35;color:var(--cream);margin-bottom:16px;max-width:1104px}
+  .goal{font-size:23px;line-height:1.35;color:var(--cream);margin-bottom:14px}
   .rp li{margin:0}
   .rlab{font-weight:800;font-size:22px}
+  /* Übungsfolien im DM-Template (Rafa, 04.12.2026): grosse Minutenzahl unten links, darüber eine
+     Zeile Stichworte, darunter ganze Sätze. Betonung mit Unterstreichen und Fett, dazu eine
+     handgeschriebene Randnotiz. Alles in den DM-Farben. */
+  .kw{font-weight:800;font-size:32px;line-height:1.25;margin-bottom:10px}
+  u{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:.13em;text-underline-offset:.17em}
+  .bg-cream u,.bg-green u{text-decoration-color:var(--blue)}
+  .hand{font-family:'Bradley Hand','Segoe Print','Ink Free','Comic Sans MS',cursive;font-weight:700;font-size:29px;
+    line-height:1.15;color:var(--green);transform:rotate(-3deg);display:flex;align-items:flex-end;gap:8px;max-width:520px}
+  .bg-cream .hand{color:var(--blue)}
+  .hand .arw{width:44px;height:30px;flex:none;transform:scaleX(-1) rotate(8deg)}
+  .foot.tpl{align-items:flex-end}
+  .rcols{display:flex;gap:36px;align-items:flex-start}
+  .rmain{flex:1;min-width:0}
+  .rside{flex:none;width:136px;text-align:center;margin-top:-22px}
+  .rcols.noqr .rside{display:none}
+  .rcap{font-weight:800;font-size:20px;line-height:1.2;margin-bottom:8px;color:var(--cream)}
+  .rq{background:#fff;color:var(--ink);border-radius:10px;padding:6px 8px 8px;margin-bottom:9px;display:flex;align-items:center;gap:6px;justify-content:center}
+  .rq b{font-size:24px;width:20px}
+  .rq .rqr{float:none;margin:0;padding:0;line-height:0}
+  .rolelist{list-style:none;padding:0;display:grid;gap:10px;font-size:21px;line-height:1.36}
+  .rolelist li{display:grid;grid-template-columns:50px 1fr;gap:10px;margin:0;align-items:start}
+  .rolelist .ch{font-size:26px;padding:1px 0;text-align:center;border-radius:8px;margin-top:1px}
   /* Rollenspiel: eine Runde in fünf Schritten, Rollentabelle, Beispiel-Behauptungen (Texte aus content/rollenspiel-bypassing.js) */
   .em{font-family:system-ui;font-weight:400}
   .beats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-  .beat{position:relative;border-radius:14px;padding:14px 14px 16px;background:rgba(255,255,255,.12);text-align:center}
+  .beat{position:relative;border-radius:14px;padding:8px 12px 10px;background:rgba(255,255,255,.12);text-align:center}
   .beat.c{background:var(--cream);color:var(--ink)}
   .beat.f{background:none;outline:3px solid rgba(255,255,255,.55);outline-offset:-3px}
   .beat .n{position:absolute;left:12px;top:6px;font-weight:800;font-size:22px;opacity:.75}
-  .beat .em{display:block;font-size:38px;line-height:1.15}
+  .beat .em{display:block;font-size:28px;line-height:1.15}
+  .fq7{font-size:22px;line-height:1.35;margin-top:10px}
   .beat .w{font-weight:800;font-size:21px;line-height:1.25;margin-top:4px}
   .beat .x{font-size:20px;line-height:1.3;margin-top:4px}
-  .rotrow{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:18px;align-items:center}
-  table.rot{border-collapse:collapse;width:100%;font-size:21px}
-  table.rot th{font-weight:800;font-size:20px;line-height:1.2;text-align:left;padding:4px 10px 6px;vertical-align:bottom}
-  table.rot td{padding:8px 10px;border-top:1px solid rgba(255,255,255,.2);white-space:nowrap}
+  .rotrow{display:grid;grid-template-columns:1.8fr 1fr;gap:22px;margin-top:8px;align-items:start}
+  table.rot{border-collapse:collapse;width:100%;font-size:20px}
+  table.rot th{font-weight:800;font-size:20px;line-height:1.2;text-align:left;padding:4px 8px 6px;vertical-align:bottom;white-space:nowrap}
+  table.rot td{padding:4px 10px;border-top:1px solid rgba(255,255,255,.2);white-space:nowrap}
   table.rot td:first-child{font-weight:800}
   .ch{display:inline-block;font-weight:800;border-radius:6px;padding:0 9px;background:var(--cream);color:var(--ink);font-size:20px}
-  .rotside{display:grid;gap:12px;font-size:20px;line-height:1.38}
-  .rotside div{display:grid;grid-template-columns:40px 1fr;gap:6px}
+  .rotside{display:grid;gap:8px;font-size:20px;line-height:1.32;margin-top:4px}
+  .rotside > div:not(.hand){display:grid;grid-template-columns:40px 1fr;gap:6px}
   .rotside .em{font-size:26px;line-height:1.1}
-  .exg{display:grid;grid-template-columns:36px 1fr 1.35fr;gap:10px 14px;align-items:stretch}
-  .exg .hd{font-weight:800;font-size:20px;letter-spacing:.04em;color:var(--teal);align-self:end}
+  .exg{display:grid;grid-template-columns:36px 1fr 1.35fr;gap:8px 14px;align-items:stretch}
+  .exg .hd{font-weight:800;font-size:20px;line-height:1.25;color:var(--teal);align-self:end}
   .bg-blue .exg .hd{color:var(--cream)}
   .exg .no{font-weight:800;font-size:26px;opacity:.7;align-self:center}
-  .exg .cl,.exg .by{border-radius:10px;padding:11px 16px;font-weight:800;font-size:21px;line-height:1.3;display:flex;align-items:center}
+  .exg .cl,.exg .by{border-radius:10px;padding:8px 16px;font-weight:800;font-size:20px;line-height:1.28;display:flex;align-items:center}
   .exg .cl{background:var(--cream);color:var(--ink)}
   .exg .by{background:#fff;color:var(--ink);border-left:8px solid var(--green)}
-  .exnote{font-size:20px;line-height:1.42;margin-top:14px;max-width:1104px}
+  .exnote{font-size:21px;line-height:1.38;margin-top:12px;max-width:1104px}
   .bg-blue .ontimer .tval{color:#fff}
   .bg-blue .tgo{border-color:#fff;color:#fff}
   .res.big > div{padding:22px 26px}
@@ -385,35 +408,48 @@
   <div class="foot"><div class="wordmark" style="font-size:17px" data-i18n="sb.foot">Das Video sagt «nicht faktenchecken» — die Studie nicht: Ein ausführlicher Faktencheck bleibt stark.</div></div>
 </section>
 
-<!-- 6 · Thema: Rollenspiel = Übung 1 (Rafa, 04.12.2026: ersetzt das Zettel-Experiment). Texte: content/rollenspiel-bypassing.js -->
+<!-- 6 · Übung 1, das Rollenspiel: Ziel und die drei Rollen. Rollen-QR standardmässig an (?qr=0 blendet sie aus). -->
 <section class="slide bg-blue">
   <div class="do" data-i18n="do6"><span class="ex">ÜBUNG 1</span><span>👥 Bildet Gruppen zu dritt.</span><span>🔁 Ihr spielt drei Runden zu je 2 Minuten.</span></div>
-  <div class="kicker" data-i18n="r.kick">2 — THEMA · ROLLENSPIEL</div>
-  <h1 class="rh1" style="font-size:44px;margin-bottom:8px" data-i18n="r.h1">Dementi oder Bypassing? Probiert es aus.</h1>
-  <div class="goal" data-i18n="r.goal"><b>Ziel:</b> Ihr erlebt beide Antworten, einmal als Person, die etwas glaubt, und einmal als Person, die antwortet.</div>
-  <div class="trio roles">
-    <div class="postit" style="transform:rotate(-1deg)"><div class="rqr" id="qr-ra"></div><span class="lbl" data-i18n="r.aL">A <i>💬</i> GLAUBT AN ETWAS</span><span data-i18n="r.aT">A sagt eine Behauptung, die A für wahr hält und die man überprüfen kann. A sagt sie nur einmal.</span></div>
-    <div class="postit" style="transform:rotate(.8deg)"><div class="rqr" id="qr-rb"></div><span class="lbl" data-i18n="r.bL">B <i>🙅</i> WIDERSPRICHT</span><span data-i18n="r.bT">B sagt nur: «Das stimmt nicht.» B erklärt nichts.</span></div>
-    <div class="postit" style="transform:rotate(-.5deg)"><div class="rqr" id="qr-rc"></div><span class="lbl" data-i18n="r.cL">C <i>↪️</i> UMGEHT DEN WIDERSPRUCH</span><span data-i18n="r.cT">C nimmt A zuerst ernst. Dann sagt C eine wahre Tatsache, die in die andere Richtung zeigt. C wiederholt die Behauptung von A nicht und erwähnt sie auch nicht. C erfindet nichts.</span></div>
+  <div class="kicker" data-i18n="r.kick">2 — THEMA · ÜBUNG 1 · ROLLENSPIEL</div>
+  <div class="rcols" id="rcols">
+    <div class="rmain">
+      <h1 style="font-size:64px;margin-bottom:10px" data-i18n="r.h1">Dementi oder Bypassing?</h1>
+      <div class="kw" data-i18n="r.kw">Drei Personen. Drei Rollen. Drei Runden.</div>
+      <div class="goal" data-i18n="r.goal"><b>Ziel:</b> Ihr erlebt <u>beide Antworten</u>, einmal als Person, die etwas glaubt, und einmal als Person, die antwortet.</div>
+      <ul class="rolelist">
+        <li><span class="ch">A</span><span data-i18n="r.a"><b>glaubt an etwas.</b> A sagt eine Behauptung, die A für wahr hält. A sagt sie <u>nur einmal</u>.</span></li>
+        <li><span class="ch">B</span><span data-i18n="r.b"><b>widerspricht.</b> B sagt nur: <b>«Das stimmt nicht.»</b> B erklärt nichts.</span></li>
+        <li><span class="ch">C</span><span data-i18n="r.c"><b>umgeht den Widerspruch.</b> C nimmt A zuerst ernst. Dann sagt C <u>eine wahre Tatsache</u>, die in die andere Richtung zeigt. C wiederholt die Behauptung von A <u>nicht</u> und erwähnt sie auch nicht. C erfindet nichts.</span></li>
+      </ul>
+    </div>
+    <div class="rside">
+      <div class="rcap" data-i18n="r.qr">Deine Rolle aufs Handy</div>
+      <div class="rq"><b>A</b><div class="rqr" id="qr-ra"></div></div>
+      <div class="rq"><b>B</b><div class="rqr" id="qr-rb"></div></div>
+      <div class="rq"><b>C</b><div class="rqr" id="qr-rc"></div></div>
+    </div>
   </div>
-  <ul class="rp">
-    <li data-i18n="r.fq">✋ Nach jeder Antwort zeigt A 1 bis 5 Finger: «Wie stark wollte ich meine Meinung gerade verteidigen?»</li>
-    <li data-i18n="r.rot">🔁 Nach jeder Runde wechselt ihr die Rolle. So spielt jede Person jede Rolle einmal.</li>
-  </ul>
+  <div class="foot tpl">
+    <div class="metric"><div class="label" data-i18n="t.zeit">Zeit</div><div class="value">7m</div></div>
+    <div class="hand"><svg class="arw" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 24 C 12 6, 26 4, 38 12 M38 12 l-9 -1 M38 12 l-3 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="r.note">Die jüngste Person beginnt als A.</span></div>
+  </div>
 </section>
 
 <!-- 7 · Rollenspiel: eine Runde und wer wann welche Rolle spielt -->
 <section class="slide bg-dark">
   <div class="do" data-rp="sDo7"></div>
   <div class="kicker" data-rp="sK7"></div>
-  <h1 style="font-size:44px;margin-bottom:14px" data-rp="hRoundT"></h1>
+  <h1 style="font-size:50px;margin-bottom:6px" data-rp="hRoundT"></h1>
+  <div class="kw" data-rp="kw7"></div>
   <div class="beats">
-    <div class="beat c"><span class="n">1</span><span class="em">💬</span><div class="w" data-rp="bA"></div><div class="x" data-rp="bAt"></div></div>
-    <div class="beat"><span class="n">2</span><span class="em">🗣️</span><div class="w" data-rp="bR1"></div><div class="x" data-rp="bR1t"></div></div>
+    <div class="beat c"><span class="n">1</span><span class="em">💬</span><div class="w" data-rp="bA"></div></div>
+    <div class="beat"><span class="n">2</span><span class="em">🗣️</span><div class="w" data-rp="bR1"></div></div>
     <div class="beat f"><span class="n">3</span><span class="em">✋</span><div class="w" data-rp="bF"></div></div>
-    <div class="beat"><span class="n">4</span><span class="em">🗣️</span><div class="w" data-rp="bR2"></div><div class="x" data-rp="bR2t"></div></div>
+    <div class="beat"><span class="n">4</span><span class="em">🗣️</span><div class="w" data-rp="bR2"></div></div>
     <div class="beat f"><span class="n">5</span><span class="em">✋</span><div class="w" data-rp="bF2"></div></div>
   </div>
+  <div class="fq7" data-rp="fq7"></div>
   <div class="rotrow">
     <table class="rot">
       <tr><th data-rp="thR"></th><th><span class="ch">A</span> <span data-rp="thA"></span></th><th><span class="ch">B</span> <span data-rp="thB"></span></th><th><span class="ch">C</span> <span data-rp="thC"></span></th><th data-rp="thF"></th></tr>
@@ -424,7 +460,11 @@
     <div class="rotside">
       <div><span class="em">🎂</span><span data-rp="st1"></span></div>
       <div><span class="em">👀</span><span data-rp="st2"></span></div>
+      <div class="hand" style="display:flex;margin-top:6px;font-size:27px"><svg class="arw" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 24 C 12 6, 26 4, 38 12 M38 12 l-9 -1 M38 12 l-3 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-rp="n7"></span></div>
     </div>
+  </div>
+  <div class="foot tpl">
+    <div class="metric"><div class="label" data-rp="m7"></div><div class="value">2m</div></div>
   </div>
 </section>
 
@@ -432,7 +472,9 @@
 <section class="slide bg-blue">
   <div class="do" data-rp="sDo8"></div>
   <div class="kicker" data-rp="sK8"></div>
-  <h1 style="font-size:38px;line-height:1.15;margin-bottom:14px" data-rp="hEx"></h1>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px"><h1 style="font-size:56px;margin-bottom:8px" data-rp="h8"></h1>
+    <div class="hand" style="margin-bottom:14px"><svg class="arw" style="transform:rotate(100deg)" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 24 C 12 6, 26 4, 38 12 M38 12 l-9 -1 M38 12 l-3 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-rp="n8"></span></div></div>
+  <div class="kw" data-rp="kw8"></div>
   <div class="exg">
     <span></span><span class="hd" data-rp="exA"></span><span class="hd" data-rp="exC"></span>
     <span class="no">1</span><div class="cl" data-rp="t1"></div><div class="by" data-rp="c1"></div>
@@ -440,10 +482,10 @@
     <span class="no">3</span><div class="cl" data-rp="t3"></div><div class="by" data-rp="c3"></div>
   </div>
   <div class="exnote" data-rp="exB"></div>
-  <div class="foot">
+  <div class="foot tpl">
+    <div class="metric"><div class="label" data-i18n="t.zeit">Zeit</div><div class="value">3 × 2m</div></div>
     <div class="ontimer"><span class="rlab" data-i18n="r.round">Runde <b id="t1n">1</b> von 3</span><span id="t1" class="tval">2:00</span>
       <button id="t1go" class="tgo" data-i18n="t.start">▶ Timer starten</button></div>
-    <div class="metric"><div class="label" data-i18n="t.zeit">Zeit</div><div class="value">7m</div></div>
   </div>
 </section>
 
@@ -477,20 +519,22 @@
   <div class="postit" style="margin-top:26px;max-width:1040px;font-size:25px;line-height:1.4;padding:20px 28px;transform:rotate(-1deg)" data-i18n="s7.punch">Bypassing ergänzt eine <b>falsche</b> Behauptung mit einer <b>wahren</b>. Spin lässt eine berechtigte Sorge verschwinden.</div>
 </section>
 
-<!-- 9 · Offene Diskussion (Rafa: keine strukturierte Übung) -->
+<!-- 11 · Übung 2: offene Diskussion (keine strukturierte Übung). DM-Template: Stichworte, grosse Minutenzahl. -->
 <section class="slide bg-cream">
   <div class="do" data-i18n="do9"><span class="ex">ÜBUNG 2</span><span>💬 Wir diskutieren offen im ganzen Raum. Sagt, was ihr denkt.</span></div>
-  <div class="kicker" data-i18n="s6.kick">3 — OFFENE DISKUSSION</div>
-  <h1 style="color:var(--ink);font-size:60px;margin-bottom:22px" data-i18n="s6.h1">Was meint ihr?</h1>
-  <ul class="steps" style="color:var(--ink);font-size:30px;list-style:none;padding:0;display:grid;gap:16px">
-    <li data-i18n="s6.m1">💬 Wo habt ihr erlebt, dass ein Dementi nach hinten losging?</li>
-    <li data-i18n="s6.m2">💬 Wann würde sich Bypassing manipulativ anfühlen?</li>
-    <li data-i18n="s6.m3">💬 Würdet ihr es nutzen — und wo nicht?</li>
+  <div class="kicker" data-i18n="s6.kick">3 — DISKUSSION · ÜBUNG 2</div>
+  <h1 style="color:var(--ink);font-size:64px;margin-bottom:10px" data-i18n="s6.h1">Was meint ihr?</h1>
+  <div class="kw" style="color:var(--ink)" data-i18n="s6.kw">Keine Aufgabe. Einfach reden.</div>
+  <ul class="steps" style="color:var(--ink);font-size:29px;list-style:none;padding:0;display:grid;gap:14px;margin-top:14px">
+    <li data-i18n="s6.m1">💬 Wo habt ihr erlebt, dass ein Dementi <u>nach hinten losging</u>?</li>
+    <li data-i18n="s6.m2">💬 Wann würde sich Bypassing <u>manipulativ</u> anfühlen?</li>
+    <li data-i18n="s6.m3">💬 Würdet ihr es nutzen? Und <u>wo nicht</u>?</li>
   </ul>
-  <div class="foot">
+  <div class="hand" style="margin:16px 0 0 60px"><svg class="arw" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 24 C 12 6, 26 4, 38 12 M38 12 l-9 -1 M38 12 l-3 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="s6.note">Ihr braucht nicht alle drei Fragen.</span></div>
+  <div class="foot tpl">
+    <div class="metric" style="color:var(--ink)"><div class="label" data-i18n="t.zeit">Zeit</div><div class="value">4m</div></div>
     <div class="ontimer"><span id="t2" class="tval">4:00</span>
       <button id="t2go" class="tgo" data-i18n="t.start">▶ Timer starten</button></div>
-    <div class="metric"><div class="label" data-i18n="t.zeit">Zeit</div><div class="value">5m</div></div>
   </div>
 </section>
 
@@ -577,7 +621,21 @@
 
   var T = {
   en: {
-    'r.goal':'<b>Goal:</b> You experience both answers, once as the person who believes something and once as the person who answers.',
+    'r.kick':'2 — TOPIC · EXERCISE 1 · ROLEPLAY',
+    'r.h1':'Denial or bypassing?',
+    'r.kw':'Three people. Three roles. Three rounds.',
+    'r.goal':'<b>Goal:</b> You experience <u>both answers</u>, once as the person who believes something and once as the person who answers.',
+    'r.a':'<b>believes something.</b> A states a claim that A holds to be true. A says it <u>only once</u>.',
+    'r.b':'<b>contradicts.</b> B only says: <b>“That’s not true.”</b> B explains nothing.',
+    'r.c':'<b>bypasses the contradiction.</b> C takes A seriously first. Then C states <u>one true fact</u> that points the other way. C does <u>not</u> repeat A’s claim and does not mention it either. C makes nothing up.',
+    'r.note':'The youngest person starts as A.',
+    'r.qr':'Your role on your phone',
+    's6.kick':'3 — DISCUSSION · EXERCISE 2',
+    's6.kw':'No task. Just talk.',
+    's6.m1':'💬 Where have you seen a denial <u>backfire</u>?',
+    's6.m2':'💬 When would bypassing feel <u>manipulative</u>?',
+    's6.m3':'💬 Would you use it? And <u>where not</u>?',
+    's6.note':'You don’t need all three questions.',
     'do1':'<span>👋 Come in and take a seat.</span><span>⭐ Today you can earn the Communication star.</span>',
     'do2':'<span>👂 Listen: this is how the next 30 minutes will go.</span>',
     'do3':'<span>📱 Scan the QR code and enter your name.</span><span>🎮 Then everyone plays three questions together.</span>',
@@ -590,16 +648,6 @@
     'do11':'<span>💬 The round starts now. The conversation is open.</span>',
     'do12':'<span>📱 Scan the QR code. Everything is there to look at again.</span>',
     'do13':'<span>🎤 This slide is only for the moderator.</span>',
-    'r.kick':'2 — TOPIC · ROLEPLAY',
-    'r.h1':'Denial or bypassing? Try it yourselves.',
-    'r.aL':'A <i>💬</i> BELIEVES SOMETHING',
-    'r.aT':'A states a claim that A holds to be true and that can be checked. A says it only once.',
-    'r.bL':'B <i>🙅</i> CONTRADICTS',
-    'r.bT':'B only says: “That’s not true.” B explains nothing.',
-    'r.cL':'C <i>↪️</i> BYPASSES THE CONTRADICTION',
-    'r.cT':'C takes A seriously first. Then C states a true fact that points the other way. C does not repeat A’s claim and does not mention it either. C makes nothing up.',
-    'r.fq':'✋ After each answer, A shows 1 to 5 fingers: “How strongly did I just want to defend my view?”',
-    'r.rot':'🔁 After each round you switch roles. That way everyone plays every role once.',
     'r.round':'Round <b id="t1n">1</b> of 3',
     'd.kick':'2 — TOPIC · DEBRIEF',
     'd.h1':'What did you notice?',
@@ -627,7 +675,7 @@
     'ag.1':'Warm-up','ag.v':'Video','ag.2':'Topic','ag.3':'Discussion','ag.4':'Take-away',
     'sv.kick':'2 — VIDEO','sv.ph':'▶ Video on Facebook — QR code or link on the right','sv.h1':'What is bypassing?','sv.lede':'Mini Philosophy explains the technique in 90 seconds — in English, with subtitles.','sv.fb':'Video not playing? Scan the QR or open the link:','sv.foot':'Video: Mini Philosophy, “The Bypassing Technique” (Facebook, 1:29)',
     'sb.kick':'2 — VIDEO · THE SHORT VERSION','sb.h1':'Bypassing in four sentences','sb.w':'What','sb.wt':'You do not contradict. You add something true.','sb.h':'How','sb.ht':'You state a true fact about the same thing that points the other way.','sb.q':'When','sb.qt':'It fits short claims, before someone has made up their mind.','sb.l':'Line','sb.lt':'You only say what is true, and you say it openly. Anything else would be manipulation.','sb.foot':'The video says “don’t fact-check” — the study doesn’t: a detailed fact-check stays strong.',
-    's6.kick':'3 — OPEN DISCUSSION','s6.h1':'What do you think?','s6.m1':'💬 Where have you seen a denial backfire?','s6.m2':'💬 When would bypassing feel manipulative?','s6.m3':'💬 Would you use it — and where not?',
+    's6.h1':'What do you think?',
     's7.h1':'Fair or dodging?','s7.al':'EXAMPLE · A REAL CONCERN','s7.ah':'“The wolf kills our sheep.”','s7.cl':'EXAMPLE · A TRUE CORE','s7.ch':'“Initiatives only make it with forged signatures.”','s7.punch':'Bypassing adds a <b>true</b> claim to a <b>false</b> one. Spin makes a legitimate concern disappear.',
     's11.r1':'<b>Warm-up</b> — QR slide, <a href="https://dmatters.org/?session=bypassing&amp;host=1">open the beamer view</a>, play the 3 questions. The app shows the explanations.','s11.r2':'<b>Video</b> — reel from the slide (1:29, English). Blocked? QR or link. Then the four-sentence short version.','s11.r5':'<b>Take-away</b> — kit, bottom line onto the Master Checklist, Communication star ★. Never cut. Then buffer, the round.',
     's2.why':'<b>Why this topic?</b> Before every vote, claims circulate that aren’t true. A “that’s not true” helps less than you’d think. There is a second way — and a clear line where it becomes unfair.',
@@ -649,7 +697,21 @@
     's11.foot':'To revisit:'
   },
   fr: {
-    'r.goal':'<b>But :</b> Vous vivez les deux réponses, une fois comme la personne qui croit quelque chose et une fois comme celle qui répond.',
+    'r.kick':'2 — THÈME · EXERCICE 1 · JEU DE RÔLE',
+    'r.h1':'Démenti ou bypassing ?',
+    'r.kw':'Trois personnes. Trois rôles. Trois tours.',
+    'r.goal':'<b>But :</b> Vous vivez <u>les deux réponses</u>, une fois comme la personne qui croit quelque chose et une fois comme celle qui répond.',
+    'r.a':'<b>croit quelque chose.</b> A dit une affirmation que A tient pour vraie. A ne la dit qu’<u>une seule fois</u>.',
+    'r.b':'<b>contredit.</b> B dit seulement : <b>«Ce n’est pas vrai.»</b> B n’explique rien.',
+    'r.c':'<b>contourne la contradiction.</b> C prend d’abord A au sérieux. Puis C dit <u>un fait vrai</u> qui va dans l’autre sens. C ne répète <u>pas</u> l’affirmation de A et ne la mentionne pas non plus. C n’invente rien.',
+    'r.note':'La personne la plus jeune commence en A.',
+    'r.qr':'Ton rôle sur ton téléphone',
+    's6.kick':'3 — DISCUSSION · EXERCICE 2',
+    's6.kw':'Pas de tâche. On discute.',
+    's6.m1':'💬 Où avez-vous vu un démenti <u>se retourner</u> contre son auteur ?',
+    's6.m2':'💬 Quand le bypassing vous semblerait-il <u>manipulateur</u> ?',
+    's6.m3':'💬 L’utiliseriez-vous ? Et <u>où pas</u> ?',
+    's6.note':'Pas besoin des trois questions.',
     'do1':'<span>👋 Entrez et installez-vous.</span><span>⭐ Aujourd’hui, vous pouvez gagner l’étoile Communication.</span>',
     'do2':'<span>👂 Écoutez : voici comment se passent les 30 prochaines minutes.</span>',
     'do3':'<span>📱 Scannez le code QR et entrez votre nom.</span><span>🎮 Ensuite, tout le monde joue trois questions ensemble.</span>',
@@ -662,16 +724,6 @@
     'do11':'<span>💬 La ronde commence maintenant. La discussion est ouverte.</span>',
     'do12':'<span>📱 Scannez le code QR. Vous y retrouvez tout pour y revenir.</span>',
     'do13':'<span>🎤 Cette slide est réservée à l’animation.</span>',
-    'r.kick':'2 — THÈME · JEU DE RÔLE',
-    'r.h1':'Démenti ou bypassing ? Essayez vous-mêmes.',
-    'r.aL':'A <i>💬</i> CROIT QUELQUE CHOSE',
-    'r.aT':'A dit une affirmation que A tient pour vraie et que l’on peut vérifier. A ne la dit qu’une seule fois.',
-    'r.bL':'B <i>🙅</i> CONTREDIT',
-    'r.bT':'B dit seulement : «Ce n’est pas vrai.» B n’explique rien.',
-    'r.cL':'C <i>↪️</i> CONTOURNE LA CONTRADICTION',
-    'r.cT':'C prend d’abord A au sérieux. Puis C dit un fait vrai qui va dans l’autre sens. C ne répète pas l’affirmation de A et ne la mentionne pas non plus. C n’invente rien.',
-    'r.fq':'✋ Après chaque réponse, A montre de 1 à 5 doigts : «À quel point ai-je voulu défendre mon avis ?»',
-    'r.rot':'🔁 Après chaque tour, vous changez de rôle. Ainsi, chaque personne joue chaque rôle une fois.',
     'r.round':'Tour <b id="t1n">1</b> sur 3',
     'd.kick':'2 — THÈME · BILAN',
     'd.h1':'Qu’avez-vous remarqué ?',
@@ -699,7 +751,7 @@
     'ag.1':'Intro','ag.v':'Vidéo','ag.2':'Thème','ag.3':'Discussion','ag.4':'À retenir',
     'sv.kick':'2 — VIDÉO','sv.ph':'▶ Vidéo sur Facebook — code QR ou lien à droite','sv.h1':'Qu’est-ce que le bypassing ?','sv.lede':'Mini Philosophy explique la technique en 90 secondes — en anglais, sous-titré.','sv.fb':'La vidéo ne se lance pas ? Scanne le QR ou ouvre le lien :','sv.foot':'Vidéo : Mini Philosophy, «The Bypassing Technique» (Facebook, 1:29)',
     'sb.kick':'2 — VIDÉO · EN BREF','sb.h1':'Le bypassing en quatre phrases','sb.w':'Quoi','sb.wt':'On ne contredit pas. On ajoute quelque chose de vrai.','sb.h':'Comment','sb.ht':'On dit un fait vrai sur le même sujet, qui va dans l’autre sens.','sb.q':'Quand','sb.qt':'Cela convient aux affirmations courtes, avant que quelqu’un se soit fait un avis.','sb.l':'Limite','sb.lt':'On ne dit que du vrai, et on le dit ouvertement. Tout le reste serait de la manipulation.','sb.foot':'La vidéo dit «ne pas fact-checker» — l’étude non : un fact-check détaillé reste efficace.',
-    's6.kick':'3 — DISCUSSION OUVERTE','s6.h1':'Qu’en pensez-vous ?','s6.m1':'💬 Où avez-vous vu un démenti se retourner contre son auteur ?','s6.m2':'💬 Quand le bypassing vous semblerait-il manipulateur ?','s6.m3':'💬 L’utiliseriez-vous — et où pas ?',
+    's6.h1':'Qu’en pensez-vous ?',
     's7.h1':'Loyal ou esquive ?','s7.al':'EXEMPLE · UN VRAI SOUCI','s7.ah':'«Le loup tue nos moutons.»','s7.cl':'EXEMPLE · UN FOND DE VÉRITÉ','s7.ch':'«Les initiatives n’aboutissent qu’avec des signatures falsifiées.»','s7.punch':'Le bypassing ajoute une affirmation <b>vraie</b> à une <b>fausse</b>. La com’ fait disparaître un souci légitime.',
     's11.r1':'<b>Intro</b> — slide QR, <a href="https://dmatters.org/?session=bypassing&amp;host=1">ouvrir la vue beamer</a>, jouer les 3 questions. L’app affiche les explications.','s11.r2':'<b>Vidéo</b> — reel depuis la slide (1:29, anglais). Bloqué ? QR ou lien. Puis la version en quatre phrases.','s11.r5':'<b>À retenir</b> — kit, bottom line sur la Master Checklist, étoile Communication ★. Ne jamais couper. Puis tampon, la ronde.',
     's2.why':'<b>Pourquoi ce thème ?</b> Avant chaque votation circulent des affirmations fausses. Un «c’est faux» aide moins qu’on ne le pense. Il existe une deuxième voie — et une limite claire où elle devient déloyale.',
@@ -721,7 +773,21 @@
     's11.foot':'Pour y revenir :'
   },
   it: {
-    'r.goal':'<b>Obiettivo:</b> Vivete entrambe le risposte, una volta come la persona che crede in qualcosa e una volta come quella che risponde.',
+    'r.kick':'2 — TEMA · ESERCIZIO 1 · GIOCO DI RUOLO',
+    'r.h1':'Smentita o bypassing?',
+    'r.kw':'Tre persone. Tre ruoli. Tre turni.',
+    'r.goal':'<b>Obiettivo:</b> Vivete <u>entrambe le risposte</u>, una volta come la persona che crede in qualcosa e una volta come quella che risponde.',
+    'r.a':'<b>crede in qualcosa.</b> A dice un’affermazione che ritiene vera. A la dice <u>una volta sola</u>.',
+    'r.b':'<b>contraddice.</b> B dice soltanto: <b>«Non è vero.»</b> B non spiega nulla.',
+    'r.c':'<b>aggira la contraddizione.</b> C prima prende A sul serio. Poi C dice <u>un fatto vero</u> che va nella direzione opposta. C <u>non</u> ripete l’affermazione di A e non la nomina nemmeno. C non inventa nulla.',
+    'r.note':'La persona più giovane comincia come A.',
+    'r.qr':'Il tuo ruolo sul telefono',
+    's6.kick':'3 — DISCUSSIONE · ESERCIZIO 2',
+    's6.kw':'Nessun compito. Solo parlare.',
+    's6.m1':'💬 Dove avete visto una smentita <u>ritorcersi contro</u>?',
+    's6.m2':'💬 Quando il bypassing vi sembrerebbe <u>manipolatorio</u>?',
+    's6.m3':'💬 Lo usereste? E <u>dove no</u>?',
+    's6.note':'Non servono tutte e tre le domande.',
     'do1':'<span>👋 Entrate e accomodatevi.</span><span>⭐ Oggi potete guadagnare la stella Communication.</span>',
     'do2':'<span>👂 Ascoltate: ecco come si svolgono i prossimi 30 minuti.</span>',
     'do3':'<span>📱 Scansionate il codice QR e inserite il vostro nome.</span><span>🎮 Poi tutti giocano insieme tre domande.</span>',
@@ -734,16 +800,6 @@
     'do11':'<span>💬 Ora comincia il giro. La conversazione è aperta.</span>',
     'do12':'<span>📱 Scansionate il codice QR. Lì trovate tutto da rivedere.</span>',
     'do13':'<span>🎤 Questa slide è solo per la moderazione.</span>',
-    'r.kick':'2 — TEMA · GIOCO DI RUOLO',
-    'r.h1':'Smentita o bypassing? Provate voi.',
-    'r.aL':'A <i>💬</i> CREDE IN QUALCOSA',
-    'r.aT':'A dice un’affermazione che ritiene vera e che si può verificare. A la dice una volta sola.',
-    'r.bL':'B <i>🙅</i> CONTRADDICE',
-    'r.bT':'B dice soltanto: «Non è vero.» B non spiega nulla.',
-    'r.cL':'C <i>↪️</i> AGGIRA LA CONTRADDIZIONE',
-    'r.cT':'C prima prende A sul serio. Poi C dice un fatto vero che va nella direzione opposta. C non ripete l’affermazione di A e non la nomina nemmeno. C non inventa nulla.',
-    'r.fq':'✋ Dopo ogni risposta, A mostra da 1 a 5 dita: «Quanto ho voluto difendere la mia opinione?»',
-    'r.rot':'🔁 Dopo ogni turno cambiate ruolo. Così ogni persona interpreta ogni ruolo una volta.',
     'r.round':'Turno <b id="t1n">1</b> di 3',
     'd.kick':'2 — TEMA · BILANCIO',
     'd.h1':'Che cosa avete notato?',
@@ -771,7 +827,7 @@
     'ag.1':'Intro','ag.v':'Video','ag.2':'Tema','ag.3':'Discussione','ag.4':'Da ricordare',
     'sv.kick':'2 — VIDEO','sv.ph':'▶ Video su Facebook — codice QR o link a destra','sv.h1':'Che cos’è il bypassing?','sv.lede':'Mini Philosophy spiega la tecnica in 90 secondi — in inglese, con sottotitoli.','sv.fb':'Il video non parte? Scansiona il QR o apri il link:','sv.foot':'Video: Mini Philosophy, «The Bypassing Technique» (Facebook, 1:29)',
     'sb.kick':'2 — VIDEO · IN BREVE','sb.h1':'Il bypassing in quattro frasi','sb.w':'Cosa','sb.wt':'Non si contraddice. Si aggiunge qualcosa di vero.','sb.h':'Come','sb.ht':'Si dice un fatto vero sulla stessa cosa, che va nella direzione opposta.','sb.q':'Quando','sb.qt':'Funziona con affermazioni brevi, prima che qualcuno si sia fatto un’opinione.','sb.l':'Limite','sb.lt':'Si dice solo ciò che è vero, e lo si dice apertamente. Tutto il resto sarebbe manipolazione.','sb.foot':'Il video dice «non fare fact-checking» — lo studio no: un fact-check dettagliato resta efficace.',
-    's6.kick':'3 — DISCUSSIONE APERTA','s6.h1':'Che ne pensate?','s6.m1':'💬 Dove avete visto una smentita ritorcersi contro?','s6.m2':'💬 Quando il bypassing vi sembrerebbe manipolatorio?','s6.m3':'💬 Lo usereste — e dove no?',
+    's6.h1':'Che ne pensate?',
     's7.h1':'Corretto o scappatoia?','s7.al':'ESEMPIO · UNA PREOCCUPAZIONE VERA','s7.ah':'«Il lupo sbrana le nostre pecore.»','s7.cl':'ESEMPIO · UN FONDO DI VERITÀ','s7.ch':'«Le iniziative riescono solo con firme falsificate.»','s7.punch':'Il bypassing aggiunge un’affermazione <b>vera</b> a una <b>falsa</b>. Lo spin fa sparire una preoccupazione legittima.',
     's11.r1':'<b>Intro</b> — slide QR, <a href="https://dmatters.org/?session=bypassing&amp;host=1">apri la vista beamer</a>, gioca le 3 domande. Le spiegazioni le mostra l’app.','s11.r2':'<b>Video</b> — reel dalla slide (1:29, inglese). Bloccato? QR o link. Poi la versione in quattro frasi.','s11.r5':'<b>Da ricordare</b> — kit, bottom line sulla Master Checklist, stella Communication ★. Mai tagliare. Poi cuscinetto, il giro.',
     's2.why':'<b>Perché questo tema?</b> Prima di ogni votazione circolano affermazioni false. Un «non è vero» aiuta meno di quanto si pensi. C’è una seconda via — e un limite chiaro oltre il quale diventa scorretta.',
@@ -819,11 +875,11 @@
   make('qr', 'https://dmatters.org/?session=bypassing', 8);
   make('qr-star', 'https://dmatters.org/?session=bypassing&view=mydm', 3);
   make('qr-content', contentUrl, 5);
-  /* Rollenspiel: Die Folien tragen alles. Die drei Rollen-QR sind eine Option: ?qr=1 blendet sie ein,
-     dann öffnet jede Person ihre Rolle auf dem Handy (content/rolle-bypassing.html). */
-  if (new URLSearchParams(location.search).get('qr') === '1') ['a','b','c'].forEach(function(r){
+  /* Rollenspiel: Die drei Rollen-QR stehen standardmässig auf Folie 6 (Rafa, 04.12.2026). Jede Person
+     öffnet damit ihre Rolle auf dem Handy (content/rolle-bypassing.html). ?qr=0 blendet sie aus. */
+  if (new URLSearchParams(location.search).get('qr') === '0') document.getElementById('rcols').classList.add('noqr');
+  else ['a','b','c'].forEach(function(r){
     make('qr-r' + r, 'https://dmatters.org/content/rolle-bypassing.html?r=' + r + (L !== 'de' ? '&lang=' + L : ''), 3);
-    document.querySelector('.trio.roles').classList.add('qr');
   });
   /* Ein Reiter, der umbricht, schiebt den Folieninhalt nach unten statt ihn zu überdecken. */
   document.querySelectorAll('.slide > .do').forEach(function(d){
