@@ -21,11 +21,10 @@ auf PubMed Central.
 - [ ] QR-Code auf Folie 3 einmal selbst scannen — landet er im richtigen Spiel?
 - [ ] Beamer-Ansicht öffnen (Link auf Folie 3 und in der Regie-Folie ist klickbar):
       `?session=bypassing&host=1`
-- [ ] **Zettel für das Live-Experiment**: [`content/zettel-bypassing.html`](../content/zettel-bypassing.html)
-      drucken (A4, ein Blatt = 5 × A + 5 × B, `?lang=en|fr|it` für die anderen Sprachen)
-      und zuschneiden. A für die linke Raumhälfte, B für die rechte.
-      A und B sind keine Gegensätze zueinander — es sind zwei Antworten auf
-      dieselbe Behauptung. Auch im Admin unter «Topic materials».
+- [ ] **Rollenspiel**: Es braucht kein Papier. Alles steht auf den Folien 6 bis 8.
+      Lies diese drei Folien vorher einmal durch.
+      Option: Mit `?qr=1` in der Folien-Adresse zeigt Folie 6 drei QR-Codes. Dann öffnet
+      jede Person ihre Rolle auf dem Handy ([`content/rolle-bypassing.html`](../content/rolle-bypassing.html)).
 - [ ] Post-its + Stifte bereit (für die Bottom Line / Master Checklist)
 - [ ] Master Checklist und Sterne-Tafel dabei (Communication-Stern ★ wird heute vergeben)
 
@@ -36,40 +35,104 @@ auf PubMed Central.
 | — | Ankommen | 1 DM-Hauptfolie | Pillar zeigen: heute gibt es den **Communication-Stern**. Zwei Slots: Sprint (30′), dann die Runde. |
 | 15:00 (5′) | **Einstieg** | 3 QR | «Handy raus.» QR scannen, Beamer-Ansicht per Klick öffnen, 3 Fragen spielen. Erklärungen zeigt die App — nicht doppelt erklären. |
 | 15:05 (5′) | **Video** | 4 Video, 5 Kurzfassung | Reel von Mini Philosophy (Facebook, 1:29, Englisch mit Untertiteln) über das offizielle Embed abspielen; blockiert → QR oder Link auf der Folie. Dann «Bypassing in vier Sätzen». Achtung: Das Video sagt «don't fact check» — die Studie sagt das nicht; die Fussnote auf Folie 5 hält das fest. |
-| 15:10 (7′) | **Thema** | 6 Live-Experiment, 7 Check, 8 Grenze | Live-Experiment (die Folie erklärt dem Raum die drei Schritte), Check-Folie, dann «Wo die Grenze liegt» als reine Info — kein Gruppenauftrag (Rafa, 01.10.2026). |
-| 15:17 (5′) | **Diskussion** | 9 Offene Runde | Keine strukturierte Übung (Rafa, 01.10.2026): offene Runde. Anstösse auf der Folie — Wo ging ein Dementi nach hinten los? Wann wirkt Bypassing manipulativ? Würdet ihr es nutzen, und wo nicht? |
-| 15:22 (5′) | **Take-away** | 10 Kit | Kit laut lesen lassen. Bottom Line auf die Master Checklist, Communication-Stern ★ vergeben. Nie streichen. Danach Puffer. |
-| danach | **Die Runde** | 9 | Nur die Titelfolie. Einstiegsfrage, falls es stockt: «Wann hast du zuletzt versucht, jemanden zu korrigieren? Wie wäre es mit Bypassing gelaufen?» |
-| Schluss | Abspann | 10 | Merci-Folie: QR auf die Teilnehmerseite (Folien, Quiz, Stern). |
+| 15:10 (7′) | **Thema** | 6 Rollen, 7 Runde, 8 Spielen, 9 Auswertung | **Übung 1, das Rollenspiel.** Folie 6 erklärt die drei Rollen. Folie 7 erklärt eine Runde und zeigt, wer wann welche Rolle spielt. Auf Folie 8 spielen die Dreiergruppen drei Runden zu je 2 Minuten. Der Timer ist auf der Folie. Danach kommt die Auswertung auf Folie 9. |
+| 15:17 (5′) | **Diskussion** | 10 Grenze, 11 Offene Runde | Zuerst die Folie «Fair oder Ausweichen?»: Du erklärst die zwei Grenzfälle, das dauert etwa eine Minute. Es gibt keinen Auftrag an den Raum. Danach kommt **Übung 2, die offene Runde.** Die drei Fragen auf der Folie sind Anstösse. |
+| 15:22 (5′) | **Take-away** | 12 Kit | Kit laut lesen lassen. Bottom Line auf die Master Checklist, Communication-Stern ★ vergeben. Nie streichen. Danach Puffer. |
+| danach | **Die Runde** | 13 | Nur die Titelfolie. Einstiegsfrage, falls es stockt: «Wann hast du zuletzt versucht, jemanden zu korrigieren? Wie wäre es mit Bypassing gelaufen?» |
+| Schluss | Abspann | 14 | Merci-Folie: QR auf die Teilnehmerseite (Folien, Quiz, Stern). |
+
+Die Session hat genau zwei Übungen: das Rollenspiel und die offene Runde (Entscheid vom
+04.12.2026). Auf allen anderen Folien schaut, liest oder hört der Raum zu. Jede Folie
+trägt oben einen Reiter, der in einem ganzen Satz sagt, was der Raum gerade tut.
+
+**Achtung Zeit:** Das Rollenspiel braucht mit Erklären, drei Runden und Auswertung
+eher 9 als 7 Minuten. Hole die Zeit in der offenen Runde oder im Puffer nach dem
+Take-away. Das Take-away wird nie gekürzt.
+
+## Was jede Folie soll
+
+| Folie | Was der Raum tut | Warum |
+|---|---|---|
+| 1 Hauptfolie | Ankommen. | Die Leute sehen, dass es heute den Communication-Stern gibt. |
+| 2 Thema | Zuhören. | Der Raum weiss, was in den 30 Minuten kommt und warum das Thema zählt. |
+| 3 QR | Alle spielen drei Fragen auf dem Handy. | Das Spiel weckt die Neugier, bevor etwas erklärt wird. |
+| 4 Video | Das Video schauen. | Jemand anderes erklärt die Technik in 90 Sekunden. |
+| 5 Kurzfassung | Zuhören. | Vier Sätze halten fest, was das Video gesagt hat. Die Fussnote stellt richtig, was das Video überzieht. |
+| 6 Rollen | **Übung 1.** Dreiergruppen bilden und die drei Rollen kennenlernen. | Jede Person weiss, was A, B und C tun. |
+| 7 Runde | Zuhören. | Die Gruppen wissen, wie eine Runde abläuft und wer in welcher Runde welche Rolle hat. |
+| 8 Spielen | **Übung 1.** Drei Runden spielen. | Jede Person erlebt das Dementi und das Bypassing selbst, in jeder Rolle. Die Folie bleibt stehen, damit niemand ohne Behauptung dasteht. |
+| 9 Auswertung | Hand heben, dann zuhören. | Der Raum vergleicht das eigene Erleben mit dem, was die Studie fand. |
+| 10 Grenze | Zuhören. | Die zwei Grenzfälle zeigen, wo Bypassing unfair wird. Das gibt der Diskussion Stoff. |
+| 11 Offene Runde | **Übung 2.** Offen diskutieren. | Der Raum findet selbst heraus, wo er die Technik nutzen würde und wo nicht. |
+| 12 Take-away | Das Kit laut lesen und den Stern sichern. | Das ist der Teil, der bleibt. |
+| 13 Die Runde | Offenes Gespräch. | Raum für alles, was offen geblieben ist. |
+| 14 Abspann | QR scannen. | Die Leute nehmen die Teilnehmerseite mit. |
 
 ## Die Dramaturgie
 
-Ablauf: Spiel → Video → Präsentation → eine Übung (Rafa, 01.10.2026). Im
-Live-Experiment erleben die Leute den Mechanismus selbst. Das Paper testete mit einem **erfundenen** Produkt («TSF»), damit
-niemand schon eine Meinung hat. Wir nehmen ein Alltagsbeispiel, das sofort klar
-ist: «Leitungswasser ist ungesund» ist falsch, und die Bypassing-Antwort (Preis,
-keine Plastikflasche) stimmt, ohne der Behauptung zu widersprechen. Das Beispiel
-ist unseres, nicht aus dem Paper. Die Falschmeldung nur einmal zeigen und danach
-nicht wiederholen (Paper S. 26: Wiederholung macht Aussagen glaubwürdiger). Der
-Raum ist zu klein für einen Beweis. Kommt es «falsch» heraus, ist das die
-Überleitung: Im Paper brauchte es Hunderte von
-Personen, um den kleinen Unterschied sicher zu sehen.
+Ablauf: Spiel → Video → Rollenspiel → offene Runde. Im Rollenspiel erleben die Leute
+beide Antworten selbst, und zwar von beiden Seiten.
 
-Die Übung ist die Ethik-Frage. Die Auflösung (Folie 7) kommt bewusst **nach** der
-Runde, damit der Raum die Grenze selbst findet.
+**So läuft das Rollenspiel.** Die Leute bilden Dreiergruppen. A glaubt an etwas, B
+widerspricht, C umgeht den Widerspruch. Eine Runde dauert 2 Minuten. Nach jeder Runde
+wechseln alle die Rolle, so spielt jede Person jede Rolle einmal. Eine vierte Person
+beobachtet und schaut auf die Zeit.
 
-## Die offene Runde (~Minute 17)
+- **A** sagt eine einzige Behauptung, und sagt sie nur einmal. Am besten ist es eine
+  eigene Überzeugung, bei der andere vielleicht widersprechen. Es muss eine Aussage
+  sein, die man überprüfen kann, also keine reine Meinung. Warum nur einmal: Das
+  Paper warnt, dass Wiederholung Aussagen glaubwürdiger macht (S. 26).
+- **B** sagt nur «Das stimmt nicht.» und höchstens einen Satz dazu. Warum so kurz:
+  Das Paper verglich Bypassing mit einem kurzen Dementi, nicht mit einem
+  ausführlichen Faktencheck.
+- **C** nimmt A zuerst ernst («Ich verstehe, warum dir das wichtig ist.»). Dann sagt C
+  eine wahre Tatsache, bei der C sicher ist und die in die andere Richtung zeigt. C
+  wiederholt die Behauptung nicht und erwähnt sie nicht. C erfindet nichts.
+- Nach jeder Antwort zeigt A 1 bis 5 Finger zur Frage «Wie stark wollte ich meine
+  Meinung gerade verteidigen?». In Runde 1 antwortet B zuerst, in Runde 2 C, in
+  Runde 3 wieder B. So hängt das Ergebnis nicht an der Reihenfolge.
 
-Keine Gruppenaufgabe. Die drei Fragen auf der Folie sind Anstösse, nicht alle nötig.
+**Die drei Beispiel-Behauptungen** stehen auf Folie 8, falls jemand kein eigenes Thema
+hat. Sie sind unsere Beispiele und stammen nicht aus dem Paper:
+
+| A sagt | C antwortet mit Bypassing |
+|---|---|
+| «Nach dem Essen soll man nicht schwimmen.» | «Schwimmen trainiert den ganzen Körper und schont die Gelenke.» |
+| «Spinat hat besonders viel Eisen.» | «Spinat liefert viel Vitamin K und Folsäure.» |
+| «Die Mikrowelle zerstört die Vitamine.» | «Für kleine Portionen braucht die Mikrowelle weniger Strom als der Herd.» |
+
+**Die Auswertung (Folie 9).** Frage den Raum: «Bei welcher Antwort wolltet ihr euch
+weniger verteidigen?» Dann ordnest du ein. Die Studie fand einen kleinen Vorteil für
+Bypassing gegenüber einem kurzen Dementi. Das galt für Falschmeldungen, die die Leute
+gerade erst gelesen hatten. Hatten sie sich schon ein Urteil gebildet, gab es keinen
+Vorteil. Feste Überzeugungen im direkten Gespräch hat die Studie nicht getestet: Es
+waren Online-Experimente, meist mit erfundenen Stoffen. Das Rollenspiel ist darum der
+eigene Test des Raums: Funktioniert es, wenn mir die Sache wichtig ist? Der Raum ist
+zu klein für einen Beweis. Kommt es «falsch» heraus, ist das die Überleitung: Im
+Paper brauchte es Hunderte von Personen, um den kleinen Unterschied sicher zu sehen.
+
+## Die Grenzfälle und die offene Runde (~Minute 17)
+
+Die Folie «Fair oder Ausweichen?» (Folie 10) eröffnet den Diskussionsblock. Sie ist
+reine Information, du führst in etwa einer Minute durch. Es gibt keinen Auftrag an den
+Raum und keine Abstimmung.
+
+- **Wolf** («Der Wolf reisst unsere Schafe.»): Das ist eine echte Sorge und kein
+  Gerücht. Wer darauf nur mit einem anderen Vorteil antwortet, weicht aus. Zuerst
+  erkennt man die Sorge an, erst danach redet man weiter.
+- **Unterschriften** («Initiativen kommen nur mit gefälschten Unterschriften
+  zustande.»): Die Aussage hat einen wahren Kern. Gibt es einzelne echte Fälle,
+  erkennt man sie zuerst an. Danach korrigiert man die Verallgemeinerung. Wer hier
+  nur Bypassing macht, redet das Problem schön.
+
+Beide sind Beispiele, keine Zitate.
+
+Danach kommt die offene Runde (Folie 11), die zweite Übung. Es gibt keine
+Gruppenaufgabe. Die drei Fragen auf der Folie sind Anstösse, nicht alle sind nötig.
 Falls jemand «das Abstimmungsresultat wurde gefälscht» o. ä. bringt: Hier gibt es
-keine natürliche wahre Gegeninformation — das Paper nennt dafür als Beispiel die
+keine natürliche wahre Gegeninformation. Das Paper nennt dafür als Beispiel die
 «gefälschte Mondlandung» (S. 21). Dann braucht es ein klares, erklärendes Dementi:
 wer zählt, wer kontrolliert, wie man Beschwerde führt.
-
-Die Folie «Wo die Grenze liegt» (vorher, im Thema-Teil) zeigt die beiden anderen
-Grenzfälle als Info: **Wolf** (echte Sorge → erst anerkennen) und **Unterschriften**
-(wahrer Kern → erst anerkennen, dann die Verallgemeinerung korrigieren). Beide sind
-Beispiele, keine Zitate.
 
 Zielsatz: Bypassing **ergänzt** eine falsche Behauptung mit einer wahren. Spin
 lässt eine berechtigte Sorge verschwinden.
@@ -102,9 +165,11 @@ Nur Aussagen, die so im Paper stehen (Seiten im Autorenmanuskript):
 ## Wenn etwas klemmt
 
 - **Supabase down**: Beamer sagt es; Handys spielen im Solo-Modus weiter.
-- **Keine Zettel dabei**: A laut der linken Hälfte vorlesen, während die rechte
-  die Augen schliesst — dann umgekehrt B für die rechte Hälfte, die linke schliesst
-  die Augen. Danach wie gewohnt 1–5 Finger.
+- **Die Gruppen gehen nicht auf**: Eine Vierergruppe ist in Ordnung, die vierte
+  Person beobachtet. Bleiben zwei Personen übrig, spielt eine von ihnen B und C
+  nacheinander.
+- **Jemand findet keine wahre Tatsache**: Das ist ein Ergebnis und kein Fehler. C
+  sagt es offen und nimmt eine der drei Beispiel-Behauptungen von Folie 8.
 - **Zeit läuft davon**: die Kurzfassung (Folie 5) nur zeigen, nicht vorlesen.
   Take-away nie streichen — das ist der Block, der bleibt.
 - **Gar keine Folien / kein Beamer**: die ausgefüllte Topic Card verwenden
