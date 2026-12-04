@@ -172,6 +172,7 @@
   .trio .postit{flex:1;font-size:21px;line-height:1.35}
   .trio .lbl{font-size:14px;font-weight:800;letter-spacing:.08em;opacity:.6;margin-bottom:6px;display:block}
   .trio .win{outline:5px solid var(--green)}
+  .trio.tight .postit{padding:16px 22px;font-size:20.5px}
   .facts{display:flex;gap:20px;margin-top:22px}
   .facts div{flex:1;font-size:19px;line-height:1.4;border-top:3px solid var(--teal);padding-top:10px}
   .cases{display:flex;gap:16px;margin:16px 0 6px}
@@ -184,36 +185,41 @@
   .res .h{font-weight:800;font-size:22px;margin-bottom:6px}
   .res .p{font-size:18px;line-height:1.45}
   /* Rollenspiel-Folie */
-  .roles .postit{font-size:20px;line-height:1.38;padding:20px 22px;min-height:168px}
-  .roles .lbl{font-size:17px;opacity:1;margin-bottom:8px;letter-spacing:.05em}
+  .roles .postit{font-size:20px;line-height:1.36;padding:16px 20px;min-height:168px}
+  .roles .lbl{font-size:20px;opacity:1;margin-bottom:6px;letter-spacing:.03em}
   .roles .lbl i{font-style:normal;font-family:system-ui;font-weight:400;font-size:22px;margin:0 4px}
   .rqr{float:right;background:#fff;border-radius:6px;padding:5px;margin:0 0 6px 12px;line-height:0}
   .rqr:empty{display:none}
-  .rp{list-style:none;padding:0;margin-top:20px;font-size:23px;line-height:1.38;display:grid;gap:8px;max-width:930px}
-  html:not([lang=de]) h1.rh1{font-size:44px !important}
+  .roles.qr .postit{padding:12px 18px}
+  .roles.qr + .rp{margin-top:10px}
+  .roles.qr{margin-top:-6px}
+  .rp{list-style:none;padding:0;margin-top:18px;font-size:22px;line-height:1.36;display:grid;gap:6px}
+  .foot ~ .rp,.rp.narrow{max-width:930px}
+  html:not([lang=de]) h1.rh1{font-size:40px !important}
+  .goal{font-size:23px;line-height:1.35;color:var(--cream);margin-bottom:16px;max-width:1104px}
   .rp li{margin:0}
   .rlab{font-weight:800;font-size:22px}
   /* Rollenspiel: eine Runde in fünf Schritten, Rollentabelle, Beispiel-Behauptungen (Texte aus content/rollenspiel-bypassing.js) */
   .em{font-family:system-ui;font-weight:400}
-  .beats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .beats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
   .beat{position:relative;border-radius:14px;padding:14px 14px 16px;background:rgba(255,255,255,.12);text-align:center}
   .beat.c{background:var(--cream);color:var(--ink)}
   .beat.f{background:none;outline:3px solid rgba(255,255,255,.55);outline-offset:-3px}
-  .beat .n{position:absolute;left:12px;top:8px;font-weight:800;font-size:17px;opacity:.6}
+  .beat .n{position:absolute;left:12px;top:6px;font-weight:800;font-size:22px;opacity:.75}
   .beat .em{display:block;font-size:38px;line-height:1.15}
-  .beat .w{font-weight:800;font-size:20px;line-height:1.25;margin-top:4px}
-  .beat .x{font-size:17px;line-height:1.35;margin-top:4px}
-  .rotrow{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:22px;align-items:center}
+  .beat .w{font-weight:800;font-size:21px;line-height:1.25;margin-top:4px}
+  .beat .x{font-size:20px;line-height:1.3;margin-top:4px}
+  .rotrow{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:18px;align-items:center}
   table.rot{border-collapse:collapse;width:100%;font-size:21px}
-  table.rot th{font-weight:800;font-size:15px;letter-spacing:.05em;text-align:left;padding:4px 10px 6px;opacity:.85;vertical-align:bottom}
+  table.rot th{font-weight:800;font-size:20px;line-height:1.2;text-align:left;padding:4px 10px 6px;vertical-align:bottom}
   table.rot td{padding:8px 10px;border-top:1px solid rgba(255,255,255,.2);white-space:nowrap}
   table.rot td:first-child{font-weight:800}
-  .ch{display:inline-block;font-weight:800;border-radius:6px;padding:0 9px;background:var(--cream);color:var(--ink);font-size:17px}
-  .rotside{display:grid;gap:12px;font-size:19px;line-height:1.4}
+  .ch{display:inline-block;font-weight:800;border-radius:6px;padding:0 9px;background:var(--cream);color:var(--ink);font-size:20px}
+  .rotside{display:grid;gap:12px;font-size:20px;line-height:1.38}
   .rotside div{display:grid;grid-template-columns:40px 1fr;gap:6px}
   .rotside .em{font-size:26px;line-height:1.1}
   .exg{display:grid;grid-template-columns:36px 1fr 1.35fr;gap:10px 14px;align-items:stretch}
-  .exg .hd{font-weight:800;font-size:15px;letter-spacing:.07em;color:var(--teal);align-self:end}
+  .exg .hd{font-weight:800;font-size:20px;letter-spacing:.04em;color:var(--teal);align-self:end}
   .bg-blue .exg .hd{color:var(--cream)}
   .exg .no{font-weight:800;font-size:26px;opacity:.7;align-self:center}
   .exg .cl,.exg .by{border-radius:10px;padding:11px 16px;font-weight:800;font-size:21px;line-height:1.3;display:flex;align-items:center}
@@ -230,7 +236,7 @@
     color:#fff;font-weight:800;font-size:18px;padding:20px;opacity:.7}
   .vidframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .bul{list-style:none;padding:0;display:grid;gap:18px;margin-top:6px}
-  .bul li{font-size:34px;line-height:1.25;display:grid;grid-template-columns:170px 1fr;gap:20px;margin:0}
+  .bul li{font-size:29px;line-height:1.3;display:grid;grid-template-columns:150px 1fr;gap:20px;margin:0}
   .bul li b{color:var(--teal)}
   .steps{font-size:28px;line-height:1.4;margin-top:18px}
   .res .cl{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;opacity:.7;margin-bottom:4px}
@@ -240,8 +246,8 @@
     border-radius:0 0 14px 14px;padding:9px 20px 10px;font-size:19px;line-height:1.3;font-weight:800;
     display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}
   .do span{white-space:nowrap}
-  .do{font-size:18px;max-width:1104px}
-  .do .ex{background:var(--green);border-radius:999px;padding:1px 12px;font-size:15px;letter-spacing:.05em}
+  .do{font-size:20px;max-width:1104px}
+  .do .ex{background:var(--green);border-radius:999px;padding:0 12px;font-size:20px;letter-spacing:.04em}
   .bg-cream .do{background:var(--ink);color:#fff}
   .bg-cream .do .ex{color:var(--ink)}
 </style>
@@ -370,11 +376,11 @@
   <div class="do" data-i18n="do5"><span>👂 Hört zu: Das ist die Idee in vier Sätzen.</span></div>
   <div class="kicker" data-i18n="sb.kick">2 — VIDEO · DIE KURZFASSUNG</div>
   <h1 style="font-size:60px;margin-bottom:26px" data-i18n="sb.h1">Bypassing in vier Sätzen</h1>
-  <ul class="bul">
-    <li><b data-i18n="sb.w">Was</b><span data-i18n="sb.wt">Nicht widersprechen, sondern Wahres ergänzen.</span></li>
-    <li><b data-i18n="sb.h">Wie</b><span data-i18n="sb.ht">Wahre Tatsache, gleicher Gegenstand, Gegenrichtung.</span></li>
-    <li><b data-i18n="sb.q">Wann</b><span data-i18n="sb.qt">Kurze Behauptungen, bevor die Meinung steht.</span></li>
-    <li><b data-i18n="sb.l">Grenze</b><span data-i18n="sb.lt">Nur Wahres, offen gesagt — keine Manipulation.</span></li>
+  <ul class="bul" style="gap:14px">
+    <li><b data-i18n="sb.w">Was</b><span data-i18n="sb.wt">Man widerspricht nicht. Man ergänzt etwas Wahres.</span></li>
+    <li><b data-i18n="sb.h">Wie</b><span data-i18n="sb.ht">Man sagt eine wahre Tatsache über dieselbe Sache, die in die andere Richtung zeigt.</span></li>
+    <li><b data-i18n="sb.q">Wann</b><span data-i18n="sb.qt">Es passt bei kurzen Behauptungen, bevor sich jemand eine Meinung gebildet hat.</span></li>
+    <li><b data-i18n="sb.l">Grenze</b><span data-i18n="sb.lt">Man sagt nur Wahres und sagt es offen. Alles andere wäre Manipulation.</span></li>
   </ul>
   <div class="foot"><div class="wordmark" style="font-size:17px" data-i18n="sb.foot">Das Video sagt «nicht faktenchecken» — die Studie nicht: Ein ausführlicher Faktencheck bleibt stark.</div></div>
 </section>
@@ -383,27 +389,24 @@
 <section class="slide bg-blue">
   <div class="do" data-i18n="do6"><span class="ex">ÜBUNG 1</span><span>👥 Bildet Gruppen zu dritt.</span><span>🔁 Ihr spielt drei Runden zu je 2 Minuten.</span></div>
   <div class="kicker" data-i18n="r.kick">2 — THEMA · ROLLENSPIEL</div>
-  <h1 class="rh1" style="font-size:50px;margin-bottom:20px" data-i18n="r.h1">Dementi oder Bypassing? Probiert es aus.</h1>
+  <h1 class="rh1" style="font-size:44px;margin-bottom:8px" data-i18n="r.h1">Dementi oder Bypassing? Probiert es aus.</h1>
+  <div class="goal" data-i18n="r.goal"><b>Ziel:</b> Ihr erlebt beide Antworten, einmal als Person, die etwas glaubt, und einmal als Person, die antwortet.</div>
   <div class="trio roles">
     <div class="postit" style="transform:rotate(-1deg)"><div class="rqr" id="qr-ra"></div><span class="lbl" data-i18n="r.aL">A <i>💬</i> GLAUBT AN ETWAS</span><span data-i18n="r.aT">A sagt eine Behauptung, die A für wahr hält und die man überprüfen kann. A sagt sie nur einmal.</span></div>
     <div class="postit" style="transform:rotate(.8deg)"><div class="rqr" id="qr-rb"></div><span class="lbl" data-i18n="r.bL">B <i>🙅</i> WIDERSPRICHT</span><span data-i18n="r.bT">B sagt nur: «Das stimmt nicht.» B erklärt nichts.</span></div>
-    <div class="postit" style="transform:rotate(-.5deg)"><div class="rqr" id="qr-rc"></div><span class="lbl" data-i18n="r.cL">C <i>↪️</i> UMGEHT DEN WIDERSPRUCH</span><span data-i18n="r.cT">C nimmt A zuerst ernst. Dann sagt C eine wahre Tatsache, die in die andere Richtung zeigt. C erfindet nichts.</span></div>
+    <div class="postit" style="transform:rotate(-.5deg)"><div class="rqr" id="qr-rc"></div><span class="lbl" data-i18n="r.cL">C <i>↪️</i> UMGEHT DEN WIDERSPRUCH</span><span data-i18n="r.cT">C nimmt A zuerst ernst. Dann sagt C eine wahre Tatsache, die in die andere Richtung zeigt. C wiederholt die Behauptung von A nicht und erwähnt sie auch nicht. C erfindet nichts.</span></div>
   </div>
   <ul class="rp">
     <li data-i18n="r.fq">✋ Nach jeder Antwort zeigt A 1 bis 5 Finger: «Wie stark wollte ich meine Meinung gerade verteidigen?»</li>
     <li data-i18n="r.rot">🔁 Nach jeder Runde wechselt ihr die Rolle. So spielt jede Person jede Rolle einmal.</li>
   </ul>
-  <div class="foot">
-    <div></div>
-    <div class="metric"><div class="label" data-i18n="t.zeit">Zeit</div><div class="value">7m</div></div>
-  </div>
 </section>
 
 <!-- 7 · Rollenspiel: eine Runde und wer wann welche Rolle spielt -->
 <section class="slide bg-dark">
   <div class="do" data-rp="sDo7"></div>
   <div class="kicker" data-rp="sK7"></div>
-  <h1 style="font-size:50px;margin-bottom:18px" data-rp="hRoundT"></h1>
+  <h1 style="font-size:44px;margin-bottom:14px" data-rp="hRoundT"></h1>
   <div class="beats">
     <div class="beat c"><span class="n">1</span><span class="em">💬</span><div class="w" data-rp="bA"></div><div class="x" data-rp="bAt"></div></div>
     <div class="beat"><span class="n">2</span><span class="em">🗣️</span><div class="w" data-rp="bR1"></div><div class="x" data-rp="bR1t"></div></div>
@@ -448,18 +451,18 @@
 <section class="slide bg-dark">
   <div class="do" data-i18n="do7"><span>✋ Hebt die Hand: Bei welcher Antwort wolltet ihr euch weniger verteidigen?</span></div>
   <div class="kicker" data-i18n="d.kick">2 — THEMA · AUSWERTUNG</div>
-  <h1 style="font-size:58px;margin-bottom:14px" data-i18n="d.h1">Was habt ihr gemerkt?</h1>
-  <div class="trio">
-    <div class="postit" style="transform:rotate(-1.5deg)"><span class="lbl" data-i18n="d.l0">A · DIE BEHAUPTUNG</span><span data-i18n="d.t0">«Spinat hat besonders viel Eisen.»</span></div>
+  <h1 style="font-size:50px;margin-bottom:12px" data-i18n="d.h1">Was habt ihr gemerkt?</h1>
+  <div class="trio tight">
+    <div class="postit" style="transform:rotate(-1.5deg)"><span class="lbl" data-i18n="d.l0">A · DIE BEHAUPTUNG</span><span data-i18n="d.t0">«Tiefkühlgemüse hat kaum noch Vitamine.»</span></div>
     <div class="postit" style="transform:rotate(1deg)"><span class="lbl" data-i18n="d.l1">B · WIDERSPRICHT (DEMENTI)</span><span data-i18n="d.t1">«Das stimmt nicht.»</span></div>
-    <div class="postit" style="transform:rotate(-.5deg)"><span class="lbl" data-i18n="d.l2">C · NIMMT ERNST UND ERGÄNZT WAHRES (BYPASSING)</span><span data-i18n="d.t2">«Ich verstehe, warum dir das wichtig ist. Spinat liefert viel Vitamin K und Folsäure.»</span></div>
+    <div class="postit" style="transform:rotate(-.5deg)"><span class="lbl" data-i18n="d.l2">C · NIMMT ERNST UND ERGÄNZT WAHRES (BYPASSING)</span><span data-i18n="d.t2">«Ich verstehe, warum dir das wichtig ist. Tiefkühlgemüse wird oft wenige Stunden nach der Ernte schockgefroren.»</span></div>
   </div>
-  <div class="facts" style="margin-top:20px">
+  <div class="facts" style="margin-top:16px">
     <div data-i18n="d.f1"><b>Bypassing</b> lässt die Behauptung stehen. Es legt etwas <b>Wahres</b> auf die andere Seite der Waage.</div>
     <div data-i18n="d.f2">In der Studie wirkte das <b>etwas</b> stärker als ein kurzes Dementi. Das galt für Falschmeldungen, die die Leute gerade erst gelesen hatten.</div>
     <div data-i18n="d.f3">Hatten sie sich schon eine Meinung gebildet, gab es <b>keinen</b> Vorteil. Feste Überzeugungen im direkten Gespräch hat die Studie nicht getestet. Das habt ihr gerade selbst ausprobiert.</div>
   </div>
-  <div class="foot"><div class="wordmark" style="font-size:15px;line-height:1.35" data-i18n="d.foot">Granados Samayoa &amp; Albarracín, University of Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · Das Spinat-Beispiel ist unseres.</div></div>
+  <div class="foot"><div class="wordmark" style="font-size:15px;line-height:1.35" data-i18n="d.foot">Granados Samayoa &amp; Albarracín, University of Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · Das Beispiel mit dem Tiefkühlgemüse ist unseres.</div></div>
 </section>
 
 <!-- 8 · Wo die Grenze liegt: reine Info, die Moderation führt durch (Rafa, 04.12.2026: nur zwei Übungen, Rollenspiel und offene Runde). Eröffnet den Diskussionsblock. -->
@@ -574,6 +577,7 @@
 
   var T = {
   en: {
+    'r.goal':'<b>Goal:</b> You experience both answers, once as the person who believes something and once as the person who answers.',
     'do1':'<span>👋 Come in and take a seat.</span><span>⭐ Today you can earn the Communication star.</span>',
     'do2':'<span>👂 Listen: this is how the next 30 minutes will go.</span>',
     'do3':'<span>📱 Scan the QR code and enter your name.</span><span>🎮 Then everyone plays three questions together.</span>',
@@ -593,22 +597,22 @@
     'r.bL':'B <i>🙅</i> CONTRADICTS',
     'r.bT':'B only says: “That’s not true.” B explains nothing.',
     'r.cL':'C <i>↪️</i> BYPASSES THE CONTRADICTION',
-    'r.cT':'C takes A seriously first. Then C states a true fact that points the other way. C makes nothing up.',
+    'r.cT':'C takes A seriously first. Then C states a true fact that points the other way. C does not repeat A’s claim and does not mention it either. C makes nothing up.',
     'r.fq':'✋ After each answer, A shows 1 to 5 fingers: “How strongly did I just want to defend my view?”',
     'r.rot':'🔁 After each round you switch roles. That way everyone plays every role once.',
     'r.round':'Round <b id="t1n">1</b> of 3',
     'd.kick':'2 — TOPIC · DEBRIEF',
     'd.h1':'What did you notice?',
     'd.l0':'A · THE CLAIM',
-    'd.t0':'“Spinach is especially rich in iron.”',
+    'd.t0':'“Frozen vegetables have hardly any vitamins left.”',
     'd.l1':'B · CONTRADICTS (DENIAL)',
     'd.t1':'“That’s not true.”',
     'd.l2':'C · TAKES IT SERIOUSLY AND ADDS A TRUE FACT (BYPASSING)',
-    'd.t2':'“I understand why this matters to you. Spinach gives you plenty of vitamin K and folate.”',
+    'd.t2':'“I understand why this matters to you. Frozen vegetables are often flash-frozen within a few hours of harvest.”',
     'd.f1':'<b>Bypassing</b> leaves the claim standing. It puts something <b>true</b> on the other side of the scale.',
     'd.f2':'In the study this worked <b>slightly</b> better than a short denial. That held for false claims people had only just read.',
     'd.f3':'When people had already formed an opinion, there was <b>no</b> edge. The study did not test firm beliefs in a face-to-face conversation. That is what you have just tried yourselves.',
-    'd.foot':'Granados Samayoa &amp; Albarracín, University of Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · The spinach example is ours.',
+    'd.foot':'Granados Samayoa &amp; Albarracín, University of Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · The frozen-vegetable example is ours.',
     's7.kick':'3 — DISCUSSION · WHERE THE LINE IS',
     's7.ap':'This is no rumour. It is a real concern. Someone who only answers with some other upside is dodging. First you acknowledge the concern. Only then do you talk further.',
     's7.cp':'If there are individual real cases, you acknowledge them first. Then you correct the generalisation. Someone who only bypasses here is whitewashing the problem.',
@@ -622,7 +626,7 @@
     's2.h1':'Bypassing instead of denial','s2.lede':'How to answer misinformation without just contradicting it',
     'ag.1':'Warm-up','ag.v':'Video','ag.2':'Topic','ag.3':'Discussion','ag.4':'Take-away',
     'sv.kick':'2 — VIDEO','sv.ph':'▶ Video on Facebook — QR code or link on the right','sv.h1':'What is bypassing?','sv.lede':'Mini Philosophy explains the technique in 90 seconds — in English, with subtitles.','sv.fb':'Video not playing? Scan the QR or open the link:','sv.foot':'Video: Mini Philosophy, “The Bypassing Technique” (Facebook, 1:29)',
-    'sb.kick':'2 — VIDEO · THE SHORT VERSION','sb.h1':'Bypassing in four sentences','sb.w':'What','sb.wt':'Don’t contradict — add something true.','sb.h':'How','sb.ht':'True fact, same object, opposite direction.','sb.q':'When','sb.qt':'Short claims, before minds are made up.','sb.l':'Line','sb.lt':'True facts only, said openly — no manipulation.','sb.foot':'The video says “don’t fact-check” — the study doesn’t: a detailed fact-check stays strong.',
+    'sb.kick':'2 — VIDEO · THE SHORT VERSION','sb.h1':'Bypassing in four sentences','sb.w':'What','sb.wt':'You do not contradict. You add something true.','sb.h':'How','sb.ht':'You state a true fact about the same thing that points the other way.','sb.q':'When','sb.qt':'It fits short claims, before someone has made up their mind.','sb.l':'Line','sb.lt':'You only say what is true, and you say it openly. Anything else would be manipulation.','sb.foot':'The video says “don’t fact-check” — the study doesn’t: a detailed fact-check stays strong.',
     's6.kick':'3 — OPEN DISCUSSION','s6.h1':'What do you think?','s6.m1':'💬 Where have you seen a denial backfire?','s6.m2':'💬 When would bypassing feel manipulative?','s6.m3':'💬 Would you use it — and where not?',
     's7.h1':'Fair or dodging?','s7.al':'EXAMPLE · A REAL CONCERN','s7.ah':'“The wolf kills our sheep.”','s7.cl':'EXAMPLE · A TRUE CORE','s7.ch':'“Initiatives only make it with forged signatures.”','s7.punch':'Bypassing adds a <b>true</b> claim to a <b>false</b> one. Spin makes a legitimate concern disappear.',
     's11.r1':'<b>Warm-up</b> — QR slide, <a href="https://dmatters.org/?session=bypassing&amp;host=1">open the beamer view</a>, play the 3 questions. The app shows the explanations.','s11.r2':'<b>Video</b> — reel from the slide (1:29, English). Blocked? QR or link. Then the four-sentence short version.','s11.r5':'<b>Take-away</b> — kit, bottom line onto the Master Checklist, Communication star ★. Never cut. Then buffer, the round.',
@@ -645,6 +649,7 @@
     's11.foot':'To revisit:'
   },
   fr: {
+    'r.goal':'<b>But :</b> Vous vivez les deux réponses, une fois comme la personne qui croit quelque chose et une fois comme celle qui répond.',
     'do1':'<span>👋 Entrez et installez-vous.</span><span>⭐ Aujourd’hui, vous pouvez gagner l’étoile Communication.</span>',
     'do2':'<span>👂 Écoutez : voici comment se passent les 30 prochaines minutes.</span>',
     'do3':'<span>📱 Scannez le code QR et entrez votre nom.</span><span>🎮 Ensuite, tout le monde joue trois questions ensemble.</span>',
@@ -664,22 +669,22 @@
     'r.bL':'B <i>🙅</i> CONTREDIT',
     'r.bT':'B dit seulement : «Ce n’est pas vrai.» B n’explique rien.',
     'r.cL':'C <i>↪️</i> CONTOURNE LA CONTRADICTION',
-    'r.cT':'C prend d’abord A au sérieux. Puis C dit un fait vrai qui va dans l’autre sens. C n’invente rien.',
+    'r.cT':'C prend d’abord A au sérieux. Puis C dit un fait vrai qui va dans l’autre sens. C ne répète pas l’affirmation de A et ne la mentionne pas non plus. C n’invente rien.',
     'r.fq':'✋ Après chaque réponse, A montre de 1 à 5 doigts : «À quel point ai-je voulu défendre mon avis ?»',
     'r.rot':'🔁 Après chaque tour, vous changez de rôle. Ainsi, chaque personne joue chaque rôle une fois.',
     'r.round':'Tour <b id="t1n">1</b> sur 3',
     'd.kick':'2 — THÈME · BILAN',
     'd.h1':'Qu’avez-vous remarqué ?',
     'd.l0':'A · L’AFFIRMATION',
-    'd.t0':'«Les épinards sont particulièrement riches en fer.»',
+    'd.t0':'«Les légumes surgelés n’ont presque plus de vitamines.»',
     'd.l1':'B · CONTREDIT (DÉMENTI)',
     'd.t1':'«Ce n’est pas vrai.»',
     'd.l2':'C · PREND AU SÉRIEUX ET AJOUTE DU VRAI (BYPASSING)',
-    'd.t2':'«Je comprends pourquoi c’est important pour toi. Les épinards apportent beaucoup de vitamine K et d’acide folique.»',
+    'd.t2':'«Je comprends pourquoi c’est important pour toi. Les légumes surgelés sont souvent congelés quelques heures seulement après la récolte.»',
     'd.f1':'Le <b>bypassing</b> laisse l’affirmation en place. Il pose quelque chose de <b>vrai</b> de l’autre côté de la balance.',
     'd.f2':'Dans l’étude, cela a <b>un peu</b> mieux marché qu’un bref démenti. C’était le cas pour de fausses infos que les gens venaient de lire.',
     'd.f3':'Quand les gens s’étaient déjà fait un avis, il n’y avait <b>aucun</b> avantage. L’étude n’a pas testé les convictions solides dans une discussion en face à face. C’est ce que vous venez d’essayer vous-mêmes.',
-    'd.foot':'Granados Samayoa &amp; Albarracín, Université de Pennsylvanie · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · L’exemple des épinards est le nôtre.',
+    'd.foot':'Granados Samayoa &amp; Albarracín, Université de Pennsylvanie · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · L’exemple des légumes surgelés est le nôtre.',
     's7.kick':'3 — DISCUSSION · OÙ EST LA LIMITE',
     's7.ap':'Ce n’est pas une rumeur, c’est un vrai souci. Répondre seulement avec un autre avantage, c’est esquiver. On reconnaît d’abord le souci. Ensuite seulement, on poursuit la discussion.',
     's7.cp':'S’il existe quelques cas réels, on les reconnaît d’abord. Ensuite, on corrige la généralisation. Se contenter du bypassing ici, c’est enjoliver le problème.',
@@ -693,7 +698,7 @@
     's2.h1':'Contourner plutôt que démentir','s2.lede':'Répondre à une fausse information sans seulement la contredire',
     'ag.1':'Intro','ag.v':'Vidéo','ag.2':'Thème','ag.3':'Discussion','ag.4':'À retenir',
     'sv.kick':'2 — VIDÉO','sv.ph':'▶ Vidéo sur Facebook — code QR ou lien à droite','sv.h1':'Qu’est-ce que le bypassing ?','sv.lede':'Mini Philosophy explique la technique en 90 secondes — en anglais, sous-titré.','sv.fb':'La vidéo ne se lance pas ? Scanne le QR ou ouvre le lien :','sv.foot':'Vidéo : Mini Philosophy, «The Bypassing Technique» (Facebook, 1:29)',
-    'sb.kick':'2 — VIDÉO · EN BREF','sb.h1':'Le bypassing en quatre phrases','sb.w':'Quoi','sb.wt':'Ne pas contredire, ajouter du vrai.','sb.h':'Comment','sb.ht':'Fait vrai, même objet, sens inverse.','sb.q':'Quand','sb.qt':'Affirmations courtes, avant que l’avis soit fait.','sb.l':'Limite','sb.lt':'Que du vrai, dit ouvertement — pas de manipulation.','sb.foot':'La vidéo dit «ne pas fact-checker» — l’étude non : un fact-check détaillé reste efficace.',
+    'sb.kick':'2 — VIDÉO · EN BREF','sb.h1':'Le bypassing en quatre phrases','sb.w':'Quoi','sb.wt':'On ne contredit pas. On ajoute quelque chose de vrai.','sb.h':'Comment','sb.ht':'On dit un fait vrai sur le même sujet, qui va dans l’autre sens.','sb.q':'Quand','sb.qt':'Cela convient aux affirmations courtes, avant que quelqu’un se soit fait un avis.','sb.l':'Limite','sb.lt':'On ne dit que du vrai, et on le dit ouvertement. Tout le reste serait de la manipulation.','sb.foot':'La vidéo dit «ne pas fact-checker» — l’étude non : un fact-check détaillé reste efficace.',
     's6.kick':'3 — DISCUSSION OUVERTE','s6.h1':'Qu’en pensez-vous ?','s6.m1':'💬 Où avez-vous vu un démenti se retourner contre son auteur ?','s6.m2':'💬 Quand le bypassing vous semblerait-il manipulateur ?','s6.m3':'💬 L’utiliseriez-vous — et où pas ?',
     's7.h1':'Loyal ou esquive ?','s7.al':'EXEMPLE · UN VRAI SOUCI','s7.ah':'«Le loup tue nos moutons.»','s7.cl':'EXEMPLE · UN FOND DE VÉRITÉ','s7.ch':'«Les initiatives n’aboutissent qu’avec des signatures falsifiées.»','s7.punch':'Le bypassing ajoute une affirmation <b>vraie</b> à une <b>fausse</b>. La com’ fait disparaître un souci légitime.',
     's11.r1':'<b>Intro</b> — slide QR, <a href="https://dmatters.org/?session=bypassing&amp;host=1">ouvrir la vue beamer</a>, jouer les 3 questions. L’app affiche les explications.','s11.r2':'<b>Vidéo</b> — reel depuis la slide (1:29, anglais). Bloqué ? QR ou lien. Puis la version en quatre phrases.','s11.r5':'<b>À retenir</b> — kit, bottom line sur la Master Checklist, étoile Communication ★. Ne jamais couper. Puis tampon, la ronde.',
@@ -716,6 +721,7 @@
     's11.foot':'Pour y revenir :'
   },
   it: {
+    'r.goal':'<b>Obiettivo:</b> Vivete entrambe le risposte, una volta come la persona che crede in qualcosa e una volta come quella che risponde.',
     'do1':'<span>👋 Entrate e accomodatevi.</span><span>⭐ Oggi potete guadagnare la stella Communication.</span>',
     'do2':'<span>👂 Ascoltate: ecco come si svolgono i prossimi 30 minuti.</span>',
     'do3':'<span>📱 Scansionate il codice QR e inserite il vostro nome.</span><span>🎮 Poi tutti giocano insieme tre domande.</span>',
@@ -735,22 +741,22 @@
     'r.bL':'B <i>🙅</i> CONTRADDICE',
     'r.bT':'B dice soltanto: «Non è vero.» B non spiega nulla.',
     'r.cL':'C <i>↪️</i> AGGIRA LA CONTRADDIZIONE',
-    'r.cT':'C prima prende A sul serio. Poi C dice un fatto vero che va nella direzione opposta. C non inventa nulla.',
+    'r.cT':'C prima prende A sul serio. Poi C dice un fatto vero che va nella direzione opposta. C non ripete l’affermazione di A e non la nomina nemmeno. C non inventa nulla.',
     'r.fq':'✋ Dopo ogni risposta, A mostra da 1 a 5 dita: «Quanto ho voluto difendere la mia opinione?»',
     'r.rot':'🔁 Dopo ogni turno cambiate ruolo. Così ogni persona interpreta ogni ruolo una volta.',
     'r.round':'Turno <b id="t1n">1</b> di 3',
     'd.kick':'2 — TEMA · BILANCIO',
     'd.h1':'Che cosa avete notato?',
     'd.l0':'A · L’AFFERMAZIONE',
-    'd.t0':'«Gli spinaci sono particolarmente ricchi di ferro.»',
+    'd.t0':'«Le verdure surgelate non hanno quasi più vitamine.»',
     'd.l1':'B · CONTRADDICE (SMENTITA)',
     'd.t1':'«Non è vero.»',
     'd.l2':'C · PRENDE SUL SERIO E AGGIUNGE UN FATTO VERO (BYPASSING)',
-    'd.t2':'«Capisco perché per te è importante. Gli spinaci forniscono molta vitamina K e acido folico.»',
+    'd.t2':'«Capisco perché per te è importante. Le verdure surgelate vengono spesso congelate poche ore dopo il raccolto.»',
     'd.f1':'Il <b>bypassing</b> lascia in piedi l’affermazione. Mette qualcosa di <b>vero</b> sull’altro piatto della bilancia.',
     'd.f2':'Nello studio ha funzionato <b>un po’</b> meglio di una breve smentita. Valeva per notizie false che le persone avevano appena letto.',
     'd.f3':'Quando le persone si erano già fatte un’opinione, non c’era <b>nessun</b> vantaggio. Lo studio non ha testato le convinzioni radicate in una conversazione faccia a faccia. È quello che avete appena provato voi.',
-    'd.foot':'Granados Samayoa &amp; Albarracín, Università della Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · L’esempio degli spinaci è nostro.',
+    'd.foot':'Granados Samayoa &amp; Albarracín, Università della Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687 · L’esempio delle verdure surgelate è nostro.',
     's7.kick':'3 — DISCUSSIONE · DOV’È IL LIMITE',
     's7.ap':'Non è una voce, è una preoccupazione vera. Chi risponde solo con un altro vantaggio sta scappando. Prima si riconosce la preoccupazione. Solo dopo si continua a parlare.',
     's7.cp':'Se esistono singoli casi veri, prima li si riconosce. Poi si corregge la generalizzazione. Chi qui usa solo il bypassing abbellisce il problema.',
@@ -764,7 +770,7 @@
     's2.h1':'Aggirare invece di smentire','s2.lede':'Rispondere a una notizia falsa senza limitarsi a contraddirla',
     'ag.1':'Intro','ag.v':'Video','ag.2':'Tema','ag.3':'Discussione','ag.4':'Da ricordare',
     'sv.kick':'2 — VIDEO','sv.ph':'▶ Video su Facebook — codice QR o link a destra','sv.h1':'Che cos’è il bypassing?','sv.lede':'Mini Philosophy spiega la tecnica in 90 secondi — in inglese, con sottotitoli.','sv.fb':'Il video non parte? Scansiona il QR o apri il link:','sv.foot':'Video: Mini Philosophy, «The Bypassing Technique» (Facebook, 1:29)',
-    'sb.kick':'2 — VIDEO · IN BREVE','sb.h1':'Il bypassing in quattro frasi','sb.w':'Cosa','sb.wt':'Non contraddire, aggiungere qualcosa di vero.','sb.h':'Come','sb.ht':'Fatto vero, stesso oggetto, direzione opposta.','sb.q':'Quando','sb.qt':'Affermazioni brevi, prima che l’opinione sia fatta.','sb.l':'Limite','sb.lt':'Solo fatti veri, detti apertamente — niente manipolazione.','sb.foot':'Il video dice «non fare fact-checking» — lo studio no: un fact-check dettagliato resta efficace.',
+    'sb.kick':'2 — VIDEO · IN BREVE','sb.h1':'Il bypassing in quattro frasi','sb.w':'Cosa','sb.wt':'Non si contraddice. Si aggiunge qualcosa di vero.','sb.h':'Come','sb.ht':'Si dice un fatto vero sulla stessa cosa, che va nella direzione opposta.','sb.q':'Quando','sb.qt':'Funziona con affermazioni brevi, prima che qualcuno si sia fatto un’opinione.','sb.l':'Limite','sb.lt':'Si dice solo ciò che è vero, e lo si dice apertamente. Tutto il resto sarebbe manipolazione.','sb.foot':'Il video dice «non fare fact-checking» — lo studio no: un fact-check dettagliato resta efficace.',
     's6.kick':'3 — DISCUSSIONE APERTA','s6.h1':'Che ne pensate?','s6.m1':'💬 Dove avete visto una smentita ritorcersi contro?','s6.m2':'💬 Quando il bypassing vi sembrerebbe manipolatorio?','s6.m3':'💬 Lo usereste — e dove no?',
     's7.h1':'Corretto o scappatoia?','s7.al':'ESEMPIO · UNA PREOCCUPAZIONE VERA','s7.ah':'«Il lupo sbrana le nostre pecore.»','s7.cl':'ESEMPIO · UN FONDO DI VERITÀ','s7.ch':'«Le iniziative riescono solo con firme falsificate.»','s7.punch':'Il bypassing aggiunge un’affermazione <b>vera</b> a una <b>falsa</b>. Lo spin fa sparire una preoccupazione legittima.',
     's11.r1':'<b>Intro</b> — slide QR, <a href="https://dmatters.org/?session=bypassing&amp;host=1">apri la vista beamer</a>, gioca le 3 domande. Le spiegazioni le mostra l’app.','s11.r2':'<b>Video</b> — reel dalla slide (1:29, inglese). Bloccato? QR o link. Poi la versione in quattro frasi.','s11.r5':'<b>Da ricordare</b> — kit, bottom line sulla Master Checklist, stella Communication ★. Mai tagliare. Poi cuscinetto, il giro.',
@@ -817,6 +823,7 @@
      dann öffnet jede Person ihre Rolle auf dem Handy (content/rolle-bypassing.html). */
   if (new URLSearchParams(location.search).get('qr') === '1') ['a','b','c'].forEach(function(r){
     make('qr-r' + r, 'https://dmatters.org/content/rolle-bypassing.html?r=' + r + (L !== 'de' ? '&lang=' + L : ''), 3);
+    document.querySelector('.trio.roles').classList.add('qr');
   });
   /* Ein Reiter, der umbricht, schiebt den Folieninhalt nach unten statt ihn zu überdecken. */
   document.querySelectorAll('.slide > .do').forEach(function(d){

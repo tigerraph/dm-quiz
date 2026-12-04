@@ -97,9 +97,13 @@ hat. Sie sind unsere Beispiele und stammen nicht aus dem Paper:
 
 | A sagt | C antwortet mit Bypassing |
 |---|---|
-| «Nach dem Essen soll man nicht schwimmen.» | «Schwimmen trainiert den ganzen Körper und schont die Gelenke.» |
-| «Spinat hat besonders viel Eisen.» | «Spinat liefert viel Vitamin K und Folsäure.» |
 | «Die Mikrowelle zerstört die Vitamine.» | «Für kleine Portionen braucht die Mikrowelle weniger Strom als der Herd.» |
+| «Tiefkühlgemüse hat kaum noch Vitamine.» | «Tiefkühlgemüse wird oft wenige Stunden nach der Ernte schockgefroren.» |
+| «Generika wirken schlechter als das Original.» | «Generika sind in der Schweiz meist deutlich günstiger als das Original.» |
+
+Warum diese drei: Eine Bypassing-Antwort muss in die **andere** Richtung zeigen. Die
+Behauptung lässt die Sache schlecht aussehen, die Antwort nennt eine wahre Tatsache,
+die dieselbe Sache gut aussehen lässt. Sie widerlegt die Behauptung nicht.
 
 **Die Auswertung (Folie 9).** Frage den Raum: «Bei welcher Antwort wolltet ihr euch
 weniger verteidigen?» Dann ordnest du ein. Die Studie fand einen kleinen Vorteil für
