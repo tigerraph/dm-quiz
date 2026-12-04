@@ -314,3 +314,5 @@ body.site .acct .btn{min-height:44px; display:inline-flex; align-items:center; j
 .runcard .step .lnk{display:flex; width:max-content; max-width:100%;}
 .mysign{max-width:440px; margin-top:22px;}
 .mysign .acct{margin-top:12px; width:100%;}
+/* the topic links on the star cards: a full tap target (review 04.12.2026) */
+.mystars .pillcard .matlink{display:inline-flex; align-items:center; min-height:44px;}

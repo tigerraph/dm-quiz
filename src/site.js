@@ -27,7 +27,7 @@ const SITE_T = {
   acctLbl:(n,k)=>`Account: ${n}, ${k} ${k === 1 ? "star" : "stars"}`, close:"Close",
   signedAs:"You are signed in with this address.", changeName:"Change my name",
   people:"People", peopleWhat:"Who is a moderator, who has which stars.", signOut:"Sign out", deleteMine:"Delete my account",
-  runLbl:"For you as moderator · only you see this", runH:"Run this session", draft:"Draft",
+  runLbl:"For you as moderator · only you see this", runH:"Run this session", runHT:x=>`Run this session: ${x}`, draft:"Draft",
   before:"Before", during:"During", after:"After",
   beforeCard:"Print the topic card: the session on one page, also the fallback without slides.",
   guide:"Step-by-step guide", guideWhat:"How to run this topic, minute by minute (German).",
@@ -55,12 +55,12 @@ const SITE_T = {
   acctLbl:(n,k)=>`Account: ${n}, ${k} ${k === 1 ? "Stern" : "Sterne"}`, close:"Schliessen",
   signedAs:"Mit dieser Adresse bist du angemeldet.", changeName:"Meinen Namen ändern",
   people:"Personen", peopleWhat:"Wer moderiert, wer welche Sterne hat.", signOut:"Abmelden", deleteMine:"Meinen Account löschen",
-  runLbl:"Für dich als Moderator:in · nur du siehst das", runH:"Diese Session leiten", draft:"Entwurf",
+  runLbl:"Für dich als Moderator:in · nur du siehst das", runH:"Diese Session leiten", runHT:x=>`Diese Session leiten: ${x}`, draft:"Entwurf",
   before:"Vorher", during:"Während", after:"Danach",
   beforeCard:"Drucke die Themenkarte: die Session auf einer Seite, auch für den Fall ohne Folien.",
   guide:"Schritt-für-Schritt-Anleitung", guideWhat:"So läuft das Thema, Minute für Minute.",
-  duringT:"Die Folien tragen alles: den QR-Code zum Mitmachen, das Quiz auf der Leinwand und den Knopf «★ Stern vergeben» auf der Take-away-Folie.",
-  duringNoAward:"Die Folien tragen den QR-Code zum Mitmachen und das Quiz auf der Leinwand. Am Schluss öffnest du «Stern vergeben», dann können alle Handys ihn abholen.",
+  duringT:"Auf den Folien ist alles drauf: der QR-Code zum Mitmachen, das Quiz auf der Leinwand und der Knopf «★ Stern vergeben» auf der Take-away-Folie.",
+  duringNoAward:"Auf den Folien sind der QR-Code zum Mitmachen und das Quiz auf der Leinwand. Am Schluss öffnest du «Stern vergeben», dann können alle Handys ihn abholen.",
   present:"Präsentieren ▶",
   afterT:"Sieh nach, wer einen Stern abgeholt hat. Hat ihn jemand verpasst? Vergib ihn von Hand im Leinwand-Quiz.", seeWho:"Sterne & Personen",
   allMat:n=>`Alles Material (${n})`, slidesPdf:"Folien als PDF", slidesPdfWhat:"Offline-Kopie der Präsentation.",
@@ -83,7 +83,7 @@ const SITE_T = {
   acctLbl:(n,k)=>`Compte : ${n}, ${k} ${k === 1 ? "étoile" : "étoiles"}`, close:"Fermer",
   signedAs:"Tu es connecté·e avec cette adresse.", changeName:"Changer mon nom",
   people:"Personnes", peopleWhat:"Qui modère, qui a quelles étoiles.", signOut:"Se déconnecter", deleteMine:"Supprimer mon compte",
-  runLbl:"Pour toi qui modères · toi seul·e vois ceci", runH:"Animer cette session", draft:"Brouillon",
+  runLbl:"Pour toi qui modères · toi seul·e vois ceci", runH:"Animer cette session", runHT:x=>`Animer cette session : ${x}`, draft:"Brouillon",
   before:"Avant", during:"Pendant", after:"Après",
   beforeCard:"Imprime la fiche thème : la session sur une page, aussi comme solution de repli sans diapositives.",
   guide:"Guide pas à pas", guideWhat:"Comment animer ce thème, minute par minute (en allemand).",
@@ -111,7 +111,7 @@ const SITE_T = {
   acctLbl:(n,k)=>`Account: ${n}, ${k} ${k === 1 ? "stella" : "stelle"}`, close:"Chiudi",
   signedAs:"Hai effettuato l’accesso con questo indirizzo.", changeName:"Cambia il mio nome",
   people:"Persone", peopleWhat:"Chi modera, chi ha quali stelle.", signOut:"Esci", deleteMine:"Elimina il mio account",
-  runLbl:"Per te che moderi · lo vedi solo tu", runH:"Condurre questa sessione", draft:"Bozza",
+  runLbl:"Per te che moderi · lo vedi solo tu", runH:"Condurre questa sessione", runHT:x=>`Condurre questa sessione: ${x}`, draft:"Bozza",
   before:"Prima", during:"Durante", after:"Dopo",
   beforeCard:"Stampa la scheda tema: la sessione in una pagina, utile anche senza slide.",
   guide:"Guida passo passo", guideWhat:"Come condurre questo tema, minuto per minuto (in tedesco).",
@@ -811,7 +811,7 @@ function runCardHtml(id, info){
     : `<p>${esc(S.beforeCard)}</p><a class="lnk" href="${esc(pdfPath("topic-card-" + id, kl))}" target="_blank" rel="noopener">${esc(S.topicCard)} (PDF) ›</a>`;
   const tag = s.draft ? `<span class="tag draft">${esc(S.draft)}</span>` : s.date ? `<span class="tag next">${esc(longDate(s.date))}</span>` : "";
   return `<div class="lbl">${esc(S.runLbl)}</div>
-    <h2 id="runh">${esc(S.runH)}: ${esc(L(s.title) || id)}</h2>
+    <h2 id="runh">${esc(S.runHT(L(s.title) || id))}</h2>
     ${tag ? `<p class="tagline">${tag}</p>` : ""}
     <div class="step"><span class="ic" aria-hidden="true">🖨</span><div><b class="h">1 · ${esc(S.before)}</b>${before}
       ${info.guide ? `<a class="lnk" href="content/guide-${esc(encodeURIComponent(id))}.html" target="_blank" rel="noopener">${esc(S.guide)} ›</a>` : ""}</div></div>
