@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wahlen — Democracy Matters</title>
+<script>
+/* One page per session (concept A, 04.12.2026): this take-home page opens inside the session's
+   page (../?view=session&id=…, «Read on»), so the address on the slides lands there. ?embed=1 is that frame. */
+(function(){
+  var q = location.search; if(/[?&]embed=1/.test(q) || window.top !== window) return;
+  var id = location.pathname.split('/').pop().replace(/\.html$/, ''), l = (q.match(/[?&]lang=(de|en|fr|it)\b/) || [])[1];
+  try{ l = l || localStorage.getItem('dm-lang'); }catch(e){}
+  location.replace('../?view=session&id=' + encodeURIComponent(id) + (l ? '&lang=' + l : '') + '#readon');
+})();
+</script>
 <style>
   @font-face{font-family:'Poppins';font-style:normal;font-weight:400;
     src:url(../assets/fonts/poppins-400-latin.woff2) format('woff2');

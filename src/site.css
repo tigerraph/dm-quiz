@@ -224,3 +224,93 @@ body.site .acct .btn{min-height:44px; display:inline-flex; align-items:center; j
   .c-soon{grid-template-columns:repeat(4,minmax(0,1fr));}
 }
 @media (prefers-reduced-motion:reduce){ .c-say{transition:none;} }
+
+/* ---------- concept A «One bar, three places» (Rafa, 04.12.2026) ---------- */
+/* the account button: «Name · n ★», cream like a post-it, opens the account sheet */
+.acctbtn{min-height:44px; max-width:min(52vw,260px); display:inline-flex; align-items:center; gap:4px; border:0; border-radius:12px;
+  background:var(--cream); color:var(--ink); font:inherit; font-weight:800; font-size:.9rem; padding:0 13px; cursor:pointer; white-space:nowrap;}
+.acctbtn .nm{overflow:hidden; text-overflow:ellipsis; min-width:0;}
+.acctbtn:focus-visible{outline:3px solid var(--teal); outline-offset:3px;}
+.sbar .btn.ghost.small{color:#fff;}
+/* the sheet: rises from the bottom on a phone (Apple sheet), hangs under the bar on a wide screen */
+.sheetwrap{position:fixed; inset:0; z-index:50;}
+.sheetwrap .dim{position:absolute; inset:0; background:rgba(10,14,17,.6); animation:shfade .2s;}
+.asheet{position:absolute; left:0; right:0; bottom:0; max-height:92dvh; overflow:auto; background:var(--dark-2); color:#fff;
+  border-radius:22px 22px 0 0; padding:10px 18px calc(24px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.5);
+  animation:shup .24s ease-out; text-align:left;}
+.asheet .grab{width:44px; height:5px; border-radius:3px; background:rgba(255,255,255,.25); margin:0 auto 12px;}
+.asheet h2{font-size:1.3rem; line-height:1.15; margin:0; padding-right:44px; overflow-wrap:anywhere;}
+.asheet .x{position:absolute; top:8px; right:10px; width:44px; height:44px; border:0; background:none; color:rgba(255,255,255,.7);
+  font-size:1.2rem; cursor:pointer; border-radius:10px;}
+.asheet .acct{margin-top:14px; width:100%; align-items:stretch;}
+.asheet .acct .row{display:flex; gap:10px; flex-wrap:wrap;}
+.asheet .lnk.danger{color:var(--wrong); font-size:.86rem; margin-top:6px;}
+.asheet .msg{margin:10px 0 0;}
+.asheet .x:focus-visible,.asheet .slist a:focus-visible,.asheet .slist button:focus-visible,.asheet .lnk:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+@keyframes shup{from{transform:translateY(30px); opacity:0}} @keyframes shfade{from{opacity:0}}
+@media (min-width:821px){
+  .asheet{left:auto; right:max(24px, calc((100vw - 1080px) / 2 + 28px)); top:72px; bottom:auto; width:380px; border-radius:18px; padding:16px 20px 20px;}
+  .asheet .grab{display:none;}
+}
+@media (prefers-reduced-motion:reduce){ .sheetwrap .dim,.asheet{animation:none;} }
+
+/* lists of rows: icon · title + one line · chevron (account sheet, session page, all material) */
+.slist{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:0;}
+.slist li > a,.slist li > button,.slist li > .li,.readon > summary{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center;
+  width:100%; min-height:56px; padding:10px 0; border:0; border-bottom:1px solid rgba(255,255,255,.08); background:none;
+  color:#fff; font:inherit; text-align:left; text-decoration:none; cursor:pointer;}
+.slist li > .li{cursor:default;}
+.slist .ic{font-size:1.2rem; text-align:center;}
+.slist b,.readon b{display:block; font-weight:800; font-size:.98rem;}
+.slist b.em{overflow-wrap:anywhere;}
+.slist .w,.readon .w{display:block; font-size:.82rem; color:rgba(255,255,255,.66);}
+.slist .go,.readon .go{color:var(--teal); font-weight:800;}
+.slist .fmt{font-size:.72rem; font-weight:800; color:var(--teal);}
+.slist a:focus-visible,.slist button:focus-visible,.readon > summary:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+
+/* My DM */
+.site .banner.good{margin:4px 0 12px;}
+.mystars .passgrid{width:100%; max-width:440px; margin-top:12px;}
+.mystars .pills{margin-top:14px;}
+.mystars .rules{text-align:left;}
+
+/* session page: one column under the hero; the take-home page opens in place */
+.site h1.h2{font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.05; margin-top:6px;}
+.scol{max-width:760px; margin-top:22px;}
+.scol > h2{font-size:1rem; margin-top:26px;}
+.scol .why{margin-top:0;}
+.replay{margin:18px 0 0;}
+.replay .btn{min-height:48px; display:inline-flex; align-items:center;}
+.scol > .rules{text-align:left; margin-top:6px;}
+.readon > summary{list-style:none;}
+.readon > summary::-webkit-details-marker{display:none;}
+.readon[open] > summary .go{transform:rotate(180deg);}
+.readbody iframe{width:100%; min-height:240px; border:0; display:block; background:transparent; margin-top:8px;}
+
+/* «Run this session»: one card for the moderator, before · during · after */
+.runcard{background:var(--dark-2); border:2px solid var(--cream); border-radius:18px; padding:16px 18px; margin:8px 0 18px; scroll-margin-top:16px;}
+.runcard .lbl{font-weight:800; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cream);}
+.runcard h2{font-size:1.35rem; line-height:1.2; margin-top:6px;}
+.runcard .tagline{margin:8px 0 0;}
+.runcard .step{display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; padding:14px 0 6px; border-top:1px solid rgba(255,255,255,.1); margin-top:14px;}
+.runcard .step + .step{margin-top:0;}
+.runcard .step > .ic{font-size:1.3rem; text-align:center;}
+.runcard b.h{display:block; font-weight:800; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--teal);}
+.runcard .step p{margin:2px 0 0; font-size:.94rem;}
+.runcard .acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;}
+.runcard .acts .btn{min-height:48px; display:inline-flex; align-items:center;}
+.runcard .allmat{display:block;}
+.runcard .allmat > summary{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center; min-height:48px; cursor:pointer; list-style:none;}
+.runcard .allmat > summary::-webkit-details-marker{display:none;}
+.runcard .allmat > summary .ic{font-size:1.3rem; text-align:center;}
+.runcard .allmat > summary .go{color:var(--teal); font-weight:800;}
+.runcard .allmat[open] > summary .go{transform:rotate(180deg);}
+.runcard .allmat > summary:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+.runcard .allmat .slist li > a,.runcard .allmat .slist li > button{grid-template-columns:minmax(0,1fr) auto;}
+.runcard .qrline{margin-top:14px;}
+@media (min-width:821px){ .runcard{padding:20px 24px;} .runcard .steps{display:grid;} }
+@media (max-width:560px){ .runcard .qrline{display:none;} }
+.site h1 + .sub{margin-top:8px;}
+.runcard .step .lnk{display:flex; width:max-content; max-width:100%;}
+.mysign{max-width:440px; margin-top:22px;}
+.mysign .acct{margin-top:12px; width:100%;}

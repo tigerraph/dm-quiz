@@ -747,6 +747,8 @@ let lang = store.get("lang", (()=>{
   return LANGS.includes(n) ? n : "en";
 })());
 if(!LANGS.includes(lang)) lang = "en";
+/* ?lang=xx: a link that names its language wins (the take-home addresses on the slides carry one) */
+if(LANGS.includes(params.get("lang"))){ lang = params.get("lang"); store.set("lang", lang); }
 
 let registry=null, pack=null, TIME=20000;
 let phase="boot";              // boot | site-home | site-session | login | error | join | lobby | question | reveal | done | solo*
@@ -947,8 +949,7 @@ async function boot(){
   if(DEMO && !HOST) return renderPassport();
   if(VIEW === "mydm" && !HOST){
     if(SESSION && registry[SESSION]) return openStarQr();
-    if(!SESSION) passBack = goHome;
-    return renderPassport();
+    return renderPassport();             // the bar leads home; no extra Back button
   }
   if(VIEW === "daily" && !HOST){ passBack = goHome; return openDaily(); }
   if(VIEW === "session" && !HOST) return renderSessionPage(params.get("id") || "");
@@ -1174,7 +1175,7 @@ function myRank(){
 
 /* ---------------- join ---------------- */
 function renderJoin(){
-  phase="join";
+  phase="join"; document.body.classList.remove("site");   // the game keeps its quiet full screen
   justClaimed=false;
   const solo = !LIVE;
   app.innerHTML = `<div class="corner">${ctl()}</div>
@@ -1190,10 +1191,8 @@ function renderJoin(){
     <button class="btn" id="go">${esc(solo ? t().play : t().join)}</button>
     <p class="rules">${esc(t().meta(pack.questions.length, Math.round(TIME/1000)))}</p>
     ${solo ? `<p class="brandline">📱 ${esc(t().soloTitle)}</p>` : ""}
-    <button class="btn ghost small" id="mydm">${esc(t().myDM)} ★</button>
   </div>`;
   bindLangPills(); bindCtl();
-  document.getElementById("mydm").onclick = ()=>{ passBack=renderJoin; renderPassport(); };
   const inp = document.getElementById("pname");
   const go = async ()=>{
     myName = (inp.value||"").trim().slice(0,14) || "???";
@@ -1283,8 +1282,7 @@ function onPlayerPhase(st){
 }
 function renderPlayerLobby(){
   phase="lobby";
-  app.innerHTML = `<div class="corner">${ctl()}
-    <button class="iconbtn" id="mydmbtn" title="My DM">★</button></div>
+  app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
     ${wordmarkHtml()}
     <h1>${esc(t().lobbyTitle)}, ${esc(myName)}</h1>
@@ -1293,8 +1291,6 @@ function renderPlayerLobby(){
     <div id="rescueslot">${rescueHtml()}</div>
   </div>`;
   bindCtl(); paintLobbyCount(); if(rescue) paintRescue();
-  document.getElementById("mydmbtn").onclick =
-    ()=>{ passBack=renderPlayerLobby; renderPassport(); };
 }
 function paintLobbyCount(){
   const el = document.getElementById("lobbycount");
@@ -1833,7 +1829,7 @@ function bindDailyEntry(back){
   if(b) b.onclick = ()=>{ A.tap(); passBack = back; openDaily(); };
 }
 async function openDaily(){
-  phase="daily-load";
+  phase="daily-load"; document.body.classList.remove("site");
   try{
     if(!registry) registry = await loadJSON("packs/sessions.json");
     const files = [...new Set(Object.values(registry).filter(s=>s && !s.draft && s.pack).map(s=>s.pack))];
@@ -2027,11 +2023,11 @@ function renderClaim(){
   justClaimed=false;
   const pillar = pillarOf();
   if(!pillar || store.get(claimKey(), false)) return renderPassport();
-  phase="claim";
+  phase="claim"; document.body.classList.remove("site");
   app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
     ${langPills()}
-    ${wordmarkHtml("", t().curriculum)}
+    ${wordmarkHtml("", "")}
     <div class="claimstar">★</div>
     <h1>${esc(t().claimTitle)}</h1>
     <p class="sub">${esc(L(PILLARS[pillar]))} · ${esc(sessionTitle())}</p>
@@ -2315,17 +2311,24 @@ function demoStars(){
   });
   return out;
 }
-function renderPassport(){
-  phase="passport";
-  paintPassport(DEMO ? demoStars() : mergeStars(localStars(), null));
-  // (the hidden ⚙️ admin entry is gone: moderators find their kit on each session page, concept B)
-  if(!DEMO && SUPA_URL){
-    // Refresh only the star grid when the data lands — a full repaint here
-    // would wipe whatever the user is typing into the account form.
-    fetchMyStars().then(remote=>{
-      if(phase==="passport" && remote) paintPassGrid(mergeStars(localStars(), remote));
-    });
-  }
+/* My DM (concept A, 04.12.2026): the passport is no longer a page of its own. Signed in,
+   it is the start page: the next session, your stars, the daily lesson, earlier sessions;
+   the account sits behind the bar's «Name · n ★» button. Signed out, it asks to sign in
+   and shows the stars this phone holds. Same page for ?view=mydm and the star QR. */
+async function renderPassport(){
+  phase="passport"; document.body.classList.add("site");
+  acctRender = renderPassport;
+  paintPassport(DEMO ? demoStars() : mergeStars(localStars(), remoteStars));
+  if(DEMO) return;
+  const role = siteRole;
+  await resolveRole();
+  if(phase!=="passport") return;
+  if(role !== siteRole) paintPassport(mergeStars(localStars(), remoteStars));
+  if(SUPA_URL) fetchMyStars().then(remote=>{
+    if(!remote) return;
+    remoteStars = remote;
+    if(phase==="passport"){ paintPassGrid(mergeStars(localStars(), remote)); paintBarStars(); }
+  }).catch(()=>{});
 }
 function passGridHtml(stars){
   const byP = {}; PILLAR_IDS.forEach(p=>byP[p]=[]);
@@ -2348,8 +2351,8 @@ function passGridHtml(stars){
             ${Array.from({length:Math.max(0, tg-got.length)},
               ()=>`<span class="starcol off">☆<small>&nbsp;</small></span>`).join("")}
           </div>
-          ${mats.map(id=>`<a class="matlink" target="_blank" rel="noopener"
-            href="content/${encodeURIComponent(id)}.html">📖 ${esc(L(registry[id].title)||id)}</a>`).join("")}
+          ${mats.map(id=>`<a class="matlink"
+            href="?view=session&amp;id=${encodeURIComponent(id)}">📖 ${esc(L(registry[id].title)||id)}</a>`).join("")}
           </div>`;
       }).join("")}
     </div>
@@ -2364,60 +2367,45 @@ function paintPassGrid(stars){
 function paintPassport(stars){
   const waiting = !DEMO && SESSION && LIVE && pollId
     && (!liveState || liveState.phase==="done" || !liveState.phase);
-  app.innerHTML = `<div class="corner">${ctl()}</div>
-  <div class="screen">
-    ${langPills()}
-    ${wordmarkHtml("", t().curriculum)}
-    <h1>${esc(t().myDM)}</h1>
-    <p class="sub">${myName && !nameEdit ? esc(myName)+" · " : ""}${esc(t().passportSub)}</p>
-    ${DEMO ? "" : nameEdit ? `
-      <div class="namewrap"><input id="pname" maxlength="14" value="${esc(myName)}"
-        placeholder="${esc(t().namePh)}" autocomplete="nickname" enterkeyhint="done"></div>
-      <div class="pills">
-        <button class="btn small" id="nsave">${esc(t().save)}</button>
-        <button class="btn ghost small" id="ncancel">${esc(t().cancel)}</button>
-      </div>`
-      : `<button class="btn ghost small" id="nedit">✎ ${esc(t().rename)}</button>`}
-    ${justClaimed ? `<div class="banner good">${esc(t().claimedTitle)}</div>` : ""}
-    <div id="passgridslot" style="display:contents">${passGridHtml(stars)}</div>
-    ${!DEMO && pack && reviewData() ? `<button class="btn ghost small" id="reviewbtn">📝 ${esc(t().reviewBtn)}</button>` : ""}
-    ${DEMO ? `<div class="pills">${DEMO_SPECS.map((s,i)=>
+  const signed = !!AUTH && !DEMO;
+  const grid = `<div id="passgridslot" style="display:contents">${passGridHtml(stars)}</div>`;
+  const review = !DEMO && pack && reviewData() ? `<div class="stack"><button class="btn ghost small" id="reviewbtn">📝 ${esc(t().reviewBtn)}</button></div>` : "";
+  const extras = `${waiting ? `<p class="rules waitdot">${esc(t().waitingSession)}</p>` : ""}
+    ${passBack ? `<div class="stack"><button class="btn ghost small" id="pback">${esc(t().back)}</button></div>` : ""}`;
+  let main;
+  if(signed) main = `${myDmHeroHtml()}
+    <div class="two">
+      <div class="mystars"><h2>${esc(st().yourStars)}</h2>${grid}${review}${dailyEntryHtml()}</div>
+      ${earlierHtml()}
+    </div>`;
+  else if(DEMO) main = `<div class="mystars">${grid}<div class="pills">${DEMO_SPECS.map((s,i)=>
         `<button class="pill ${i===demoProfile?"on":""}" data-demo="${i}">${s.reduce((a,b)=>a+b,0)} ★</button>`).join("")}
-      </div><p class="rules">${esc(t().demoNote)}</p>` : ""}
-    ${DEMO ? "" : acctHtml()}
-    ${waiting ? `<p class="rules waitdot">${esc(t().waitingSession)}</p>` : ""}
-    ${passBack ? `<button class="btn ghost small" id="pback">${esc(t().back)}</button>` : ""}
-  </div>`;
-  bindLangPills(); bindCtl(); bindAcct();
+      </div><p class="rules">${esc(t().demoNote)}</p></div>`;
+  // signed out: the stars this phone holds, then today's account form right here, so a star just
+  // collected is saved without leaving the page (the star fix, #36); the one sign-in replaces the form later
+  else main = `${stars.length || justClaimed ? `<div class="mystars">${grid}</div>` : ""}${review}
+    <div class="mysign"><p class="sub">${esc(st().myDmSign)}</p>${acctHtml()}</div>`;
+  app.innerHTML = `${oneBar()}
+    ${justClaimed ? `<div class="banner good">${esc(t().claimedTitle)}</div>` : ""}
+    <h1>${esc(t().myDM)}</h1>
+    ${main}
+    ${extras}`;
+  bindSiteBar();
+  if(signed){ bindDailyEntry(renderPassport); myDmHeroTag(); }
+  else if(!DEMO) bindAcct();
   const rb=document.getElementById("reviewbtn");
-  if(rb) rb.onclick=()=>renderReview();
+  if(rb) rb.onclick=()=>{ document.body.classList.remove("site"); renderReview(); };
   app.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
     demoProfile=+b.dataset.demo; renderPassport(); });
   const pb=document.getElementById("pback");
-  if(pb) pb.onclick=()=>{ const f=passBack; passBack=null; justClaimed=false; f(); };
-  // name editing (sketch: Name field on My DM). Local only — the next join
-  // writes the new name to the roster, newest row wins.
-  const ne=document.getElementById("nedit");
-  if(ne) ne.onclick=()=>{ nameEdit=true; renderPassport(); };
-  const saveName=()=>{
-    const v=(document.getElementById("pname").value||"").trim().slice(0,14);
-    if(v){ myName=v; store.set("name", v); }
-    nameEdit=false; renderPassport();
-  };
-  const ns=document.getElementById("nsave");
-  if(ns) ns.onclick=saveName;
-  const ni=document.getElementById("pname");
-  if(ni && nameEdit) ni.addEventListener("keydown", e=>{ if(e.key==="Enter") saveName(); });
-  const nc=document.getElementById("ncancel");
-  if(nc) nc.onclick=()=>{ nameEdit=false; renderPassport(); };
+  if(pb) pb.onclick=()=>{ const f=passBack; passBack=null; justClaimed=false; document.body.classList.remove("site"); f(); };
 }
-let nameEdit=false;
 
 /* ---------------- quiz review (My DM) ----------------
    The player's own answers vs. the right ones, with each question's Why —
    for reading back through the quiz during the video block. */
 function renderReview(){
-  phase="review";
+  phase="review"; document.body.classList.remove("site");
   const rev = reviewData() || { answers:{} };
   app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
@@ -2605,7 +2593,10 @@ function pageTitle(){
   return sub ? sub + " — " + brand : brand;
 }
 function syncTitle(){ const x = pageTitle(); if(document.title !== x) document.title = x; }
-new MutationObserver(syncTitle).observe(app, { childList:true });
+/* The site layout (one bar, wider page) belongs to the site pages and My DM only; the game,
+   the daily lesson and the beamer keep their own full screen, whichever way a phone gets there. */
+function syncLayout(){ document.body.classList.toggle("site", !HOST && (SITE_PHASES.includes(phase) || phase === "passport")); }
+new MutationObserver(()=>{ syncLayout(); syncTitle(); }).observe(app, { childList:true });
 
 __AUDIO__
 

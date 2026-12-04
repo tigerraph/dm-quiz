@@ -17,10 +17,11 @@ Skin: [`docs/design-tokens.md`](docs/design-tokens.md)
 
 | URL | What it is |
 |---|---|
-| `/` | Start page **My DM**: the next session big, your stars, earlier sessions (concept B «Session first», Rafa 03.11.2026) |
-| `/?view=session&id=<id>` | One page per session: bottom line, links for everyone; the **Moderator kit** for a logged-in moderator |
+| `/` | Visitors: the **Poster**. Signed in: **My DM**, the next session big, your stars (the passport), the daily lesson, earlier sessions (concept A «One bar, three places», Rafa 04.12.2026) |
+| `/?view=session&id=<id>` | One page per session: bottom line, replay, links for everyone, **Read on** (the take-home page, in place); the **Run this session** card for a logged-in moderator |
 | `/?view=login` | The My DM account form on its own page (`&next=` returns to the page you came from) |
-| `/?view=mydm` | The star passport (the star QR on the slides lands here) |
+| `/?view=mydm` | My DM (the star QR on the slides lands here) |
+| `content/<id>.html` | The take-home page: forwards to its session page with «Read on» open (`?embed=1` is the frame) |
 | `/?session=<id>&solo=1` | Replay the quiz alone, even while the database is up |
 | `/?session=<id>` | Player view — join from a phone and follow the beamer |
 | `/?session=<id>&host=1` | Host view for the beamer — drives the game |
@@ -249,13 +250,16 @@ drafts (it lists them) and also checks the admin page below.
 
 ## Moderator kit and admin view
 
-Since concept B (03.11.2026) moderators find everything on the session's own page: log in
-(`?view=login`) with an account in `dm_admins`, open a session, and the **Moderator kit** sits
-below the public part: Present ▶ + copy link, the first four slides, before / during / after
-(slips, topic card, slides PDF, the step-by-step guide, big-screen quiz, award the star, take-home
-page) and the run-sheet QR. Its labels are English, its language switch picks the material.
-It hides the kit from everyone else, but the files themselves stay public URLs, as before.
-The admin page below stays for **Stars & people** (linked from the kit) and for `check-topic`.
+Since concept A (04.12.2026) every page carries the same bar: «Democracy Matters» (home), the one
+language switch, and «Sign in» or the account button «Name · n ★» (name, password, **People** for
+admins, sign out, delete). Moderators sign in with an account in `dm_admins`, open a session, and the
+**Run this session** card sits on top: 1 · Before (slips or topic card, step-by-step guide),
+2 · During (Present ▶; «Award the star» only for a deck without the take-away button),
+3 · After (Stars & people), and **All material** behind one tap (topic card, slides PDF, guide,
+games, run sheet + QR, big-screen quiz, quiz as player, rehearsal quiz, copy the slides link).
+Its labels follow the bar's language, and so does the material where that language exists.
+It hides the card from everyone else, but the files themselves stay public URLs, as before.
+The admin page below stays for **Stars & people** (People in the account menu) and for `check-topic`.
 
 https://tigerraph.github.io/dm-quiz/content/admin.html follows the moderator's journey, desktop and
 phone. Per topic: one **Slides** button (EN by default, language dropdown) and **Copy link** to hand
