@@ -627,6 +627,98 @@ body.site .acct .btn{min-height:44px; display:inline-flex; align-items:center; j
 }
 @media (prefers-reduced-motion:reduce){ .c-say{transition:none;} }
 
+/* ---------- concept A «One bar, three places» (Rafa, 04.12.2026) ---------- */
+/* the account button: «Name · n ★», cream like a post-it, opens the account sheet */
+.acctbtn{min-height:44px; max-width:min(52vw,260px); display:inline-flex; align-items:center; gap:4px; border:0; border-radius:12px;
+  background:var(--cream); color:var(--ink); font:inherit; font-weight:800; font-size:.9rem; padding:0 13px; cursor:pointer; white-space:nowrap;}
+.acctbtn .nm{overflow:hidden; text-overflow:ellipsis; min-width:0;}
+.acctbtn:focus-visible{outline:3px solid var(--teal); outline-offset:3px;}
+.sbar .btn.ghost.small{color:#fff;}
+/* the sheet: rises from the bottom on a phone (Apple sheet), hangs under the bar on a wide screen */
+.sheetwrap{position:fixed; inset:0; z-index:50;}
+.sheetwrap .dim{position:absolute; inset:0; background:rgba(10,14,17,.6); animation:shfade .2s;}
+.asheet{position:absolute; left:0; right:0; bottom:0; max-height:92dvh; overflow:auto; background:var(--dark-2); color:#fff;
+  border-radius:22px 22px 0 0; padding:10px 18px calc(24px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.5);
+  animation:shup .24s ease-out; text-align:left;}
+.asheet .grab{width:44px; height:5px; border-radius:3px; background:rgba(255,255,255,.25); margin:0 auto 12px;}
+.asheet h2{font-size:1.3rem; line-height:1.15; margin:0; padding-right:44px; overflow-wrap:anywhere;}
+.asheet .x{position:absolute; top:8px; right:10px; width:44px; height:44px; border:0; background:none; color:rgba(255,255,255,.7);
+  font-size:1.2rem; cursor:pointer; border-radius:10px;}
+.asheet .acct{margin-top:14px; width:100%; align-items:stretch;}
+.asheet .acct .row{display:flex; gap:10px; flex-wrap:wrap;}
+.asheet .lnk.danger{color:var(--wrong); font-size:.86rem; margin-top:6px;}
+.asheet .msg{margin:10px 0 0;}
+.asheet .x:focus-visible,.asheet .slist a:focus-visible,.asheet .slist button:focus-visible,.asheet .lnk:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+@keyframes shup{from{transform:translateY(30px); opacity:0}} @keyframes shfade{from{opacity:0}}
+@media (min-width:821px){
+  .asheet{left:auto; right:max(24px, calc((100vw - 1080px) / 2 + 28px)); top:72px; bottom:auto; width:380px; border-radius:18px; padding:16px 20px 20px;}
+  .asheet .grab{display:none;}
+}
+@media (prefers-reduced-motion:reduce){ .sheetwrap .dim,.asheet{animation:none;} }
+
+/* lists of rows: icon · title + one line · chevron (account sheet, session page, all material) */
+.slist{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:0;}
+.slist li > a,.slist li > button,.slist li > .li,.readon > summary{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center;
+  width:100%; min-height:56px; padding:10px 0; border:0; border-bottom:1px solid rgba(255,255,255,.08); background:none;
+  color:#fff; font:inherit; text-align:left; text-decoration:none; cursor:pointer;}
+.slist li > .li{cursor:default;}
+.slist .ic{font-size:1.2rem; text-align:center;}
+.slist b,.readon b{display:block; font-weight:800; font-size:.98rem;}
+.slist b.em{overflow-wrap:anywhere;}
+.slist .w,.readon .w{display:block; font-size:.82rem; color:rgba(255,255,255,.66);}
+.slist .go,.readon .go{color:var(--teal); font-weight:800;}
+.slist .fmt{font-size:.72rem; font-weight:800; color:var(--teal);}
+.slist a:focus-visible,.slist button:focus-visible,.readon > summary:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+
+/* My DM */
+.site .banner.good{margin:4px 0 12px;}
+.mystars .passgrid{width:100%; max-width:440px; margin-top:12px;}
+.mystars .pills{margin-top:14px;}
+.mystars .rules{text-align:left;}
+
+/* session page: one column under the hero; the take-home page opens in place */
+.site h1.h2{font-size:clamp(1.6rem,4vw,2.4rem); line-height:1.05; margin-top:6px;}
+.scol{max-width:760px; margin-top:22px;}
+.scol > h2{font-size:1rem; margin-top:26px;}
+.scol .why{margin-top:0;}
+.replay{margin:18px 0 0;}
+.replay .btn{min-height:48px; display:inline-flex; align-items:center;}
+.scol > .rules{text-align:left; margin-top:6px;}
+.readon > summary{list-style:none;}
+.readon > summary::-webkit-details-marker{display:none;}
+.readon[open] > summary .go{transform:rotate(180deg);}
+.readbody iframe{width:100%; min-height:240px; border:0; display:block; background:transparent; margin-top:8px;}
+
+/* «Run this session»: one card for the moderator, before · during · after */
+.runcard{background:var(--dark-2); border:2px solid var(--cream); border-radius:18px; padding:16px 18px; margin:8px 0 18px; scroll-margin-top:16px;}
+.runcard .lbl{font-weight:800; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cream);}
+.runcard h2{font-size:1.35rem; line-height:1.2; margin-top:6px;}
+.runcard .tagline{margin:8px 0 0;}
+.runcard .step{display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; padding:14px 0 6px; border-top:1px solid rgba(255,255,255,.1); margin-top:14px;}
+.runcard .step + .step{margin-top:0;}
+.runcard .step > .ic{font-size:1.3rem; text-align:center;}
+.runcard b.h{display:block; font-weight:800; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--teal);}
+.runcard .step p{margin:2px 0 0; font-size:.94rem;}
+.runcard .acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;}
+.runcard .acts .btn{min-height:48px; display:inline-flex; align-items:center;}
+.runcard .allmat{display:block;}
+.runcard .allmat > summary{display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:10px; align-items:center; min-height:48px; cursor:pointer; list-style:none;}
+.runcard .allmat > summary::-webkit-details-marker{display:none;}
+.runcard .allmat > summary .ic{font-size:1.3rem; text-align:center;}
+.runcard .allmat > summary .go{color:var(--teal); font-weight:800;}
+.runcard .allmat[open] > summary .go{transform:rotate(180deg);}
+.runcard .allmat > summary:focus-visible{outline:3px solid var(--teal); outline-offset:2px;}
+.runcard .allmat .slist li > a,.runcard .allmat .slist li > button{grid-template-columns:minmax(0,1fr) auto;}
+.runcard .qrline{margin-top:14px;}
+@media (min-width:821px){ .runcard{padding:20px 24px;} .runcard .steps{display:grid;} }
+@media (max-width:560px){ .runcard .qrline{display:none;} }
+.site h1 + .sub{margin-top:8px;}
+.runcard .step .lnk{display:flex; width:max-content; max-width:100%;}
+.mysign{max-width:440px; margin-top:22px;}
+.mysign .acct{margin-top:12px; width:100%;}
+/* the topic links on the star cards: a full tap target (review 04.12.2026) */
+.mystars .pillcard .matlink{display:inline-flex; align-items:center; min-height:44px;}
+
 </style>
 </head>
 <body>
@@ -2948,7 +3040,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 04.12.2026 16:11"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 04.12.2026 18:37"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -3273,6 +3365,8 @@ let lang = store.get("lang", (()=>{
   return LANGS.includes(n) ? n : "en";
 })());
 if(!LANGS.includes(lang)) lang = "en";
+/* ?lang=xx: a link that names its language wins (the take-home addresses on the slides carry one) */
+if(LANGS.includes(params.get("lang"))){ lang = params.get("lang"); store.set("lang", lang); }
 
 let registry=null, pack=null, TIME=20000;
 let phase="boot";              // boot | site-home | site-session | login | error | join | lobby | question | reveal | done | solo*
@@ -3473,8 +3567,7 @@ async function boot(){
   if(DEMO && !HOST) return renderPassport();
   if(VIEW === "mydm" && !HOST){
     if(SESSION && registry[SESSION]) return openStarQr();
-    if(!SESSION) passBack = goHome;
-    return renderPassport();
+    return renderPassport();             // the bar leads home; no extra Back button
   }
   if(VIEW === "daily" && !HOST){ passBack = goHome; return openDaily(); }
   if(VIEW === "session" && !HOST) return renderSessionPage(params.get("id") || "");
@@ -3700,7 +3793,7 @@ function myRank(){
 
 /* ---------------- join ---------------- */
 function renderJoin(){
-  phase="join";
+  phase="join"; document.body.classList.remove("site");   // the game keeps its quiet full screen
   justClaimed=false;
   const solo = !LIVE;
   app.innerHTML = `<div class="corner">${ctl()}</div>
@@ -3716,10 +3809,8 @@ function renderJoin(){
     <button class="btn" id="go">${esc(solo ? t().play : t().join)}</button>
     <p class="rules">${esc(t().meta(pack.questions.length, Math.round(TIME/1000)))}</p>
     ${solo ? `<p class="brandline">📱 ${esc(t().soloTitle)}</p>` : ""}
-    <button class="btn ghost small" id="mydm">${esc(t().myDM)} ★</button>
   </div>`;
   bindLangPills(); bindCtl();
-  document.getElementById("mydm").onclick = ()=>{ passBack=renderJoin; renderPassport(); };
   const inp = document.getElementById("pname");
   const go = async ()=>{
     myName = (inp.value||"").trim().slice(0,14) || "???";
@@ -3809,8 +3900,7 @@ function onPlayerPhase(st){
 }
 function renderPlayerLobby(){
   phase="lobby";
-  app.innerHTML = `<div class="corner">${ctl()}
-    <button class="iconbtn" id="mydmbtn" title="My DM">★</button></div>
+  app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
     ${wordmarkHtml()}
     <h1>${esc(t().lobbyTitle)}, ${esc(myName)}</h1>
@@ -3819,8 +3909,6 @@ function renderPlayerLobby(){
     <div id="rescueslot">${rescueHtml()}</div>
   </div>`;
   bindCtl(); paintLobbyCount(); if(rescue) paintRescue();
-  document.getElementById("mydmbtn").onclick =
-    ()=>{ passBack=renderPlayerLobby; renderPassport(); };
 }
 function paintLobbyCount(){
   const el = document.getElementById("lobbycount");
@@ -4483,7 +4571,7 @@ function bindDailyEntry(back){
   if(b) b.onclick = ()=>{ A.tap(); passBack = back; openDaily(); };
 }
 async function openDaily(){
-  phase="daily-load";
+  phase="daily-load"; document.body.classList.remove("site");
   try{
     if(!registry) registry = await loadJSON("packs/sessions.json");
     const files = [...new Set(Object.values(registry).filter(s=>s && !s.draft && s.pack).map(s=>s.pack))];
@@ -4677,11 +4765,11 @@ function renderClaim(){
   justClaimed=false;
   const pillar = pillarOf();
   if(!pillar || store.get(claimKey(), false)) return renderPassport();
-  phase="claim";
+  phase="claim"; document.body.classList.remove("site");
   app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
     ${langPills()}
-    ${wordmarkHtml("", t().curriculum)}
+    ${wordmarkHtml("", "")}
     <div class="claimstar">★</div>
     <h1>${esc(t().claimTitle)}</h1>
     <p class="sub">${esc(L(PILLARS[pillar]))} · ${esc(sessionTitle())}</p>
@@ -4965,17 +5053,24 @@ function demoStars(){
   });
   return out;
 }
-function renderPassport(){
-  phase="passport";
-  paintPassport(DEMO ? demoStars() : mergeStars(localStars(), null));
-  // (the hidden ⚙️ admin entry is gone: moderators find their kit on each session page, concept B)
-  if(!DEMO && SUPA_URL){
-    // Refresh only the star grid when the data lands — a full repaint here
-    // would wipe whatever the user is typing into the account form.
-    fetchMyStars().then(remote=>{
-      if(phase==="passport" && remote) paintPassGrid(mergeStars(localStars(), remote));
-    });
-  }
+/* My DM (concept A, 04.12.2026): the passport is no longer a page of its own. Signed in,
+   it is the start page: the next session, your stars, the daily lesson, earlier sessions;
+   the account sits behind the bar's «Name · n ★» button. Signed out, it asks to sign in
+   and shows the stars this phone holds. Same page for ?view=mydm and the star QR. */
+async function renderPassport(){
+  phase="passport"; document.body.classList.add("site");
+  acctRender = renderPassport;
+  paintPassport(DEMO ? demoStars() : mergeStars(localStars(), remoteStars));
+  if(DEMO) return;
+  const role = siteRole;
+  await resolveRole();
+  if(phase!=="passport") return;
+  if(role !== siteRole) paintPassport(mergeStars(localStars(), remoteStars));
+  if(SUPA_URL) fetchMyStars().then(remote=>{
+    if(!remote) return;
+    remoteStars = remote;
+    if(phase==="passport"){ paintPassGrid(mergeStars(localStars(), remote)); paintBarStars(); }
+  }).catch(()=>{});
 }
 function passGridHtml(stars){
   const byP = {}; PILLAR_IDS.forEach(p=>byP[p]=[]);
@@ -4998,8 +5093,8 @@ function passGridHtml(stars){
             ${Array.from({length:Math.max(0, tg-got.length)},
               ()=>`<span class="starcol off">☆<small>&nbsp;</small></span>`).join("")}
           </div>
-          ${mats.map(id=>`<a class="matlink" target="_blank" rel="noopener"
-            href="content/${encodeURIComponent(id)}.html">📖 ${esc(L(registry[id].title)||id)}</a>`).join("")}
+          ${mats.map(id=>`<a class="matlink"
+            href="?view=session&amp;id=${encodeURIComponent(id)}">📖 ${esc(L(registry[id].title)||id)}</a>`).join("")}
           </div>`;
       }).join("")}
     </div>
@@ -5014,60 +5109,45 @@ function paintPassGrid(stars){
 function paintPassport(stars){
   const waiting = !DEMO && SESSION && LIVE && pollId
     && (!liveState || liveState.phase==="done" || !liveState.phase);
-  app.innerHTML = `<div class="corner">${ctl()}</div>
-  <div class="screen">
-    ${langPills()}
-    ${wordmarkHtml("", t().curriculum)}
-    <h1>${esc(t().myDM)}</h1>
-    <p class="sub">${myName && !nameEdit ? esc(myName)+" · " : ""}${esc(t().passportSub)}</p>
-    ${DEMO ? "" : nameEdit ? `
-      <div class="namewrap"><input id="pname" maxlength="14" value="${esc(myName)}"
-        placeholder="${esc(t().namePh)}" autocomplete="nickname" enterkeyhint="done"></div>
-      <div class="pills">
-        <button class="btn small" id="nsave">${esc(t().save)}</button>
-        <button class="btn ghost small" id="ncancel">${esc(t().cancel)}</button>
-      </div>`
-      : `<button class="btn ghost small" id="nedit">✎ ${esc(t().rename)}</button>`}
-    ${justClaimed ? `<div class="banner good">${esc(t().claimedTitle)}</div>` : ""}
-    <div id="passgridslot" style="display:contents">${passGridHtml(stars)}</div>
-    ${!DEMO && pack && reviewData() ? `<button class="btn ghost small" id="reviewbtn">📝 ${esc(t().reviewBtn)}</button>` : ""}
-    ${DEMO ? `<div class="pills">${DEMO_SPECS.map((s,i)=>
+  const signed = !!AUTH && !DEMO;
+  const grid = `<div id="passgridslot" style="display:contents">${passGridHtml(stars)}</div>`;
+  const review = !DEMO && pack && reviewData() ? `<div class="stack"><button class="btn ghost small" id="reviewbtn">📝 ${esc(t().reviewBtn)}</button></div>` : "";
+  const extras = `${waiting ? `<p class="rules waitdot">${esc(t().waitingSession)}</p>` : ""}
+    ${passBack ? `<div class="stack"><button class="btn ghost small" id="pback">${esc(t().back)}</button></div>` : ""}`;
+  let main;
+  if(signed) main = `${myDmHeroHtml()}
+    <div class="two">
+      <div class="mystars"><h2>${esc(st().yourStars)}</h2>${grid}${review}${dailyEntryHtml()}</div>
+      ${earlierHtml()}
+    </div>`;
+  else if(DEMO) main = `<div class="mystars">${grid}<div class="pills">${DEMO_SPECS.map((s,i)=>
         `<button class="pill ${i===demoProfile?"on":""}" data-demo="${i}">${s.reduce((a,b)=>a+b,0)} ★</button>`).join("")}
-      </div><p class="rules">${esc(t().demoNote)}</p>` : ""}
-    ${DEMO ? "" : acctHtml()}
-    ${waiting ? `<p class="rules waitdot">${esc(t().waitingSession)}</p>` : ""}
-    ${passBack ? `<button class="btn ghost small" id="pback">${esc(t().back)}</button>` : ""}
-  </div>`;
-  bindLangPills(); bindCtl(); bindAcct();
+      </div><p class="rules">${esc(t().demoNote)}</p></div>`;
+  // signed out: the stars this phone holds, then today's account form right here, so a star just
+  // collected is saved without leaving the page (the star fix, #36); the one sign-in replaces the form later
+  else main = `${stars.length || justClaimed ? `<div class="mystars">${grid}</div>` : ""}${review}
+    <div class="mysign"><p class="sub">${esc(st().myDmSign)}</p>${acctHtml()}</div>`;
+  app.innerHTML = `${oneBar()}
+    ${justClaimed ? `<div class="banner good">${esc(t().claimedTitle)}</div>` : ""}
+    <h1>${esc(t().myDM)}</h1>
+    ${main}
+    ${extras}`;
+  bindSiteBar();
+  if(signed){ bindDailyEntry(renderPassport); myDmHeroTag(); }
+  else if(!DEMO) bindAcct();
   const rb=document.getElementById("reviewbtn");
-  if(rb) rb.onclick=()=>renderReview();
+  if(rb) rb.onclick=()=>{ document.body.classList.remove("site"); renderReview(); };
   app.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
     demoProfile=+b.dataset.demo; renderPassport(); });
   const pb=document.getElementById("pback");
-  if(pb) pb.onclick=()=>{ const f=passBack; passBack=null; justClaimed=false; f(); };
-  // name editing (sketch: Name field on My DM). Local only — the next join
-  // writes the new name to the roster, newest row wins.
-  const ne=document.getElementById("nedit");
-  if(ne) ne.onclick=()=>{ nameEdit=true; renderPassport(); };
-  const saveName=()=>{
-    const v=(document.getElementById("pname").value||"").trim().slice(0,14);
-    if(v){ myName=v; store.set("name", v); }
-    nameEdit=false; renderPassport();
-  };
-  const ns=document.getElementById("nsave");
-  if(ns) ns.onclick=saveName;
-  const ni=document.getElementById("pname");
-  if(ni && nameEdit) ni.addEventListener("keydown", e=>{ if(e.key==="Enter") saveName(); });
-  const nc=document.getElementById("ncancel");
-  if(nc) nc.onclick=()=>{ nameEdit=false; renderPassport(); };
+  if(pb) pb.onclick=()=>{ const f=passBack; passBack=null; justClaimed=false; document.body.classList.remove("site"); f(); };
 }
-let nameEdit=false;
 
 /* ---------------- quiz review (My DM) ----------------
    The player's own answers vs. the right ones, with each question's Why —
    for reading back through the quiz during the video block. */
 function renderReview(){
-  phase="review";
+  phase="review"; document.body.classList.remove("site");
   const rev = reviewData() || { answers:{} };
   app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
@@ -5219,7 +5299,8 @@ async function openAddStar(){
    Account: log in, create account, forgotten password, sign-in link
    (Rafa, 04.11.2026: «the sign-up/sign-in process is crap. there's no pw reset etc.»)
 
-   The same form sits on the login page (?view=login) and on the passport (?view=mydm).
+   The form sits on the login page (?view=login); every page's «Sign in» in the one bar leads there.
+   Signed in, the account sheet behind the bar's «Name · n ★» button (src/site.js) holds the rest.
      log in        email + password (show/hide), «stay signed in», «Forgot password?»,
                    or «Email me a sign-in link» (Supabase magic link; since 04.12.2026 it also creates the
                    account, so «I don't remember if I have one» needs only the email. Offered on both forms.
@@ -5381,7 +5462,6 @@ function acctHtml(){
   }
   const su = m === "signup";
   return `<form class="acct" id="aform" novalidate>
-    ${phase === "passport" ? `<p class="rules">${esc(t().accountHint)}</p>` : ""}
     ${emailField()}
     <div class="pwhead"><label for="apw">${esc(t().pw)}</label>
       ${su ? "" : `<button type="button" class="lnk small" data-mode="forgot">${esc(at_().forgot)}</button>`}</div>
@@ -5540,9 +5620,8 @@ async function renderReset(){
       <button type="submit" class="btn small wide">${esc(A.savePw)}</button>
       ${msgHtml()}
     </form>`;
-  app.innerHTML = `${siteBar()}
+  app.innerHTML = `${oneBar()}
     <div class="screen" style="padding-top:10px">
-      ${wordmarkHtml("", t().curriculum)}
       <h1>${esc(resetDone ? A.doneTitle : !AUTH ? A.expiredTitle : A.resetTitle)}</h1>
       ${body}
     </div>`;
@@ -5561,75 +5640,133 @@ async function renderReset(){
 }
 
 /* ==================================================================
-   Site pages — concept B «Session first» (Rafa, 03.11.2026, picked from
-   the mock «DM overhaul», 19:1x): My DM opens with the next session, big;
-   every session has one page with everything; a logged-in moderator
-   (dm_admins) sees the «Moderator kit» on it; past topics below.
+   Site pages — concept A «One bar, three places» (Rafa, 04.12.2026, picked from
+   «DM site concept» v3), built on concept B «Session first» (03.11.2026) and the
+   Poster (05.11.2026): one bar on every page, the passport inside My DM, one page
+   per session with the moderator's «Run this session» card.
 
-     ./                      start (My DM): next session, your stars, earlier sessions
-     ?view=session&id=<id>   one session: bottom line, links for everyone, kit for moderators
-     ?view=login&next=…      the My DM account form on its own page
-     ?view=mydm              the star passport, unchanged (the QR on the slides lands there)
+     ./                      visitors: the Poster; signed in: My DM (next session, stars, daily, earlier)
+     ?view=session&id=<id>   one session: bottom line, replay, links, «Read on» (the take-home page),
+                             and for moderators (dm_admins) the «Run this session» card
+     ?view=login&next=…      the account form on its own page (unchanged until the one sign-in)
+     ?view=mydm              My DM (the QR on the slides lands there)
 
    Injected by build.mjs into the app's script, so it shares the app's state:
    registry, lang, AUTH, adminStatus(), acctHtml()/bindAcct() (src/account.js), stars helpers.
-   The kit itself is the session setup approved on 07.10.2026 (content/admin.html):
-   Present ▶ + copy link, the first slides, before / during / after, run-sheet QR.
-   Its labels stay English like that page; its language switch picks the material.
    ================================================================== */
 const SITE_T = {
- en:{ passport:"Passport", moderator:"Moderator", participant:"Participant",
-  nextSession:"Next session", latestSession:"Latest session", openSession:"Open the session", modKit:"Moderator kit",
-  yourStars:"Your stars", openPassport:"Open my passport", earlier:"Earlier sessions", more:"More sessions",
-  noDate:"Date not on record", noneYet:"No sessions yet.", backHome:"My DM",
+ en:{ nextSession:"Next session", latestSession:"Latest session", openSession:"Open the session",
+  yourStars:"Your stars", earlier:"Earlier sessions", more:"More sessions",
+  noDate:"Date not on record", noneYet:"No sessions yet.", backHome:"My DM", backSite:"Democracy Matters",
   bottomLine:"The bottom line", forEveryone:"For everyone",
   joinQuiz:"Join the quiz", joinWhat:"On the day: scan the QR code on the slides",
-  takeHome:"Read the session page", takeHomeWhat:"Everything from the session, to revisit and pass on",
-  replay:"Replay the quiz", replayWhat:"On your own, at your own pace",
-  slides:"Slides", slidesWhat:"The deck as PDF", topicCard:"Topic card", topicCardWhat:"The session on one page",
-  modHintGuest:"Moderating this session?", modHintLogin:"Log in to see the kit.",
-  modHintNo:"The Moderator kit is only for moderator accounts.",
-  loginSub:"One account for everyone: your stars on every device. Moderators see their material after logging in.",
-  notFound:"This session is not on the list." },
- de:{ passport:"Pass", moderator:"Moderator:in", participant:"Teilnehmer:in",
-  nextSession:"Nächste Session", latestSession:"Letzte Session", openSession:"Zur Session", modKit:"Moderator-Kit",
-  yourStars:"Deine Sterne", openPassport:"Meinen Pass öffnen", earlier:"Frühere Sessions", more:"Weitere Sessions",
-  noDate:"Datum nicht erfasst", noneYet:"Noch keine Sessions.", backHome:"My DM",
+  replay:"Replay the quiz", replayWhat:"On your own, at your own pace.",
+  slides:"Slides", slidesWhat:"The whole deck as a PDF.", topicCard:"Topic card", topicCardWhat:"The session on one page.",
+  readOn:"Read on: the idea and the video", readOnWhat:"Everything from the session, to revisit and pass on.",
+  notFound:"This session is not on the list.",
+  signIn:"Sign in", myDmSign:"Sign in to see your stars on every device.",
+  acctLbl:(n,k)=>`Account: ${n}, ${k} ${k === 1 ? "star" : "stars"}`, close:"Close",
+  signedAs:"You are signed in with this address.", changeName:"Change my name",
+  people:"People", peopleWhat:"Who is a moderator, who has which stars.", signOut:"Sign out", deleteMine:"Delete my account",
+  runLbl:"For you as moderator · only you see this", runH:"Run this session", runHT:x=>`Run this session: ${x}`, draft:"Draft",
+  before:"Before", during:"During", after:"After",
+  beforeCard:"Print the topic card: the session on one page, also the fallback without slides.",
+  guide:"Step-by-step guide", guideWhat:"How to run this topic, minute by minute (German).",
+  duringT:"The slides carry everything: the QR code to join, the quiz on the big screen, and the «★ Award star» button on the take-away slide.",
+  duringNoAward:"The slides carry the QR code to join and the quiz on the big screen. At the end, open «Award the star» so every phone can collect it.",
+  present:"Present ▶",
+  afterT:"See who collected a star. Someone missed it? Add it by hand in the big-screen quiz.", seeWho:"Stars & people",
+  allMat:n=>`All material (${n})`, slidesPdf:"Slides as PDF", slidesPdfWhat:"Offline backup of the deck.",
+  runSheet:"Run sheet", runSheetWhat:"Scan it with your phone.",
+  bigScreen:"Big-screen quiz", bigScreenWhat:"Lobby with the join QR, drives the game.",
+  award:"Award the star ★", awardWhat:"Opens «Collect my star» on every phone.",
+  player:"Quiz as player", playerWhat:"The link behind the QR on the slides.",
+  rehearsal:"Rehearsal quiz", rehearsalWhat:k=>`Scratch run «${k}», keeps test names off the real session.`,
+  copy:"Copy the slides link", copyWhat:"For another moderator.", copied:"Copied", copyFail:"Copy failed: long-press Present" },
+ de:{ nextSession:"Nächste Session", latestSession:"Letzte Session", openSession:"Zur Session",
+  yourStars:"Deine Sterne", earlier:"Frühere Sessions", more:"Weitere Sessions",
+  noDate:"Datum nicht erfasst", noneYet:"Noch keine Sessions.", backHome:"My DM", backSite:"Democracy Matters",
   bottomLine:"Der Merksatz", forEveryone:"Für alle",
   joinQuiz:"Beim Quiz mitmachen", joinWhat:"Am Tag selbst: QR-Code auf den Folien scannen",
-  takeHome:"Die Seite zur Session lesen", takeHomeWhat:"Alles aus der Session zum Nachschauen und Weitergeben",
-  replay:"Quiz nochmals spielen", replayWhat:"Allein, im eigenen Tempo",
-  slides:"Folien", slidesWhat:"Die Präsentation als PDF", topicCard:"Themenkarte", topicCardWhat:"Die Session auf einer Seite",
-  modHintGuest:"Du moderierst diese Session?", modHintLogin:"Melde dich an, dann siehst du das Kit.",
-  modHintNo:"Das Moderator-Kit sehen nur Moderations-Accounts.",
-  loginSub:"Ein Account für alle: deine Sterne auf jedem Gerät. Wer moderiert, sieht nach dem Anmelden das Material.",
-  notFound:"Diese Session ist nicht auf der Liste." },
- fr:{ passport:"Passeport", moderator:"Modération", participant:"Participant·e",
-  nextSession:"Prochaine session", latestSession:"Dernière session", openSession:"Ouvrir la session", modKit:"Kit de modération",
-  yourStars:"Tes étoiles", openPassport:"Ouvrir mon passeport", earlier:"Sessions précédentes", more:"Autres sessions",
-  noDate:"Date non enregistrée", noneYet:"Pas encore de session.", backHome:"My DM",
+  replay:"Quiz nochmals spielen", replayWhat:"Allein, im eigenen Tempo.",
+  slides:"Folien", slidesWhat:"Die ganze Präsentation als PDF.", topicCard:"Themenkarte", topicCardWhat:"Die Session auf einer Seite.",
+  readOn:"Weiterlesen: die Idee und das Video", readOnWhat:"Alles aus der Session zum Nachschauen und Weitergeben.",
+  notFound:"Diese Session ist nicht auf der Liste.",
+  signIn:"Anmelden", myDmSign:"Melde dich an, um deine Sterne auf jedem Gerät zu sehen.",
+  acctLbl:(n,k)=>`Account: ${n}, ${k} ${k === 1 ? "Stern" : "Sterne"}`, close:"Schliessen",
+  signedAs:"Mit dieser Adresse bist du angemeldet.", changeName:"Meinen Namen ändern",
+  people:"Personen", peopleWhat:"Wer moderiert, wer welche Sterne hat.", signOut:"Abmelden", deleteMine:"Meinen Account löschen",
+  runLbl:"Für dich als Moderator:in · nur du siehst das", runH:"Diese Session leiten", runHT:x=>`Diese Session leiten: ${x}`, draft:"Entwurf",
+  before:"Vorher", during:"Während", after:"Danach",
+  beforeCard:"Drucke die Themenkarte: die Session auf einer Seite, auch für den Fall ohne Folien.",
+  guide:"Schritt-für-Schritt-Anleitung", guideWhat:"So läuft das Thema, Minute für Minute.",
+  duringT:"Auf den Folien ist alles drauf: der QR-Code zum Mitmachen, das Quiz auf der Leinwand und der Knopf «★ Stern vergeben» auf der Take-away-Folie.",
+  duringNoAward:"Auf den Folien sind der QR-Code zum Mitmachen und das Quiz auf der Leinwand. Am Schluss öffnest du «Stern vergeben», dann können alle Handys ihn abholen.",
+  present:"Präsentieren ▶",
+  afterT:"Sieh nach, wer einen Stern abgeholt hat. Hat ihn jemand verpasst? Vergib ihn von Hand im Leinwand-Quiz.", seeWho:"Sterne & Personen",
+  allMat:n=>`Alles Material (${n})`, slidesPdf:"Folien als PDF", slidesPdfWhat:"Offline-Kopie der Präsentation.",
+  runSheet:"Ablauf", runSheetWhat:"Mit dem Handy scannen.",
+  bigScreen:"Leinwand-Quiz", bigScreenWhat:"Lobby mit dem QR-Code, steuert das Spiel.",
+  award:"Stern vergeben ★", awardWhat:"Öffnet «Stern abholen» auf jedem Handy.",
+  player:"Quiz als Mitspieler:in", playerWhat:"Der Link hinter dem QR-Code auf den Folien.",
+  rehearsal:"Probe-Quiz", rehearsalWhat:k=>`Testlauf «${k}», ohne Testnamen in der echten Session.`,
+  copy:"Folien-Link kopieren", copyWhat:"Für eine andere Moderation.", copied:"Kopiert", copyFail:"Kopieren fehlgeschlagen: «Präsentieren» lange drücken" },
+ fr:{ nextSession:"Prochaine session", latestSession:"Dernière session", openSession:"Ouvrir la session",
+  yourStars:"Tes étoiles", earlier:"Sessions précédentes", more:"Autres sessions",
+  noDate:"Date non enregistrée", noneYet:"Pas encore de session.", backHome:"My DM", backSite:"Democracy Matters",
   bottomLine:"La phrase à retenir", forEveryone:"Pour tout le monde",
   joinQuiz:"Participer au quiz", joinWhat:"Le jour même : scanne le code QR sur les diapositives",
-  takeHome:"Lire la page de la session", takeHomeWhat:"Tout de la session, à revoir et à transmettre",
-  replay:"Rejouer le quiz", replayWhat:"Seul·e, à ton rythme",
-  slides:"Diapositives", slidesWhat:"La présentation en PDF", topicCard:"Fiche thème", topicCardWhat:"La session sur une page",
-  modHintGuest:"Tu animes cette session ?", modHintLogin:"Connecte-toi pour voir le kit.",
-  modHintNo:"Le kit de modération est réservé aux comptes de modération.",
-  loginSub:"Un seul compte pour tout le monde : tes étoiles sur chaque appareil. Les modérateurs voient leur matériel après connexion.",
-  notFound:"Cette session n’est pas dans la liste." },
- it:{ passport:"Passaporto", moderator:"Moderazione", participant:"Partecipante",
-  nextSession:"Prossima sessione", latestSession:"Ultima sessione", openSession:"Apri la sessione", modKit:"Kit di moderazione",
-  yourStars:"Le tue stelle", openPassport:"Apri il mio passaporto", earlier:"Sessioni precedenti", more:"Altre sessioni",
-  noDate:"Data non registrata", noneYet:"Ancora nessuna sessione.", backHome:"My DM",
+  replay:"Rejouer le quiz", replayWhat:"Seul·e, à ton rythme.",
+  slides:"Diapositives", slidesWhat:"Toute la présentation en PDF.", topicCard:"Fiche thème", topicCardWhat:"La session sur une page.",
+  readOn:"Lire la suite : l’idée et la vidéo", readOnWhat:"Tout de la session, à revoir et à transmettre.",
+  notFound:"Cette session n’est pas dans la liste.",
+  signIn:"Se connecter", myDmSign:"Connecte-toi pour voir tes étoiles sur chaque appareil.",
+  acctLbl:(n,k)=>`Compte : ${n}, ${k} ${k === 1 ? "étoile" : "étoiles"}`, close:"Fermer",
+  signedAs:"Tu es connecté·e avec cette adresse.", changeName:"Changer mon nom",
+  people:"Personnes", peopleWhat:"Qui modère, qui a quelles étoiles.", signOut:"Se déconnecter", deleteMine:"Supprimer mon compte",
+  runLbl:"Pour toi qui modères · toi seul·e vois ceci", runH:"Animer cette session", runHT:x=>`Animer cette session : ${x}`, draft:"Brouillon",
+  before:"Avant", during:"Pendant", after:"Après",
+  beforeCard:"Imprime la fiche thème : la session sur une page, aussi comme solution de repli sans diapositives.",
+  guide:"Guide pas à pas", guideWhat:"Comment animer ce thème, minute par minute (en allemand).",
+  duringT:"Les diapositives portent tout : le code QR pour participer, le quiz sur le grand écran et le bouton «★ Attribuer l’étoile» sur la diapositive finale.",
+  duringNoAward:"Les diapositives portent le code QR pour participer et le quiz sur le grand écran. À la fin, ouvre «Attribuer l’étoile» pour que chaque téléphone puisse la récupérer.",
+  present:"Présenter ▶",
+  afterT:"Vois qui a récupéré une étoile. Quelqu’un l’a manquée ? Ajoute-la à la main dans le quiz grand écran.", seeWho:"Étoiles & personnes",
+  allMat:n=>`Tout le matériel (${n})`, slidesPdf:"Diapositives en PDF", slidesPdfWhat:"Copie hors ligne de la présentation.",
+  runSheet:"Déroulé", runSheetWhat:"À scanner avec ton téléphone.",
+  bigScreen:"Quiz grand écran", bigScreenWhat:"Salle d’attente avec le code QR, pilote le jeu.",
+  award:"Attribuer l’étoile ★", awardWhat:"Ouvre «Récupérer mon étoile» sur chaque téléphone.",
+  player:"Quiz côté joueur", playerWhat:"Le lien derrière le code QR des diapositives.",
+  rehearsal:"Quiz d’essai", rehearsalWhat:k=>`Essai «${k}», sans noms de test dans la vraie session.`,
+  copy:"Copier le lien des diapositives", copyWhat:"Pour une autre personne qui anime.", copied:"Copié", copyFail:"Échec de la copie : appui long sur «Présenter»" },
+ it:{ nextSession:"Prossima sessione", latestSession:"Ultima sessione", openSession:"Apri la sessione",
+  yourStars:"Le tue stelle", earlier:"Sessioni precedenti", more:"Altre sessioni",
+  noDate:"Data non registrata", noneYet:"Ancora nessuna sessione.", backHome:"My DM", backSite:"Democracy Matters",
   bottomLine:"La frase da ricordare", forEveryone:"Per tutti",
   joinQuiz:"Partecipa al quiz", joinWhat:"Il giorno stesso: scansiona il codice QR sulle slide",
-  takeHome:"Leggi la pagina della sessione", takeHomeWhat:"Tutto della sessione, da rivedere e condividere",
-  replay:"Rigioca il quiz", replayWhat:"Da solo, al tuo ritmo",
-  slides:"Slide", slidesWhat:"La presentazione in PDF", topicCard:"Scheda tema", topicCardWhat:"La sessione in una pagina",
-  modHintGuest:"Moderi questa sessione?", modHintLogin:"Accedi per vedere il kit.",
-  modHintNo:"Il kit di moderazione è solo per gli account di moderazione.",
-  loginSub:"Un solo account per tutti: le tue stelle su ogni dispositivo. Chi modera vede il materiale dopo l’accesso.",
-  notFound:"Questa sessione non è nell’elenco." }
+  replay:"Rigioca il quiz", replayWhat:"Da solo, al tuo ritmo.",
+  slides:"Slide", slidesWhat:"Tutta la presentazione in PDF.", topicCard:"Scheda tema", topicCardWhat:"La sessione in una pagina.",
+  readOn:"Continua a leggere: l’idea e il video", readOnWhat:"Tutto della sessione, da rivedere e condividere.",
+  notFound:"Questa sessione non è nell’elenco.",
+  signIn:"Accedi", myDmSign:"Accedi per vedere le tue stelle su ogni dispositivo.",
+  acctLbl:(n,k)=>`Account: ${n}, ${k} ${k === 1 ? "stella" : "stelle"}`, close:"Chiudi",
+  signedAs:"Hai effettuato l’accesso con questo indirizzo.", changeName:"Cambia il mio nome",
+  people:"Persone", peopleWhat:"Chi modera, chi ha quali stelle.", signOut:"Esci", deleteMine:"Elimina il mio account",
+  runLbl:"Per te che moderi · lo vedi solo tu", runH:"Condurre questa sessione", runHT:x=>`Condurre questa sessione: ${x}`, draft:"Bozza",
+  before:"Prima", during:"Durante", after:"Dopo",
+  beforeCard:"Stampa la scheda tema: la sessione in una pagina, utile anche senza slide.",
+  guide:"Guida passo passo", guideWhat:"Come condurre questo tema, minuto per minuto (in tedesco).",
+  duringT:"Le slide contengono tutto: il codice QR per partecipare, il quiz sullo schermo grande e il pulsante «★ Assegna la stella» sulla slide finale.",
+  duringNoAward:"Le slide contengono il codice QR per partecipare e il quiz sullo schermo grande. Alla fine apri «Assegna la stella», così ogni telefono può prenderla.",
+  present:"Presenta ▶",
+  afterT:"Guarda chi ha preso una stella. Qualcuno l’ha persa? Aggiungila a mano nel quiz su schermo grande.", seeWho:"Stelle & persone",
+  allMat:n=>`Tutto il materiale (${n})`, slidesPdf:"Slide in PDF", slidesPdfWhat:"Copia offline della presentazione.",
+  runSheet:"Scaletta", runSheetWhat:"Da scansionare con il telefono.",
+  bigScreen:"Quiz su schermo grande", bigScreenWhat:"Sala d’attesa con il codice QR, guida il gioco.",
+  award:"Assegna la stella ★", awardWhat:"Apre «Prendi la tua stella» su ogni telefono.",
+  player:"Quiz come giocatore", playerWhat:"Il link dietro il codice QR delle slide.",
+  rehearsal:"Quiz di prova", rehearsalWhat:k=>`Prova «${k}», senza nomi di prova nella sessione vera.`,
+  copy:"Copia il link delle slide", copyWhat:"Per un’altra persona che modera.", copied:"Copiato", copyFail:"Copia non riuscita: tieni premuto «Presenta»" }
 };
 function st(){ return SITE_T[lang] || SITE_T.en; }
 const SITE_PHASES = ["site-home","site-session","login","reset"];
@@ -5640,10 +5777,10 @@ const SITE_BASE = (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[
 
 let siteRole = "guest";          // guest | participant | moderator
 let siteId = "";                 // the session on a session page
-let kitLang = "";                // the kit's material language ("" = follow the page)
 async function resolveRole(){
   if(!AUTH) return siteRole = "guest";
-  return siteRole = (await adminStatus()) === "admin" ? "moderator" : "participant";
+  if(adminState === null) await adminStatus();   // once per page load
+  return siteRole = adminState === "admin" ? "moderator" : "participant";
 }
 
 /* ---------- registry helpers ---------- */
@@ -5722,87 +5859,188 @@ function safeInline(node){
   return out;
 }
 
-/* ---------- top bar ---------- */
+/* ---------- the one bar (concept A «One bar, three places», Rafa 04.12.2026) ----------
+   The same bar on every page except the game's full screen: «Democracy Matters» (home),
+   the one language switch, and either «Sign in» or the account button «Name · n ★»,
+   which opens the account sheet (name, password, People for admins, sign out, delete).
+   The star passport is no longer a page of its own: My DM holds it. */
 function loginHref(){
   const here = location.search.replace(/^\?/, "");
   const back = /(^|&)view=login(&|$)/.test(here) ? "" : here + (location.hash || "");
   return "?view=login" + (back ? "&next=" + encodeURIComponent("?" + back) : "");
 }
-function siteBar(onLogin){
-  const who = siteRole === "guest"
-    ? (onLogin ? "" : `<a class="btn small" href="${esc(loginHref())}">${esc(t().login)}</a>`)
-    : `<span class="who ${siteRole}">${esc(siteRole === "moderator" ? st().moderator : st().participant)}</span>
-       <button class="btn ghost small" id="slogout" type="button">${esc(t().logout)}</button>`;
+let remoteStars = null;          // the account's stars from the database, once loaded
+function starCount(){ return mergeStars(localStars(), remoteStars).length; }
+function acctName(){ return myName || ((AUTH && AUTH.email) || "").split("@")[0] || "My DM"; }
+function oneBar(onLogin){
+  const right = AUTH
+    ? `<button class="acctbtn" id="acctbtn" type="button" aria-haspopup="dialog" aria-expanded="false"
+         aria-label="${esc(st().acctLbl(acctName(), starCount()))}"><span class="nm">${esc(acctName())}</span> · <span id="barstars">${starCount()}</span> ★</button>`
+    : onLogin ? "" : `<a class="btn ghost small" href="${esc(loginHref())}">${esc(st().signIn)}</a>`;
   return `<header class="sbar">
     <a class="wordmark" href="./">${esc(t().brand)}</a>
     <span class="sright">
       <button class="langcycle" id="lc" type="button" aria-label="Language: ${lang.toUpperCase()}" title="${LANGS.map(l=>l.toUpperCase()).join(" / ")}">${lang.toUpperCase()}</button>
-      <a class="btn ghost small" href="?view=mydm" aria-label="${esc(st().passport)}">★<span class="ptxt"> ${esc(st().passport)}</span></a>
-      ${who}
+      ${right}
     </span></header>`;
+}
+function paintBarStars(){
+  const n = starCount(), b = document.getElementById("acctbtn"), s = document.getElementById("barstars");
+  if(s) s.textContent = n;
+  if(b) b.setAttribute("aria-label", st().acctLbl(acctName(), n));
 }
 function bindSiteBar(){
   bindTop();
-  const lo = document.getElementById("slogout");
-  if(lo) lo.onclick = async ()=>{
-    try{ await authReq("logout", {}, AUTH && AUTH.at); }catch(e){}
-    clearAuth(); adminState = null; siteRole = "guest"; rerender();
-  };
+  const b = document.getElementById("acctbtn");
+  if(!b) return;
+  b.onclick = openSheet;
+  if(remoteStars === null && SUPA_URL && !DEMO) fetchMyStars().then(r=>{ if(r){ remoteStars = r; paintBarStars(); } }).catch(()=>{});
 }
 
-/* ---------- start: My DM with the next session ---------- */
+/* ---------- the account sheet: rises from the bottom on a phone, hangs under the bar on a desktop ---------- */
+let sheetEl = null, sheetName = false;
+function openSheet(){ sheetName = false; acctMode = ""; acctMsg = null; renderSheet(); }
+function closeSheet(){
+  if(!sheetEl) return;
+  sheetEl.remove(); sheetEl = null; sheetName = false; acctMode = ""; acctMsg = null;
+  acctRender = phase === "passport" ? renderPassport : rerender;
+  document.removeEventListener("keydown", sheetKey);
+  const b = document.getElementById("acctbtn");
+  if(b){ b.setAttribute("aria-expanded", "false"); b.focus(); }
+}
+function sheetKey(e){
+  if(!sheetEl) return;
+  if(e.key === "Escape"){ e.preventDefault(); return closeSheet(); }
+  if(e.key !== "Tab") return;
+  const f = [...sheetEl.querySelectorAll("button,a[href],input")].filter(x=>!x.disabled && x.offsetParent !== null);
+  if(!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+function renderSheet(){
+  if(!AUTH) return closeSheet();
+  const S = st();
+  if(!sheetEl){
+    sheetEl = document.createElement("div"); sheetEl.className = "sheetwrap";
+    document.body.appendChild(sheetEl); document.addEventListener("keydown", sheetKey);
+  }
+  acctRender = renderSheet;
+  const b = document.getElementById("acctbtn"); if(b) b.setAttribute("aria-expanded", "true");
+  const item = (id, ic, title, what, href) => {
+    const inner = `<span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(title)}</b>${what ? `<span class="w">${esc(what)}</span>` : ""}</span><span class="go" aria-hidden="true">›</span>`;
+    return `<li>${href ? `<a href="${esc(href)}">${inner}</a>` : `<button type="button" id="${id}">${inner}</button>`}</li>`;
+  };
+  let body;
+  if(sheetName) body = `<form id="snameform" class="acct" novalidate>
+      <label for="sname">${esc(t().namePh)}</label>
+      <div class="namewrap"><input id="sname" maxlength="14" value="${esc(myName)}" autocomplete="nickname" enterkeyhint="done"></div>
+      <div class="row"><button type="submit" class="btn small">${esc(t().save)}</button>
+        <button type="button" class="btn ghost small" id="snamecancel">${esc(t().cancel)}</button></div></form>`;
+  else if(acctMode === "pw") body = `<form id="apwform" class="acct" novalidate>
+      <input type="email" name="email" autocomplete="username" value="${esc(AUTH.email||"")}" hidden>
+      <label for="anewpw">${esc(t().newPw)}</label>
+      ${pwField("anewpw", "new-password", t().newPw)}
+      <p class="hint">${esc(at_().pwHint)}</p>
+      <div class="row"><button type="submit" class="btn small">${esc(t().save)}</button>
+        <button type="button" class="btn ghost small" id="acancel">${esc(t().cancel)}</button></div></form>`;
+  else body = `<ul class="slist">
+      <li><span class="li"><span class="ic" aria-hidden="true">✉️</span><span><b class="em">${esc(AUTH.email || "")}</b><span class="w">${esc(S.signedAs)}</span></span></span></li>
+      ${item("snameedit", "✎", S.changeName, myName)}
+      ${item("achangepw", "🔑", t().changePw, "")}
+      ${siteRole === "moderator" ? item("", "👥", S.people, S.peopleWhat, "content/admin.html#people") : ""}
+      ${item("alogout", "↩", S.signOut, "")}
+    </ul>
+    <button type="button" class="lnk danger" id="adelete">${esc(S.deleteMine)}</button>`;
+  sheetEl.innerHTML = `<div class="dim" data-close></div>
+    <div class="asheet" role="dialog" aria-modal="true" aria-labelledby="sheeth">
+      <div class="grab" aria-hidden="true"></div>
+      <button type="button" class="x" data-close aria-label="${esc(S.close)}">✕</button>
+      <h2 id="sheeth">${esc(acctName())} · ${starCount()} ★</h2>
+      ${body}
+      ${msgHtml()}
+    </div>`;
+  sheetEl.querySelectorAll("[data-close]").forEach(x=>x.onclick = closeSheet);
+  bindAcct();
+  const el = id => document.getElementById(id);
+  sheetEl.querySelectorAll("[data-eye]").forEach(x=>x.onclick = ()=>{
+    const i = el(x.dataset.eye), show = i.type === "password";
+    i.type = show ? "text" : "password";
+    x.textContent = show ? at_().hide : at_().show; x.setAttribute("aria-pressed", String(show));
+  });
+  if(el("snameedit")) el("snameedit").onclick = ()=>{ sheetName = true; acctMsg = null; renderSheet(); el("sname").focus(); };
+  if(el("snamecancel")) el("snamecancel").onclick = ()=>{ sheetName = false; renderSheet(); };
+  if(el("snameform")) el("snameform").onsubmit = e=>{
+    e.preventDefault();
+    const v = (el("sname").value || "").trim().slice(0, 14);
+    if(v){ myName = v; store.set("name", v); }     // local, as before: the next join writes it to the roster
+    sheetName = false;
+    rerender();                                    // the bar shows the new name
+    renderSheet();
+  };
+  if(el("alogout")) el("alogout").onclick = async ()=>{
+    try{ await authReq("logout", {}, AUTH.at); }catch(e){}
+    clearAuth(); adminState = null; siteRole = "guest"; remoteStars = null;
+    closeSheet(); rerender();
+  };
+  if(el("adelete")) el("adelete").onclick = async ()=>{
+    if(!confirm(t().deleteConfirm)) return;
+    // the database is insert-only for anon: deletion runs behind the delete-account edge function
+    let ok = false;
+    try{
+      const r = await fetch(SUPA_URL+"/functions/v1/delete-account", {
+        method:"POST", headers:{ apikey:SUPA_KEY, Authorization:"Bearer "+AUTH.at } });
+      ok = r.ok;
+    }catch(e){}
+    if(!ok) return setAcctMsg(t().deleteFailed, true);
+    clearAuth(); adminState = null; siteRole = "guest"; remoteStars = null;
+    closeSheet(); rerender();
+  };
+  const first = sheetEl.querySelector(sheetName ? "#sname" : acctMode === "pw" ? "#anewpw" : ".slist button, .slist a");
+  if(first && document.activeElement && !sheetEl.contains(document.activeElement)) first.focus();
+}
+
+/* ---------- start: the Poster for visitors, My DM once signed in ----------
+   My DM is one page (concept A): the next session big, your stars (the passport,
+   which used to be a page of its own), the daily lesson, earlier sessions.
+   renderPassport() in the app paints it, also for ?view=mydm and the star QR. */
 async function renderHome(){
   phase = "site-home"; document.body.classList.add("site");
   await resolveRole();
   if(phase !== "site-home") return;
   stopPoster();
-  // nobody signed in: the poster (concept C, Rafa 05.11.2026); signed in: unchanged
   if(siteRole === "guest") return renderPoster();
-  const { hero, heroNext, rest } = splitSessions();
-  const mod = siteRole === "moderator";
-  const stars = mergeStars(localStars(), null);
-  const heroHtml = hero ? `<div class="hero">
+  passBack = null;
+  renderPassport();
+}
+function myDmHeroHtml(){
+  const { hero, heroNext } = splitSessions();
+  if(!hero) return `<p class="sub" style="margin-top:16px">${esc(st().noneYet)}</p>`;
+  const mod = siteRole === "moderator", href = "?view=session&amp;id=" + encodeURIComponent(hero);
+  return `<div class="hero">
       <div>
         <div class="when">${esc(heroNext ? st().nextSession : st().latestSession)} · ${esc(longDate(registry[hero].date))}</div>
         <h2>${esc(L(registry[hero].title) || hero)}</h2>
         <p class="sub" id="herotag"></p>
         <div class="acts">
-          <a class="btn" href="?view=session&amp;id=${encodeURIComponent(hero)}">${esc(st().openSession)}</a>
-          ${mod ? `<a class="btn ghost" href="?view=session&amp;id=${encodeURIComponent(hero)}#kit">${esc(st().modKit)}</a>` : ""}
+          <a class="btn" href="${href}">${esc(st().openSession)}</a>
+          ${mod ? `<a class="btn ghost" href="${href}#run">${esc(st().runH)}</a>` : ""}
         </div>
       </div>
       ${thumb(hero, 2)}
-    </div>` : `<p class="sub" style="margin-top:16px">${esc(st().noneYet)}</p>`;
-  const allPast = rest.every(id=>!isUpcoming(id));
-  app.innerHTML = `${siteBar()}
-    ${errKey ? `<p class="err site-err">${esc(t()[errKey] || "")}</p>` : ""}
-    ${wordmarkHtml("", t().curriculum)}
-    <h1>${esc(t().myDM)}</h1>
-    ${heroHtml}
-    <div class="two">
-      <div>
-        <h2>${esc(st().yourStars)}</h2>
-        <div class="ministars" id="ministars">${miniStars(stars)}</div>
-        <p class="rules">${esc(t().champRule)}</p>
-        <div class="stack"><a class="btn ghost small" href="?view=mydm">★ ${esc(st().openPassport)}</a></div>
-        ${dailyEntryHtml()}
-      </div>
-      ${rest.length ? `<div>
-        <h2>${esc(allPast ? st().earlier : st().more)}</h2>
-        <div class="rowlist">${rest.map(rowItem).join("")}</div>
-      </div>` : ""}
     </div>`;
-  bindSiteBar();
-  bindDailyEntry(()=>{ location.href = "./"; });
-  if(hero) takeHome(hero).then(x=>{ const el = document.getElementById("herotag"); if(el && x && phase==="site-home") el.textContent = x.tag; });
-  if(SUPA_URL) fetchMyStars().then(remote=>{
-    const el = document.getElementById("ministars");
-    if(el && remote && phase==="site-home") el.innerHTML = miniStars(mergeStars(localStars(), remote));
-  }).catch(()=>{});
 }
-function miniStars(stars){
-  return PILLAR_IDS.map(p=>`<span title="${esc(L(PILLARS[p]))}">${PILLAR_EMOJI[p]} ${stars.filter(s=>s.pillar===p).length}</span>`).join("");
+function myDmHeroTag(){
+  const { hero } = splitSessions();
+  if(hero) takeHome(hero).then(x=>{ const el = document.getElementById("herotag"); if(el && x) el.textContent = x.tag; });
 }
+function earlierHtml(){
+  const { rest } = splitSessions();
+  if(!rest.length) return "";
+  return `<div><h2>${esc(rest.every(id=>!isUpcoming(id)) ? st().earlier : st().more)}</h2>
+    <div class="rowlist">${rest.map(rowItem).join("")}</div></div>`;
+}
+
 function rowItem(id){
   const s = registry[id];
   const tags = (s.draft ? `<span class="tag draft">Draft</span>` : "") + (isUpcoming(id) ? `<span class="tag next">${esc(st().nextSession)}</span>` : "");
@@ -5826,7 +6064,7 @@ const POSTER_T = {
   where:"First Friday of every month at Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"On the day: scan the QR code on the slides.",
   cases:"Real cases", disc:"Discussion", discWhat:"Together, in the room.",
-  soon:"Coming up", past:"Past topics", stars:"Your stars", mods:"For moderators · Sign in", signin:"Sign in",
+  soon:"Coming up", past:"Past topics",
   pause:"Pause", play:"Play", slogans:"Slogans", slogan:(i,n)=>`Slogan ${i} of ${n}`,
   saved:"Calendar file downloaded: open it to add the date." },
  de:{ join:"Diskutier mit", thisDay:wd=>"diesen " + wd, today:"heute", topicTbc:"Thema folgt",
@@ -5836,7 +6074,7 @@ const POSTER_T = {
   where:"Jeden ersten Freitag im Monat im Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"Am Tag selbst: QR-Code auf den Folien scannen.",
   cases:"Echte Fälle", disc:"Diskussion", discWhat:"Gemeinsam, im Raum.",
-  soon:"Demnächst", past:"Frühere Themen", stars:"Deine Sterne", mods:"Für Moderierende · Anmelden", signin:"Anmelden",
+  soon:"Demnächst", past:"Frühere Themen",
   pause:"Pause", play:"Abspielen", slogans:"Slogans", slogan:(i,n)=>`Slogan ${i} von ${n}`,
   saved:"Kalenderdatei geladen: öffnen, um den Termin einzutragen." },
  fr:{ join:"Rejoins la discussion", thisDay:wd=>"ce " + wd, today:"aujourd’hui", topicTbc:"Thème à venir",
@@ -5846,7 +6084,7 @@ const POSTER_T = {
   where:"Le premier vendredi de chaque mois à l’Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"Le jour même : scanne le code QR sur les diapositives.",
   cases:"Cas réels", disc:"Discussion", discWhat:"Ensemble, dans la salle.",
-  soon:"Prochainement", past:"Thèmes passés", stars:"Tes étoiles", mods:"Pour la modération · Connexion", signin:"Connexion",
+  soon:"Prochainement", past:"Thèmes passés",
   pause:"Pause", play:"Lecture", slogans:"Slogans", slogan:(i,n)=>`Slogan ${i} sur ${n}`,
   saved:"Fichier calendrier téléchargé : ouvre-le pour ajouter la date." },
  it:{ join:"Unisciti alla discussione", thisDay:wd=>"questo " + wd, today:"oggi", topicTbc:"Tema in arrivo",
@@ -5856,7 +6094,7 @@ const POSTER_T = {
   where:"Il primo venerdì di ogni mese all’Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"Il giorno stesso: scansiona il codice QR sulle slide.",
   cases:"Casi reali", disc:"Discussione", discWhat:"Insieme, in sala.",
-  soon:"Prossimamente", past:"Temi passati", stars:"Le tue stelle", mods:"Per la moderazione · Accedi", signin:"Accedi",
+  soon:"Prossimamente", past:"Temi passati",
   pause:"Pausa", play:"Riproduci", slogans:"Slogan", slogan:(i,n)=>`Slogan ${i} di ${n}`,
   saved:"File del calendario scaricato: aprilo per aggiungere la data." }
 };
@@ -5921,14 +6159,6 @@ function timeRoom(n){
   return parts.length ? parts.join(", ") : pt().timeTbc;
 }
 
-function posterBar(){
-  return `<header class="sbar">
-    <a class="wordmark" href="./">${esc(t().brand)}</a>
-    <span class="sright">
-      <button class="langcycle" id="lc" type="button" aria-label="Language: ${lang.toUpperCase()}" title="${LANGS.map(l=>l.toUpperCase()).join(" / ")}">${lang.toUpperCase()}</button>
-      <a class="psignin" href="${esc(loginHref())}">${esc(pt().signin)}</a>
-    </span></header>`;
-}
 /* «What …? And who …?»: the second question in cream, as on the mock */
 function qHtml(q){ const m = /^(.+?\?)\s+(.+)$/.exec(q); return m ? `${esc(m[1])} <span>${esc(m[2])}</span>` : esc(q); }
 function sloganHtml(i){ const s = SLOGANS[i]; return `${esc(s[0])} <span class="c2">${esc(s[1])}</span>`; }
@@ -5967,7 +6197,7 @@ async function renderPoster(){
         <span class="bd"><b>${esc(L(s.title) || id)}</b><span class="meta">${pl ? pl + "&nbsp; " : ""}${esc(longDate(s.date))}</span>
         <span class="why" data-bl="${esc(id)}" hidden><b>${esc(st().bottomLine)}</b><span></span></span></span></a>`;
     }).join("")}</div></section>` : "";
-  app.innerHTML = `${posterBar()}
+  app.innerHTML = `${oneBar()}
     ${errKey ? `<p class="err site-err">${esc(t()[errKey] || "")}</p>` : ""}
     <main class="poster">
       <h1 class="kicker">${esc(t().brand)}</h1>
@@ -5979,8 +6209,7 @@ async function renderPoster(){
       </div>
       ${band}${how}${soon}${pastHtml}
     </main>
-    <footer class="qfoot"><span>${esc(t().brand)} · ${HUB}</span><span class="sep"></span>
-      <a href="?view=mydm">★ ${esc(P.stars)}</a><a href="${esc(loginHref())}">${esc(P.mods)}</a></footer>`;
+    <footer class="qfoot"><span>${esc(t().brand)} · ${HUB}</span></footer>`;
   bindSiteBar();
   bindPoster(n);
   if(n && n.id) takeHome(n.id).then(x=>{
@@ -6075,48 +6304,104 @@ function icsFor(n, tag){
   return lines.map(fold).join("\r\n") + "\r\n";
 }
 
-/* ---------- one page per session ---------- */
+/* ---------- one page per session (concept A): the take-home page lives inside it ----------
+   Bottom line, replay, the links for everyone and «Read on», which opens the session's
+   take-home page (content/<id>.html) in place. That page now forwards here, so the
+   address on the slides lands on this one page. A moderator (dm_admins) sees one
+   «Run this session» card on top: before, during, after, and all material behind one tap. */
+let readOpen = false;
 async function renderSessionPage(id){
   phase = "site-session"; siteId = id; document.body.classList.add("site");
   await resolveRole();
   if(phase !== "site-session") return;
-  const s = registry[id];
+  const S = st(), s = registry[id];
+  const back = `<a class="lnk" href="./">‹ ${esc(AUTH ? S.backHome : S.backSite)}</a>`;
   if(!s || !siteSessions().includes(id)){
-    app.innerHTML = `${siteBar()}<a class="lnk" href="./">‹ ${esc(st().backHome)}</a><h1>${esc(st().notFound)}</h1>`;
+    app.innerHTML = `${oneBar()}${back}<h1>${esc(S.notFound)}</h1>`;
     return bindSiteBar();
   }
   const mod = siteRole === "moderator";
   const [take, info] = await Promise.all([takeHome(id), mod ? kitInfo(id) : null]);
   if(phase !== "site-session" || siteId !== id) return;
-  const up = isUpcoming(id);
-  const everyone = up
-    ? `<li><span class="plain">${esc(st().joinQuiz)}</span><span class="what">${esc(st().joinWhat)}</span></li>`
-    : `${s.materials ? `<li><a href="content/${encodeURIComponent(id)}.html${qsLang(lang)}">${esc(st().takeHome)}</a><span class="what">${esc(st().takeHomeWhat)}</span></li>` : ""}
-       <li><a href="?session=${encodeURIComponent(id)}&amp;solo=1">${esc(st().replay)}</a><span class="what">${esc(st().replayWhat)}</span></li>
-       ${s.materials ? `<li><a href="${esc(pdfPath(id, lang))}" target="_blank" rel="noopener">${esc(st().slides)}</a><span class="fmt">PDF</span><span class="what">${esc(st().slidesWhat)}</span></li>
-       <li><a href="${esc(pdfPath("topic-card-" + id, lang))}" target="_blank" rel="noopener">${esc(st().topicCard)}</a><span class="fmt">PDF</span><span class="what">${esc(st().topicCardWhat)}</span></li>` : ""}`;
-  app.innerHTML = `${siteBar()}
-    <a class="lnk" href="./">‹ ${esc(st().backHome)}</a>
+  if(location.hash === "#readon") readOpen = true;
+  const later = !!s.date && s.date > todayISO();          // before the day: no quiz answers, no slides yet
+  const li = (href, ic, title, what, fmt, blank) => `<li><a href="${esc(href)}"${blank ? ` target="_blank" rel="noopener"` : ""}>
+      <span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(title)}</b>${what ? `<span class="w">${esc(what)}</span>` : ""}</span>
+      <span class="go" aria-hidden="true">${fmt ? `<span class="fmt">${fmt}</span>` : "›"}</span></a></li>`;
+  const everyone = `<ul class="slist">
+      ${later || isUpcoming(id) ? `<li><span class="li"><span class="ic" aria-hidden="true">▦</span><span><b>${esc(S.joinQuiz)}</b><span class="w">${esc(S.joinWhat)}</span></span></span></li>` : ""}
+      ${s.materials && !later ? li(pdfPath(id, lang), "📄", S.slides, S.slidesWhat, "PDF", true)
+        + li(pdfPath("topic-card-" + id, lang), "🗂", S.topicCard, S.topicCardWhat, "PDF", true) : ""}
+    </ul>
+    ${s.materials ? `<details class="readon" id="readon"${readOpen ? " open" : ""}>
+      <summary><span class="ic" aria-hidden="true">📖</span><span><b>${esc(S.readOn)}</b><span class="w">${esc(S.readOnWhat)}</span></span><span class="go" aria-hidden="true">⌄</span></summary>
+      <div class="readbody" id="readbody"></div></details>` : ""}`;
+  app.innerHTML = `${oneBar()}
+    ${back}
+    ${mod ? `<section class="runcard" id="run" aria-labelledby="runh">${runCardHtml(id, info)}</section>` : ""}
     <div class="hero plain">
       <div>
-        <div class="when">${up ? esc(st().nextSession) + " · " : ""}${esc(longDate(s.date))}</div>
-        <h2>${esc(L(s.title) || id)}</h2>
+        <div class="when">${isUpcoming(id) ? esc(S.nextSession) + " · " : ""}${esc(longDate(s.date))}</div>
+        <h1 class="h2">${esc(L(s.title) || id)}</h1>
         ${take && take.tag ? `<p class="sub">${esc(take.tag)}</p>` : ""}
         ${pillarLine(id) ? `<p class="rules" style="margin-top:8px">${esc(pillarLine(id))} ★</p>` : ""}
       </div>
       ${thumb(id, 2)}
     </div>
-    <div class="two">
-      ${take && take.bottom ? `<div class="why"><b>${esc(st().bottomLine)}</b>${take.bottom}</div>` : "<div></div>"}
-      <div><h2 style="font-size:1rem">${esc(st().forEveryone)}</h2><ul class="slinks">${everyone}</ul></div>
-    </div>
-    ${mod ? `<section class="postkit" id="kit" aria-label="Moderator kit"><div class="lbl">Moderator kit · only you see this</div>${kitHtml(id, info)}</section>`
-      : `<p class="modhint">${siteRole === "guest"
-          ? `${esc(st().modHintGuest)} <a class="lnk" href="${esc(loginHref())}">${esc(st().modHintLogin)}</a>`
-          : esc(st().modHintNo)}</p>`}`;
+    <div class="scol">
+      ${take && take.bottom ? `<div class="why"><b>${esc(S.bottomLine)}</b>${take.bottom}</div>` : ""}
+      ${later ? "" : `<p class="replay"><a class="btn" href="?session=${encodeURIComponent(id)}&amp;solo=1">▶ ${esc(S.replay)}</a></p>
+        <p class="rules">${esc(S.replayWhat)}</p>`}
+      <h2>${esc(S.forEveryone)}</h2>
+      ${everyone}
+    </div>`;
   bindSiteBar();
-  if(mod) bindKit(id, info);
-  if(location.hash === "#kit"){ const k = document.getElementById("kit"); if(k) k.scrollIntoView({ block:"start" }); }
+  if(mod) bindRunCard(id, info);
+  const d = document.getElementById("readon");
+  if(d){
+    if(d.open) loadReadOn(id);
+    d.addEventListener("toggle", ()=>{ readOpen = d.open; if(d.open) loadReadOn(id); });
+    if(location.hash === "#readon") d.scrollIntoView({ block:"start" });
+  }
+  if(location.hash === "#run" || location.hash === "#kit"){ const k = document.getElementById("run"); if(k) k.scrollIntoView({ block:"start" }); }
+}
+
+/* «Read on»: the take-home page in place, without its own header, bottom line and links
+   (this page already has them). Same origin, so the frame grows with its content. */
+function loadReadOn(id){
+  const box = document.getElementById("readbody");
+  if(!box || box.firstChild) return;
+  const f = document.createElement("iframe");
+  f.title = st().readOn;
+  f.src = "content/" + encodeURIComponent(id) + ".html?embed=1&lang=" + lang;
+  f.onload = ()=>{
+    let doc; try{ doc = f.contentDocument; }catch(e){}
+    if(!doc) return;
+    pruneTakeHome(doc);
+    const fit = ()=>{ f.style.height = Math.ceil(doc.documentElement.scrollHeight) + "px"; };
+    fit();
+    try{ new ResizeObserver(fit).observe(doc.body); }catch(e){ setTimeout(fit, 800); }
+  };
+  box.appendChild(f);
+}
+function pruneTakeHome(doc){
+  const wrap = doc.querySelector(".wrap") || doc.body;
+  // sections start at a heading; the four language versions of one heading stand side by side
+  const secs = [[]]; let prevH = false;
+  for(const k of [...wrap.children]){
+    const h = k.tagName === "H2";
+    if(h && !prevH) secs.push([]);
+    prevH = h; secs[secs.length - 1].push(k);
+  }
+  secs.forEach((sec, i)=>{
+    const links = sec.some(k=>k.matches(".btnrow") || k.querySelector(".btnrow"));
+    if(i <= 1 || links) sec.forEach(k=>k.remove());       // header, bottom line, «Play & look it up»
+  });
+  wrap.querySelectorAll("footer,.langbar").forEach(k=>k.remove());
+  const css = doc.createElement("style");
+  css.textContent = "html,body{background:transparent!important}.wrap{max-width:none!important;padding:0 0 8px!important}.wrap>h2:first-of-type,.wrap>*:first-child{margin-top:8px!important}";
+  doc.head.appendChild(css);
+  doc.querySelectorAll("a[href]").forEach(a=>{ if(!a.target) a.target = "_top"; });
 }
 
 /* what the kit needs beyond the registry: languages and question count from the pack,
@@ -6134,76 +6419,66 @@ function kitInfo(id){
     const q0 = pack && pack.questions && pack.questions[0];
     const langs = LANGS.filter(l=>q0 && q0.q && q0.q[l]);
     return { nq: pack && pack.questions ? pack.questions.length : 0, langs: langs.length ? langs : LANGS,
-             nSlides: (deck.match(/<section\b[^>]*class="slide[\s"]/g) || []).length, guide };
+             nSlides: (deck.match(/<section\b[^>]*class="slide[\s"]/g) || []).length, guide,
+             award: /award-star\.js/.test(deck) };   // the deck has «★ Award star» on its take-away slide
   });
 }
-const COPY_SVG = '<svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>' +
-                 '<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
-function kitHtml(id, info){
-  const s = registry[id];
-  const kl = info.langs.includes(kitLang || lang) ? (kitLang || lang) : info.langs[0];
-  const pres = n => "slides/" + encodeURIComponent(id) + ".html?" + (kl === "de" ? "" : "lang=" + kl + "&") + "present=1" + (n ? "&slide=" + n : "");
-  const slidesUrl = SITE_BASE + "slides/" + encodeURIComponent(id) + ".html" + qsLang(kl);
-  const regie = SITE_BASE + "content/regie-" + encodeURIComponent(id) + ".html" + qsLang(kl);
+/* ---------- «Run this session»: the moderator kit, the admin page's session block and the
+   start kit in one card. The bar's language picks the material where it exists. ---------- */
+function runCardHtml(id, info){
+  const S = st(), s = registry[id];
+  const kl = info.langs.includes(lang) ? lang : info.langs[0];
+  const pres = "slides/" + encodeURIComponent(id) + ".html?" + (kl === "de" ? "" : "lang=" + kl + "&") + "present=1";
   const host = "?session=" + encodeURIComponent(id) + "&host=1";
-  const a = (href, text, what, fmt, isNew) => `<li><a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>${fmt ? `<span class="fmt">${fmt}</span>` : ""}${isNew ? `<span class="tag new">new here</span>` : ""}${what ? `<span class="what">${what}</span>` : ""}</li>`;
   const practice = s.practice || [];
-  const game = x => a("content/" + x.file + qsLang(kl), esc(L(x.title)),
-    (x.what ? esc(L(x.what)) : "") + (x.pdf ? ` · <a href="${esc(pdfPath(x.pdf, kl))}" target="_blank" rel="noopener">PDF</a>` : ""));
-  const today = todayISO();
-  const ddmm = iso => { const p = String(iso).split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." : iso; };
-  const chip = s.draft ? `<span class="tag draft">Draft</span>`
-    : s.date ? (s.date < today ? `<span class="tag">Last run ${esc(ddmm(s.date))}</span>` : `<span class="tag next">Next run ${esc(ddmm(s.date))}</span>`) : "";
-  const before = practice.filter(x=>x.pdf).map(game).join("") +
-    a(pdfPath("topic-card-" + id, kl), "Topic card", `One-page overview, also the no-slides fallback · <a href="slides/topic-card-${esc(encodeURIComponent(id))}.html${qsLang(kl)}" target="_blank" rel="noopener">HTML</a>`, "PDF") +
-    a(pdfPath(id, kl), "Slides as PDF", "Offline backup of the deck", "PDF") +
-    (info.guide ? a("content/guide-" + encodeURIComponent(id) + ".html", "Step-by-step guide", "How to run this topic, minute by minute (German)", "Page", true) : "");
-  const during = practice.filter(x=>!x.pdf).map(game).join("") +
-    a(host, "Big-screen quiz", "Lobby with the join QR, drives the game") +
-    a(host + "&award=1", "Award the star ★", "Opens the claim window on every phone") +
-    a("?session=" + encodeURIComponent(id), "Quiz as player", "The link behind the QR on the slides") +
-    aliasesOf(id).map(k=>a("?session=" + encodeURIComponent(k), "Rehearsal quiz", `Scratch run «${esc(k)}», keeps test names off the real session`)).join("");
-  const after = a("content/" + encodeURIComponent(id) + ".html" + qsLang(kl), "Take-home page", "For participants: bottom line, material, replay") +
-    a("content/admin.html#people", "Stars &amp; people", "Who collected which star, all sessions");
-  return `<div class="kit">
-    <h2>${esc(L(s.title) || id)} ${chip}</h2>
-    <div class="meta">${[pillarLine(id), s.date ? ddmm(s.date) + s.date.slice(0, 4) : "no date set",
-      info.nq ? info.nq + " questions" : "", info.langs.map(l=>l.toUpperCase()).join(" / ")].filter(Boolean).map(esc).join(" · ")}</div>
-    <div class="prim">
-      <a class="btn big" href="${esc(pres(0))}" target="_blank" rel="noopener">Present ▶</a>
-      <button type="button" class="copy" id="kcopy" data-url="${esc(slidesUrl)}" aria-label="Copy slides link for the moderator">${COPY_SVG}<span class="tip" aria-hidden="true">Copy link for the moderator</span></button>
-      <span class="sr" role="status" aria-live="polite" id="kcopylive"></span>
-      <div class="pills" role="group" aria-label="Language of the material">
-        ${info.langs.map(l=>`<button type="button" class="pill ${l===kl?"on":""}" data-kl="${l}" aria-pressed="${l===kl}">${l.toUpperCase()}</button>`).join("")}
-      </div>
-    </div>
-    <div class="strip">${[1,2,3,4].map(n=>`<a href="${esc(pres(n))}" target="_blank" rel="noopener" aria-label="Present from slide ${n}">${thumb(id, n)}</a>`).join("")}
-      <a class="more" href="${esc(pres(0))}" target="_blank" rel="noopener">${info.nSlides ? "All " + info.nSlides + " slides ›" : "All slides ›"}</a></div>
-    <div class="moments">
-      <div><h3>Before</h3><ul>${before}</ul></div>
-      <div><h3>During</h3><ul>${during}</ul></div>
-      <div><h3>After</h3><ul>${after}</ul>
-        <h3>Run sheet</h3><div class="qrline"><div class="qr" id="kqr" data-qr="${esc(regie)}"></div>
-          <ul>${a(regie, "Run sheet", "Scan for the moderator’s phone")}</ul></div></div>
-    </div>
-  </div>`;
+  const link = (href, text, what, fmt) => `<li><a href="${esc(href)}" target="_blank" rel="noopener"><span><b>${esc(text)}</b>${what ? `<span class="w">${esc(what)}</span>` : ""}</span><span class="go" aria-hidden="true">${fmt || "›"}</span></a></li>`;
+  const regie = SITE_BASE + "content/regie-" + encodeURIComponent(id) + ".html" + qsLang(kl);
+  const items = [
+    link(pdfPath("topic-card-" + id, kl), S.topicCard, S.topicCardWhat, "PDF"),
+    link("slides/topic-card-" + encodeURIComponent(id) + ".html" + qsLang(kl), S.topicCard, S.topicCardWhat, "HTML"),
+    link(pdfPath(id, kl), S.slidesPdf, S.slidesPdfWhat, "PDF"),
+    info.guide ? link("content/guide-" + encodeURIComponent(id) + ".html", S.guide, S.guideWhat) : "",
+    ...practice.map(x=>link("content/" + x.file + qsLang(kl), L(x.title), x.what ? L(x.what) : "", x.pdf ? "" : "")),
+    ...practice.filter(x=>x.pdf).map(x=>link(pdfPath(x.pdf, kl), L(x.title), x.what ? L(x.what) : "", "PDF")),
+    link(regie, S.runSheet, S.runSheetWhat),
+    link(host, S.bigScreen, S.bigScreenWhat),
+    info.award ? "" : link(host + "&award=1", S.award, S.awardWhat),
+    link("?session=" + encodeURIComponent(id), S.player, S.playerWhat),
+    ...aliasesOf(id).map(k=>link("?session=" + encodeURIComponent(k), S.rehearsal, S.rehearsalWhat(k)))
+  ].filter(Boolean);
+  const printables = practice.filter(x=>x.pdf);
+  const before = printables.length
+    ? printables.map(x=>`<p>${esc(x.what ? L(x.what) : L(x.title))}</p><a class="lnk" href="${esc(pdfPath(x.pdf, kl))}" target="_blank" rel="noopener">${esc(L(x.title))} (PDF) ›</a>`).join("")
+    : `<p>${esc(S.beforeCard)}</p><a class="lnk" href="${esc(pdfPath("topic-card-" + id, kl))}" target="_blank" rel="noopener">${esc(S.topicCard)} (PDF) ›</a>`;
+  const tag = s.draft ? `<span class="tag draft">${esc(S.draft)}</span>` : s.date ? `<span class="tag next">${esc(longDate(s.date))}</span>` : "";
+  return `<div class="lbl">${esc(S.runLbl)}</div>
+    <h2 id="runh">${esc(S.runHT(L(s.title) || id))}</h2>
+    ${tag ? `<p class="tagline">${tag}</p>` : ""}
+    <div class="step"><span class="ic" aria-hidden="true">🖨</span><div><b class="h">1 · ${esc(S.before)}</b>${before}
+      ${info.guide ? `<a class="lnk" href="content/guide-${esc(encodeURIComponent(id))}.html" target="_blank" rel="noopener">${esc(S.guide)} ›</a>` : ""}</div></div>
+    <div class="step"><span class="ic" aria-hidden="true">🎬</span><div><b class="h">2 · ${esc(S.during)}</b>
+      <p>${esc(info.award ? S.duringT : S.duringNoAward)}</p>
+      <p class="acts"><a class="btn" href="${esc(pres)}" target="_blank" rel="noopener">${esc(S.present)}</a>
+        ${info.award ? "" : `<a class="btn ghost" href="${esc(host + "&award=1")}" target="_blank" rel="noopener">${esc(S.award)}</a>`}</p></div></div>
+    <div class="step"><span class="ic" aria-hidden="true">★</span><div><b class="h">3 · ${esc(S.after)}</b>
+      <p>${esc(S.afterT)}</p><a class="lnk" href="content/admin.html#people" target="_blank" rel="noopener">${esc(S.seeWho)} ›</a></div></div>
+    <details class="step allmat"><summary><span class="ic" aria-hidden="true">🗂</span><span><b>${esc(S.allMat(items.length + 1))}</b></span><span class="go" aria-hidden="true">⌄</span></summary>
+      <ul class="slist">${items.join("")}
+        <li><button type="button" class="copyrow" id="kcopy" data-url="${esc(SITE_BASE + "slides/" + encodeURIComponent(id) + ".html" + qsLang(kl))}">
+          <span><b>${esc(S.copy)}</b><span class="w" id="kcopylive" role="status" aria-live="polite">${esc(S.copyWhat)}</span></span><span class="go" aria-hidden="true">⧉</span></button></li>
+      </ul>
+      <div class="qrline"><div class="qr" id="kqr" data-qr="${esc(regie)}" role="img" aria-label="${esc(S.runSheet)}: QR"></div><p class="rules">${esc(S.runSheet)} · ${esc(S.runSheetWhat)}</p></div>
+    </details>`;
 }
-function bindKit(id, info){
+function bindRunCard(id, info){
   const box = document.getElementById("kqr");
   if(box) box.innerHTML = qrSvg(box.getAttribute("data-qr"));
-  app.querySelectorAll("[data-kl]").forEach(b=>b.onclick = ()=>{
-    kitLang = b.dataset.kl;
-    const k = document.getElementById("kit");
-    if(k){ k.innerHTML = `<div class="lbl">Moderator kit · only you see this</div>${kitHtml(id, info)}`; bindKit(id, info); }
-  });
   const c = document.getElementById("kcopy"), live = document.getElementById("kcopylive");
   if(c) c.onclick = ()=>{
-    const text = c.getAttribute("data-url"), tip = c.querySelector(".tip");
+    const text = c.getAttribute("data-url");
     const done = ok=>{
-      const msg = ok ? "Copied" : "Copy failed: long-press Present";
-      c.classList.add(ok ? "done" : "fail"); tip.textContent = msg; live.textContent = msg;
-      clearTimeout(c._t);
-      c._t = setTimeout(()=>{ c.classList.remove("done","fail"); tip.textContent = "Copy link for the moderator"; live.textContent = ""; }, 1600);
+      live.textContent = ok ? st().copied + " ✓" : st().copyFail;
+      clearTimeout(c._t); c._t = setTimeout(()=>{ live.textContent = st().copyWhat; }, 1800);
     };
     const legacy = ()=>{
       const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -6224,15 +6499,14 @@ function renderLogin(){
   phase = "login"; document.body.classList.add("site"); acctRender = renderLogin;
   if(AUTH){
     // logged in: go back where the person came from, once this device is linked to the account
-    app.innerHTML = `${siteBar()}<p class="rules">…</p>`;
+    app.innerHTML = `${oneBar(true)}<p class="rules">…</p>`;
     Promise.race([linkDeviceToUser(), new Promise(r=>setTimeout(r, 1500))]).then(()=>location.replace(loginNext()));
     return;
   }
   if(!acctAuth){ const m = params.get("mode"); acctAuth = ["signup","forgot"].includes(m) ? m : "login"; }
   const intro = acctAuth === "login" || acctAuth === "signup";
-  app.innerHTML = `${siteBar(true)}
+  app.innerHTML = `${oneBar(true)}
     <div class="screen" style="padding-top:10px">
-      ${wordmarkHtml("", t().curriculum)}
       <h1>${esc(acctTitle())}</h1>
       ${intro ? `<p class="sub">${esc(st().loginSub)}</p>` : ""}
       ${acctHtml()}
@@ -6286,7 +6560,10 @@ function pageTitle(){
   return sub ? sub + " — " + brand : brand;
 }
 function syncTitle(){ const x = pageTitle(); if(document.title !== x) document.title = x; }
-new MutationObserver(syncTitle).observe(app, { childList:true });
+/* The site layout (one bar, wider page) belongs to the site pages and My DM only; the game,
+   the daily lesson and the beamer keep their own full screen, whichever way a phone gets there. */
+function syncLayout(){ document.body.classList.toggle("site", !HOST && (SITE_PHASES.includes(phase) || phase === "passport")); }
+new MutationObserver(()=>{ syncLayout(); syncTitle(); }).observe(app, { childList:true });
 
 /* ---------------- audio engine (all synthesized, offline) ----------------
    Carried over unchanged from noeggi-kahoot, minus the bonus-unlock cue.

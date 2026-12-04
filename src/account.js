@@ -2,7 +2,8 @@
    Account: log in, create account, forgotten password, sign-in link
    (Rafa, 04.11.2026: «the sign-up/sign-in process is crap. there's no pw reset etc.»)
 
-   The same form sits on the login page (?view=login) and on the passport (?view=mydm).
+   The form sits on the login page (?view=login); every page's «Sign in» in the one bar leads there.
+   Signed in, the account sheet behind the bar's «Name · n ★» button (src/site.js) holds the rest.
      log in        email + password (show/hide), «stay signed in», «Forgot password?»,
                    or «Email me a sign-in link» (Supabase magic link; since 04.12.2026 it also creates the
                    account, so «I don't remember if I have one» needs only the email. Offered on both forms.
@@ -164,7 +165,6 @@ function acctHtml(){
   }
   const su = m === "signup";
   return `<form class="acct" id="aform" novalidate>
-    ${phase === "passport" ? `<p class="rules">${esc(t().accountHint)}</p>` : ""}
     ${emailField()}
     <div class="pwhead"><label for="apw">${esc(t().pw)}</label>
       ${su ? "" : `<button type="button" class="lnk small" data-mode="forgot">${esc(at_().forgot)}</button>`}</div>
@@ -323,9 +323,8 @@ async function renderReset(){
       <button type="submit" class="btn small wide">${esc(A.savePw)}</button>
       ${msgHtml()}
     </form>`;
-  app.innerHTML = `${siteBar()}
+  app.innerHTML = `${oneBar()}
     <div class="screen" style="padding-top:10px">
-      ${wordmarkHtml("", t().curriculum)}
       <h1>${esc(resetDone ? A.doneTitle : !AUTH ? A.expiredTitle : A.resetTitle)}</h1>
       ${body}
     </div>`;
