@@ -4,8 +4,9 @@
 
    The same form sits on the login page (?view=login) and on the passport (?view=mydm).
      log in        email + password (show/hide), «stay signed in», «Forgot password?»,
-                   or «Email me a sign-in link» (Supabase magic link, existing accounts only; an unknown
-                   address gets the same «if there is an account…» screen, nothing is revealed)
+                   or «Email me a sign-in link» (Supabase magic link; since 04.12.2026 it also creates the
+                   account, so «I don't remember if I have one» needs only the email. Offered on both forms.
+                   The link returns to the page it was asked from, e.g. the passport with the star.)
      create        email + new password (show/hide, 6 characters minimum)
      forgot        email -> Supabase sends the reset mail -> ?view=reset sets a new password
    Links in the mails come back with the session in the URL hash (GoTrue implicit flow);
@@ -22,7 +23,7 @@ const ACC_T = {
   forgotTitle:"Reset your password", forgotSub:"Enter your email. We send you a link to set a new password.",
   sendReset:"Send the link", backLogin:"Back to log in", sentTitle:"Check your inbox",
   sentReset:e=>`If there is an account for ${e}, a link to set a new password is on its way. It can take a few minutes; check your spam folder too.`,
-  sentMagic:e=>`If there is an account for ${e}, a sign-in link is on its way. Open it on this device. It can take a few minutes; check your spam folder too.`,
+  sentMagic:e=>`A sign-in link for ${e} is on its way. No account yet? The link creates one. Open it on this phone. It can take a few minutes; check your spam folder too.`,
   resend:"Send it again", wrongCreds:"Email or password is wrong.", rate:"Too many tries. Please wait a few minutes, then try again.",
   offline:"No connection. Check your internet and try again.",
   emailInvalid:"Please enter a valid email address.", linkExpired:"This link has expired or was already used. Ask for a new one.", expiredTitle:"Link expired", doneTitle:"All set",
@@ -34,7 +35,7 @@ const ACC_T = {
   forgotTitle:"Passwort zurücksetzen", forgotSub:"Gib deine E-Mail ein. Wir schicken dir einen Link, mit dem du ein neues Passwort setzt.",
   sendReset:"Link schicken", backLogin:"Zurück zur Anmeldung", sentTitle:"Schau in dein Postfach",
   sentReset:e=>`Falls es für ${e} einen Account gibt, ist ein Link für ein neues Passwort unterwegs. Das kann ein paar Minuten dauern; schau auch im Spam-Ordner nach.`,
-  sentMagic:e=>`Falls es für ${e} einen Account gibt, ist ein Anmelde-Link unterwegs. Öffne ihn auf diesem Gerät. Das kann ein paar Minuten dauern; schau auch im Spam-Ordner nach.`,
+  sentMagic:e=>`Ein Anmelde-Link für ${e} ist unterwegs. Noch kein Account? Der Link legt ihn an. Öffne ihn auf diesem Handy. Das kann ein paar Minuten dauern; schau auch im Spam-Ordner nach.`,
   resend:"Nochmals schicken", wrongCreds:"E-Mail oder Passwort stimmt nicht.", rate:"Zu viele Versuche. Warte bitte ein paar Minuten und versuche es dann nochmals.",
   offline:"Keine Verbindung. Prüfe dein Internet und versuche es nochmals.",
   emailInvalid:"Bitte gib eine gültige E-Mail-Adresse ein.", linkExpired:"Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.", expiredTitle:"Link abgelaufen", doneTitle:"Fertig",
@@ -46,7 +47,7 @@ const ACC_T = {
   forgotTitle:"Réinitialiser le mot de passe", forgotSub:"Indique ton e-mail. Nous t’envoyons un lien pour choisir un nouveau mot de passe.",
   sendReset:"Envoyer le lien", backLogin:"Retour à la connexion", sentTitle:"Regarde ta boîte mail",
   sentReset:e=>`Si un compte existe pour ${e}, un lien pour un nouveau mot de passe est en route. Cela peut prendre quelques minutes ; regarde aussi dans les spams.`,
-  sentMagic:e=>`Si un compte existe pour ${e}, un lien de connexion est en route. Ouvre-le sur cet appareil. Cela peut prendre quelques minutes ; regarde aussi dans les spams.`,
+  sentMagic:e=>`Un lien de connexion pour ${e} est en route. Pas encore de compte ? Le lien en crée un. Ouvre-le sur ce téléphone. Cela peut prendre quelques minutes ; regarde aussi dans tes spams.`,
   resend:"Renvoyer", wrongCreds:"L’e-mail ou le mot de passe est incorrect.", rate:"Trop d’essais. Attends quelques minutes, puis réessaie.",
   offline:"Pas de connexion. Vérifie ton internet et réessaie.",
   emailInvalid:"Indique une adresse e-mail valide.", linkExpired:"Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau.", expiredTitle:"Lien expiré", doneTitle:"C’est fait",
@@ -58,7 +59,7 @@ const ACC_T = {
   forgotTitle:"Reimposta la password", forgotSub:"Inserisci la tua e-mail. Ti inviamo un link per scegliere una nuova password.",
   sendReset:"Invia il link", backLogin:"Torna all’accesso", sentTitle:"Controlla la tua casella",
   sentReset:e=>`Se esiste un account per ${e}, un link per una nuova password è in arrivo. Può richiedere qualche minuto; controlla anche lo spam.`,
-  sentMagic:e=>`Se esiste un account per ${e}, un link di accesso è in arrivo. Aprilo su questo dispositivo. Può richiedere qualche minuto; controlla anche lo spam.`,
+  sentMagic:e=>`Un link di accesso per ${e} è in arrivo. Non hai ancora un account? Il link lo crea. Aprilo su questo telefono. Può richiedere qualche minuto; controlla anche la cartella spam.`,
   resend:"Invia di nuovo", wrongCreds:"E-mail o password non corrette.", rate:"Troppi tentativi. Aspetta qualche minuto e riprova.",
   offline:"Nessuna connessione. Controlla internet e riprova.",
   emailInvalid:"Inserisci un indirizzo e-mail valido.", linkExpired:"Questo link è scaduto o è già stato usato. Richiedine uno nuovo.", expiredTitle:"Link scaduto", doneTitle:"Fatto",
@@ -172,8 +173,8 @@ function acctHtml(){
     ${stayBox()}
     <button type="submit" class="btn small wide" ${acctBusy ? "disabled" : ""}>${esc(acctBusy ? at_().busy : (su ? t().signup : t().login))}</button>
     ${msgHtml()}
-    ${su ? "" : `<div class="ordiv"><span>${esc(at_().or)}</span></div>
-      <button type="button" class="btn ghost small wide" id="amagic">✉️ ${esc(at_().magic)}</button>`}
+    <div class="ordiv"><span>${esc(at_().or)}</span></div>
+    <button type="button" class="btn ghost small wide" id="amagic">✉️ ${esc(at_().magic)}</button>
     <p class="switch">${esc(su ? at_().haveAcct : at_().newHere)}
       <button type="button" class="lnk" data-mode="${su ? "login" : "signup"}">${esc(su ? t().login : t().signup)}</button></p>
   </form>`;
@@ -210,18 +211,21 @@ function authError(r, ctx){
   if(ctx === "login" && (r.status === 400 || code === "invalid_credentials" || code === "invalid_grant")) return at_().wrongCreds;
   return t().authFailed;
 }
+/* where a sign-in link brings the person back: the login page's «next», or the page the form sits on (the passport) */
+function backTo(){
+  if(params.get("next")) return params.get("next");
+  return phase === "passport" && location.search && location.search !== "?" ? location.search : "";
+}
 async function sendMail(kind){
   const em = acctEmail;
   setBusy(true); setAcctMsg("");
   const r = kind === "reset"
     ? await authReq("recover?redirect_to=" + encodeURIComponent(AUTH_BASE + "?view=reset"), { email: em })
-    : await authReq("otp?redirect_to=" + encodeURIComponent(AUTH_BASE + "?view=login" + (params.get("next") ? "&next=" + encodeURIComponent(params.get("next")) : "")),
-                    { email: em, create_user: false });
+    : await authReq("otp?redirect_to=" + encodeURIComponent(AUTH_BASE + "?view=login" + (backTo() ? "&next=" + encodeURIComponent(backTo()) : "")),
+                    { email: em, create_user: true });
   setBusy(false);
-  // never say whether an address has an account: an unknown email gets the same «check your inbox» screen
-  // (any 4xx except «too many», so nothing hangs on Supabase's exact error wording)
-  const unknown = kind === "magic" && r && !r.ok && r.status >= 400 && r.status < 500 && r.status !== 429;
-  if(r && (r.ok || unknown)){ acctAuth = kind === "reset" ? "sent-reset" : "sent-magic"; return setAcctMsg("", false, true); }
+  // the sign-in link now creates a missing account too, so a 4xx is a real problem (bad address, too many mails) and is shown
+  if(r && r.ok){ acctAuth = kind === "reset" ? "sent-reset" : "sent-magic"; return setAcctMsg("", false, true); }
   setAcctMsg(authError(r, kind === "reset" ? "reset" : "magic"), true);
 }
 

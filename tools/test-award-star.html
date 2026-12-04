@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  Harness for tools/test-award-star.mjs: the take-away slide's «★ Stern vergeben» button
+  (slides/award-star.js) pointed at the local mock. Query: lang, session, click = tap it,
+  claim = then let a phone collect (a dm_stars row for this session). Result as JSON in <pre id="out">.
+-->
+<html lang="de"><meta charset="utf-8">
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.lang = q.get("lang") || "de";
+  window.DM_AWARD_SUPA = location.origin; window.DM_AWARD_KEY = "mock";
+</script>
+<div id="slot"></div>
+<pre id="out"></pre>
+<script>
+  document.getElementById("slot").innerHTML =
+    `<button class="award-star" data-award-session="${q.get("session")}">★ Stern vergeben</button>`;
+</script>
+<script src="../slides/award-star.js"></script>
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const b = document.querySelector(".award-star");
+const look = () => ({ text: b.textContent, disabled: b.disabled, done: b.classList.contains("done"),
+  n: (document.querySelector(".award-star-n") || {}).textContent || "", msg: (document.querySelector(".award-star-msg") || {}).textContent || "" });
+(async () => {
+  const out = {};
+  try {
+    await sleep(800); out.first = look();
+    if (q.get("click")) { b.click(); await sleep(1500); out.afterClick = look(); }
+    if (q.get("claim")) {
+      await fetch("/rest/v1/dm_stars", { method: "POST", headers: { apikey: "mock", Authorization: "Bearer mock",
+        "Content-Type": "application/json", "Content-Profile": "dm" },
+        body: JSON.stringify({ session: q.get("session"), token: "phone-1", name: "Ana", pillar: "communication", topic: "x" }) });
+      await sleep(5500); out.afterClaim = look();
+    }
+  } catch (e) { out.error = String(e); }
+  document.getElementById("out").textContent = JSON.stringify(out);
+})();
+</script>
+</html>
