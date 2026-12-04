@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deine Rolle · Bypassing statt Dementi</title>
+<style>
+  @font-face{font-family:'Poppins';font-style:normal;font-weight:400;
+    src:url(../assets/fonts/poppins-400-latin.woff2) format('woff2');font-display:swap}
+  @font-face{font-family:'Poppins';font-style:normal;font-weight:800;
+    src:url(../assets/fonts/poppins-800-latin.woff2) format('woff2');font-display:swap}
+  :root{--blue:#435CC6;--green:#A8D272;--teal:#5EB9A9;--cream:#FDF2D0;--dark:#1B2329;--ink:#22313C}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%}
+  body{font-family:Poppins,system-ui,sans-serif;background:var(--dark);color:#fff;line-height:1.5;
+    padding:16px 16px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+  b{font-weight:800}
+  .em{font-family:system-ui,'Apple Color Emoji',sans-serif;font-weight:400}
+  .langs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:12px}
+  .langs a{font-size:12px;font-weight:800;letter-spacing:.06em;color:#9fb0c4;text-decoration:none;border:1px solid #3a4a58;border-radius:8px;padding:5px 10px}
+  .langs a[aria-current]{background:var(--teal);color:var(--dark);border-color:var(--teal)}
+  .kick{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--teal)}
+  .pick{font-size:14px;opacity:.85;margin:4px 0 8px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .tabs a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;font-size:22px;
+    border:2px solid #3a4a58;border-radius:14px;padding:10px 0;min-height:52px}
+  .tabs a .em{font-size:20px}
+  .tabs a[aria-current]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .card{background:var(--cream);color:var(--ink);border-radius:8px;padding:20px 18px 22px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .card .l{font-weight:800;font-size:15px;letter-spacing:.08em;opacity:.6}
+  h1{font-weight:800;font-size:27px;line-height:1.15;margin:2px 0 12px}
+  .say{display:block;background:#fff;border-left:6px solid var(--teal);border-radius:6px;padding:10px 12px;font-weight:800;font-size:19px;line-height:1.3;margin-bottom:12px}
+  .card p{font-size:16px;line-height:1.5;margin-bottom:10px}
+  ul{list-style:none;display:grid;gap:8px;margin-top:4px}
+  li{background:#fff;border-radius:6px;padding:9px 12px;font-weight:800;font-size:16px;line-height:1.35;display:grid;grid-template-columns:20px 1fr;gap:6px}
+  li i{font-style:normal;opacity:.45}
+  .fq{margin-top:14px;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.45;display:grid;grid-template-columns:32px 1fr;gap:6px}
+  .fq .em{font-size:22px;line-height:1.2}
+  footer{margin-top:18px;font-size:12.5px;color:#9fb0c4}
+</style></head><body>
+<nav class="langs" id="langs" aria-label="Sprache"></nav>
+<div class="kick" id="kick"></div>
+<div class="pick" id="pick"></div>
+<nav class="tabs" id="tabs"></nav>
+<main class="card" id="card"></main>
+<footer>Democracy Matters · dmatters.org</footer>
+<script src="rollenspiel-bypassing.js"></script>
+<script>
+/* The role on the phone: a role QR on the one-pager (version «with QR») opens ?r=a|b|c.
+   The three tabs switch the role for the next round without scanning again. */
+(function(){
+  var P = new URLSearchParams(location.search), T = window.DM_ROLEPLAY;
+  var L = (P.get('lang') || '').toLowerCase();
+  if (!L) { try { L = localStorage.getItem('dm-lang') || ''; } catch(e){} }
+  if (!L) L = (navigator.language || 'de').slice(0,2).toLowerCase();
+  if (!T[L]) L = 'de';
+  var R = (P.get('r') || 'a').toLowerCase(); if ('abc'.indexOf(R) < 0 || R.length !== 1) R = 'a';
+  var t = T[L];
+  document.documentElement.lang = L;
+  document.title = t.roleTitle;
+  var href = function(r, l){ return '?r=' + r + (l !== 'de' ? '&amp;lang=' + l : ''); };
+  document.getElementById('langs').innerHTML = ['de','en','fr','it'].filter(function(l){ return T[l]; }).map(function(l){
+    return '<a href="' + href(R, l) + '"' + (l === L ? ' aria-current="page"' : '') + '>' + l.toUpperCase() + '</a>'; }).join('');
+  document.getElementById('kick').textContent = t.kick;
+  document.getElementById('pick').textContent = t.pick;
+  var IC = {a:'💬', b:'🙅', c:'↪️'};
+  document.getElementById('tabs').innerHTML = ['a','b','c'].map(function(r){
+    return '<a href="' + href(r, L) + '"' + (r === R ? ' aria-current="page"' : '') + '>' + r.toUpperCase() + ' <span class="em">' + IC[r] + '</span></a>'; }).join('');
+  var li = function(n, s){ return '<li><i>' + n + '</i><span>' + s + '</span></li>'; };
+  var h = '<div class="l">' + t.role + ' ' + R.toUpperCase() + '</div>';
+  if (R === 'a') h += '<h1>' + t.aT + '</h1><p>' + t.aP + '</p><ul>' + li(1,t.t1) + li(2,t.t2) + li(3,t.t3) + '</ul><div class="fq"><span class="em">✋</span><span>' + t.fqA + '</span></div>';
+  if (R === 'b') h += '<h1>' + t.bT + '</h1><span class="say">' + t.bSay + '</span><p>' + t.bP + '</p>';
+  if (R === 'c') h += '<h1>' + t.cT + '</h1><span class="say">' + t.cSay + '</span><p>' + t.cP + '</p><ul>' + li(1,t.c1) + li(2,t.c2) + li(3,t.c3) + '</ul>';
+  document.getElementById('card').innerHTML = h;
+})();
+</script>
+</body></html>

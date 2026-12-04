@@ -265,7 +265,7 @@ links, which the slides already carry); and a QR that opens the Regie page on th
 The runbook (`docs/runbook-<id>.md`) is rendered to `content/guide-<id>.html` by every build and linked from the Moderator kit.
 It is built from `packs/sessions.json` at runtime, so a new topic appears on its own, marked
 «Draft». A game or exercise is registered on its topic's line:
-`"practice": [{"file": "zettel-bypassing.html", "title": {"de": …, "en": …}, "what": {"en": …}, "pdf": "zettel-bypassing"}]`
+`"practice": [{"file": "zettel-elections.html", "title": {"de": …, "en": …}, "what": {"en": …}, "pdf": "zettel-elections"}]`
 (file under `content/`; `what` is the optional one-line description). `check-topic` opens the page
 in Chrome once per language and fails if a topic is missing, a link points at a missing file, or a
 QR does not open that topic's Regie page.
