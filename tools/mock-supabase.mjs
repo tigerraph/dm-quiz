@@ -98,7 +98,7 @@ const UNIQUE = {
   dm_players: ["session", "token", "round"],
   dm_answers: ["session", "token", "round", "q_index"],
   dm_kicks:   ["session", "token"],
-  dm_stars:   ["session", "token"],
+  dm_stars:   ["session", "token", "awarded_on"],   // one star per device per session per day (migration 007)
   dm_token_links: ["token_a", "token_b"],
 };
 
@@ -202,10 +202,14 @@ createServer(async (req, res) => {
       if (u) mailLink(u, "recovery", url.searchParams.get("redirect_to") || `http://localhost:${PORT}/`);
       return void res.writeHead(200).end("{}");
     }
-    // sign-in link (magic link); create_user:false refuses an unknown email
+    // sign-in link (magic link); create_user:false refuses an unknown email, create_user:true makes the account
     if (ep === "otp" && req.method === "POST") {
       if (body.email && tooMany(body.email)) return void res.writeHead(429).end('{"error_code":"over_email_send_rate_limit","msg":"email rate limit exceeded"}');
-      const u = authUsers.get(body.email);
+      let u = authUsers.get(body.email);
+      if (!u && body.create_user && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email || "")) {
+        u = { id: "u" + ++seq, email: body.email, password: null };
+        authUsers.set(u.email, u);
+      }
       if (!u) return void res.writeHead(422).end('{"error_code":"otp_disabled","msg":"Signups not allowed for otp"}');
       mailLink(u, "magiclink", url.searchParams.get("redirect_to") || `http://localhost:${PORT}/`);
       return void res.writeHead(200).end("{}");
@@ -284,6 +288,7 @@ createServer(async (req, res) => {
       if (!LEGACY && table === "dm_stars" && !isAdmin(req) && (row.source === "manual" || row.session == null))
         return void res.writeHead(403, { "Content-Type": "application/json" })
           .end('{"code":"42501","message":"new row violates row-level security policy"}');
+      if (table === "dm_stars" && row.awarded_on == null) row.awarded_on = new Date().toISOString().slice(0, 10);
       const uq = UNIQUE[table];
       // like Postgres, a NULL never collides with anything
       if (uq && db[table].some(r => uq.every(k =>

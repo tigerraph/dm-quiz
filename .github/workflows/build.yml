@@ -54,3 +54,7 @@ jobs:
           node tools/test-client-schema.mjs
       - name: Session QR opens the game in every state (no round yet, done, old claim window; host and passport QRs, 4 languages)
         run: node tools/test-qr-join.mjs
+      - name: Star QR claims in one tap; sign-in link creates the account and comes back (4 languages)
+        run: node tools/test-star-qr.mjs
+      - name: «★ Stern vergeben» button on the take-away slide opens the claim window and counts this sitting only
+        run: node tools/test-award-star.mjs
