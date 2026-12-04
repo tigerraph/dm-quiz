@@ -5,11 +5,12 @@
  * no real mail. Rafa, 04.12.2026: «claiming our star is broken. it lead to login …
  * for dave the login worked but he didn't get the star».
  *
- *   1. sitting running, host never pressed «Award star» -> one-tap claim, no sign-in form
- *   2. claim window open -> claim; collecting writes one dm_stars row and the passport shows ★
- *   3. no sitting today -> passport, never the game; the host opens the window -> claim by itself
- *   4. already collected on this device -> passport, no second claim
- *   5. after collecting, «Email me a sign-in link» works for a new address (creates the account)
+ *   1. award not pressed -> passport (scanning alone never gives a star), never the game;
+ *      the moderator presses «★ Stern vergeben» -> the passport switches to the claim
+ *   2. award window open -> one-tap claim; collecting writes one dm_stars row, passport shows ★
+ *   3. an award window from an earlier sitting -> passport
+ *   4. already collected at this sitting -> passport; 5. collected at an earlier sitting -> again today
+ *   6. after collecting, «Email me a sign-in link» works for a new address (creates the account)
  *      and the link brings the person back to the passport of this session, signed in, star kept
  *
  * Run: node tools/test-star-qr.mjs
@@ -59,35 +60,52 @@ const isClaim = s => s && s.phase === "claim" && s.claimBtn && !s.password && !s
 
 try {
   console.log(`session: ${S}`);
-  // 1. Today's case: the game ran 40 min ago and ended («done»); nobody pressed «Award star»
+  const today = new Date().toISOString().slice(0, 10);
+  // 1. Scanning alone never gives a star (Rafa, 04.12.2026): game over, award not pressed → passport, not the game
   await reset(); await seed({ phase: "done", started_at: ago(40 * 60e3) });
   for (const l of ["de", "en", "fr", "it"]) {
     const r = await phone(QR, { lang: l });
-    ok(isClaim(r.first), `${l}: star QR after the game, no award pressed → one-tap claim, no sign-in form`, r.first);
+    ok(r.first && r.first.phase === "passport" && !r.first.claimBtn && !r.first.joinBtn, `${l}: award not pressed yet → passport, no claim, not the game`, r.first);
   }
+  // … and the moderator presses «★ Stern vergeben» → the open passport switches to the claim by itself
+  let r = await phone(QR, { lang: "de", award: "1" });
+  ok(isClaim(r.afterAward), "moderator awards → the passport switches to the one-tap claim", r.afterAward);
 
-  // 2. claim window open → collect → one row, star on the passport, account form only below it
+  // 2. award window open → claim at once; collect → one row, star on the passport, no sign-in needed
   await reset(); await seed({ phase: "stars", started_at: ago(5 * 60e3) });
-  let r = await phone(QR, { lang: "de", name: "Dave" });
-  ok(isClaim(r.first), "claim window open → claim screen", r.first);
+  for (const l of ["de", "en", "fr", "it"]) {
+    const x = await phone(QR, { lang: l });
+    ok(isClaim(x.first), `${l}: award window open → one-tap claim, no sign-in form`, x.first);
+  }
+  r = await phone(QR, { lang: "de", name: "Dave" });
   ok(r.afterClaim && r.afterClaim.phase === "passport" && r.afterClaim.stars === 1, "collect → passport shows the star", r.afterClaim);
   let d = await db();
-  const rows = d.dm_stars.filter(x => x.session === S);
+  let rows = d.dm_stars.filter(x => x.session === S);
   ok(rows.length === 1 && rows[0].token === r.device && (rows[0].source || "claim") === "claim", "one dm_stars row for this device (source claim)", rows);
 
-  // 3. no sitting today: passport, never the game; host opens the window → claim by itself
-  await reset(); await seed({ phase: "done", started_at: ago(30 * 24 * 3600e3) });
-  r = await phone(QR, { lang: "en", award: "1" }, 30000);
-  ok(r.first && r.first.phase === "passport" && !r.first.joinBtn, "no session running → passport, not the game", r.first);
-  ok(isClaim(r.afterAward), "host presses «Award star» → the open passport switches to the claim", r.afterAward);
+  // 3. an award window from an earlier sitting (> 2 h) does not open the claim
+  await reset(); await seed({ phase: "stars", started_at: ago(30 * 24 * 3600e3) });
+  r = await phone(QR, { lang: "en" });
+  ok(r.first && r.first.phase === "passport" && !r.first.claimBtn, "old award window → passport, no claim", r.first);
 
-  // 4. already collected on this device → passport
+  // 4. already collected at this sitting → passport, no second claim
   await reset(); await seed({ phase: "stars", started_at: ago(60e3) });
-  r = await phone(QR, { lang: "en", claimed: "1" });
-  ok(r.first && r.first.phase === "passport" && !r.first.claimBtn, "already collected → passport, no second claim", r.first);
+  r = await phone(QR, { lang: "en", claimed: today });
+  ok(r.first && r.first.phase === "passport" && !r.first.claimBtn, "already collected at this sitting → passport", r.first);
 
-  // 5. collect, then the sign-in link for an address with no account yet
-  await reset(); await seed({ phase: "done", started_at: ago(10 * 60e3) });
+  // 5. collected the same session at an earlier sitting (01.10.) → collects again today, a second row
+  await reset(); await seed({ phase: "stars", started_at: ago(60e3) });
+  await fetch(`${BASE}/rest/v1/dm_stars`, { method: "POST", headers: { apikey: "mock", Authorization: "Bearer mock",
+    "Content-Type": "application/json", "Content-Profile": "dm" },
+    body: JSON.stringify({ session: S, token: "dev-rafa", name: "rafa", pillar: "comm", topic: "x", awarded_on: "2026-10-01" }) });
+  r = await phone(QR, { lang: "en", claimed: "2026-10-01", device: "dev-rafa", name: "Rafa" });
+  ok(isClaim(r.first), "star from the 01.10. sitting → today's claim is offered", r.first);
+  ok(r.afterClaim && r.afterClaim.phase === "passport" && r.afterClaim.stars === 2, "collects today's star; the passport shows both (01.10. and today)", r.afterClaim);
+  rows = (await db()).dm_stars.filter(x => x.session === S && x.token === "dev-rafa").map(x => x.awarded_on).sort();
+  ok(rows.length === 2 && rows[0] === "2026-10-01" && rows[1] === today, "two rows for this device: 01.10. and today", rows);
+
+  // 6. collect, then the sign-in link for an address with no account yet
+  await reset(); await seed({ phase: "stars", started_at: ago(10 * 60e3) });
   r = await phone(QR, { lang: "en", name: "Nina", magic: "nina.new@example.org" });
   ok(r.afterClaim && r.afterClaim.stars === 1 && r.afterClaim.magicBtn, "after collecting: star shown, sign-in link offered", r.afterClaim);
   ok(r.afterMagic && /sign-in link/i.test(r.afterMagic.sent) && /creates one/i.test(r.afterMagic.sent), "unknown email → «link is on its way, it creates the account»", r.afterMagic);

@@ -3,7 +3,7 @@
   Harness for tools/test-star-qr.mjs: opens the take-away slide's star QR
   (?session=<id>&view=mydm) in a phone-sized iframe on the mock server's origin.
   Query: u = app URL, lang = preset language, claimed = mark this session as already
-  claimed on the device, award = after the first look, let the host open the claim
+  collected on the device at the sitting of that date (YYYY-MM-DD), award = after the first look, let the host open the claim
   window, name = type this and tap «Collect my star», magic = then ask for a sign-in
   link for this email. The result is written to <pre id="out"> as JSON.
 -->
@@ -31,7 +31,8 @@ const session = new URL(q.get("u"), location.href).searchParams.get("session");
   try {
     localStorage.clear();
     if (q.get("lang")) localStorage.setItem("dmq_lang", JSON.stringify(q.get("lang")));
-    if (q.get("claimed")) localStorage.setItem("dmq_claimed_" + session, "true");
+    if (q.get("device")) localStorage.setItem("dmq_device", JSON.stringify(q.get("device")));
+    if (q.get("claimed")) localStorage.setItem("dmq_claimed_" + session + "@" + q.get("claimed"), "true");   // claimed = that sitting's date
     f.src = q.get("u");
     await waitFor(() => { const p = peek().phase; return p && p !== "boot" && p !== "?"; }, 8000);
     await sleep(800);

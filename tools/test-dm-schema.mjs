@@ -133,6 +133,20 @@ await runChecks("supabase-migration-006-rollback.sql", "rollback run again");
 await runChecks("supabase-migration-006-dm-schema.sql", "006 after rollback");
 await appWorks("dm", "after 006 (third time)");
 
+// 007: one star per device per session per DAY (Rafa, 04.12.2026)
+for (const run of ["007", "007 run again"]) {
+  await db.exec(sql("supabase-migration-007-star-per-sitting.sql"));
+  const tag = run.replace(/\W+/g, "");
+  const ins = d => as("anon", null, `insert into dm.dm_stars (token, name, pillar, session, source, awarded_on)
+    values ('p-${tag}', 'P', 'comm', 'bypassing', 'claim', '${d}')`);
+  ok(!(await fails(() => ins("2026-10-01"))), `${run}: a star at the 01.10. sitting`);
+  ok(!(await fails(() => ins("2026-12-04"))), `${run}: the same device collects again at the 04.12. sitting`);
+  ok(await fails(() => ins("2026-12-04")), `${run}: but only once per sitting`);
+}
+await db.exec(`delete from dm.dm_stars where token like 'p-%'`);
+ok(!(await fails(() => db.exec(sql("supabase-migration-007-rollback.sql")))), "007 rollback runs");
+await db.exec(sql("supabase-migration-007-star-per-sitting.sql"));
+
 // guard: 005 missing → 006 refuses, moves nothing
 const fresh = new PGlite();
 await fresh.exec(`create role anon nologin; create role authenticated nologin; create role service_role nologin;

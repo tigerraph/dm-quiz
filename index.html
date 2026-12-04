@@ -2948,7 +2948,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 04.12.2026 16:01"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 04.12.2026 16:11"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -4607,19 +4607,28 @@ let idleKey="";
 /* The take-away slide's star QR (?session=<id>&view=mydm). It used to open the
    passport only: the sign-in form and no way to collect, so people signed in and
    still got no star (Rafa, 04.12.2026: «claiming our star is broken. it lead to
-   login»). Now a session that ran in this sitting (≤ 2 h) shows the one-tap claim
-   at once, whether or not the moderator pressed «Award star» (scanning the
-   take-away slide is the award). No login needed: the star is kept on this
-   device and in the database; the account below the star only saves it for
-   other devices. With no sitting running, the passport waits and switches to
-   the claim by itself when the session starts or the host opens the window. */
+   login»). Now, while the moderator's award window is open (phase «stars», opened
+   in this sitting, ≤ 2 h), it shows the one-tap claim at once. Scanning alone
+   never gives a star (Rafa, 04.12.2026): otherwise the passport, which switches
+   to the claim by itself when the moderator presses «★ Stern vergeben». No login
+   needed: the star is kept on this device and in the database; the account below
+   the star only saves it for other devices. */
 let starQr = false;
 function sittingNow(){
   return !!(liveState && liveState.started_at
     && serverNow() - Date.parse(liveState.started_at) <= SITTING_IDLE_MS);
 }
+function awardOpen(){ return sittingNow() && liveState.phase === "stars"; }
+/* One star per session DATE, not per topic for ever (Rafa, 04.12.2026): whoever
+   collected Bypassing on 01.10. collects again at the 04.12. sitting. The day is
+   the day the claim window opened (UTC, like the database's awarded_on);
+   docs/supabase-migration-007-star-per-sitting.sql lets the table hold it. */
+function sittingDay(){
+  return liveState && liveState.started_at ? String(liveState.started_at).slice(0,10) : todayISO();
+}
+function claimKey(){ return "claimed_"+SESSION+"@"+sittingDay(); }
 function canClaimHere(){
-  return !!pillarOf() && !store.get("claimed_"+SESSION, false);
+  return !!pillarOf() && !store.get(claimKey(), false);
 }
 async function openStarQr(){
   starQr = true;
@@ -4627,7 +4636,7 @@ async function openStarQr(){
   const st = await fetchState();
   LIVE = st !== null;
   if(LIVE) liveState = st[0] || null;
-  if(sittingNow() && canClaimHere()) return renderClaim();
+  if(awardOpen() && canClaimHere()) return renderClaim();
   if(!LIVE) return renderPassport();
   startIdleLoop("passport");
 }
@@ -4647,7 +4656,7 @@ async function tickIdle(){
   const ph = liveState.phase;
   if(starQr){
     // the star QR never drops into the game; it only waits for the star
-    if(sittingNow() && canClaimHere() && phase==="passport" && !acctBusy){
+    if(awardOpen() && canClaimHere() && phase==="passport" && !acctBusy){
       clearInterval(pollId); pollId=0;
       renderClaim();
     }
@@ -4667,7 +4676,7 @@ async function tickIdle(){
 function renderClaim(){
   justClaimed=false;
   const pillar = pillarOf();
-  if(!pillar || store.get("claimed_"+SESSION, false)) return renderPassport();
+  if(!pillar || store.get(claimKey(), false)) return renderPassport();
   phase="claim";
   app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
@@ -4699,16 +4708,19 @@ async function claimStar(){
   const pillar = pillarOf();
   const reg = registry[SESSION] || {};
   const topic = (reg.title && reg.title.en) || SESSION;
-  // 409 = this device already has the session's star: same happy outcome.
+  // 409 = this device already has this sitting's star: same happy outcome.
+  // (Before migration 007 it also means «has this session's star from an earlier
+  // date»: the star then shows on this device only, until 007 has run.)
   await sbInsert("dm_stars",
     { session:SESSION, token:DEVICE, name:myName||"???", pillar, topic },
     { conflictOk:true });
   // Cache locally too, so the passport shows the star even when the
   // database is unreachable later.
-  store.set("claimed_"+SESSION, true);
+  const day = sittingDay();
+  store.set(claimKey(), true);
   const locals = localStars();
-  if(!locals.some(s=>s.session===SESSION)){
-    locals.push({ session:SESSION, pillar, topic, awarded_on: todayISO() });
+  if(!locals.some(s=>s.session===SESSION && s.awarded_on===day)){
+    locals.push({ session:SESSION, pillar, topic, awarded_on: day });
     store.set("stars", locals);
   }
   justClaimed = true;
@@ -4929,8 +4941,10 @@ async function fetchMyStars(){
 }
 function mergeStars(local, remote){
   const by = new Map();
-  for(const s of local) by.set(s.session ? "s:"+s.session : "m:"+(s.id||""), s);
-  for(const s of remote||[]) by.set(s.session ? "s:"+s.session : "m:"+(s.id||""), s);
+  // one star per session and day (a session run again on a later date is a new star)
+  const key = s => s.session ? "s:"+s.session+"@"+String(s.awarded_on||"").slice(0,10) : "m:"+(s.id||"");
+  for(const s of local) by.set(key(s), s);
+  for(const s of remote||[]) by.set(key(s), s);
   return [...by.values()];
 }
 

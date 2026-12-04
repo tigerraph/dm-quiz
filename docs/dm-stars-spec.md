@@ -47,11 +47,14 @@ always reachable via the "My DM" button.
 
 *Changed 04.12.2026 (Rafa: «claiming our star is broken. it lead to login»):* the
 star QR (`&view=mydm`) used to open the passport only, with the sign-in form and no
-way to collect. Now, while a sitting of that session is running (latest `dm_state`
-row ≤ 2 h old), it opens the one-tap claim at once, award pressed or not; otherwise
-the passport, which switches to the claim when the window opens. No login is needed
-to collect; the account form under the star only saves it for other devices, and
-«Email me a sign-in link» also creates a missing account and returns to the passport.
+way to collect. Now it opens the one-tap claim while the moderator's award window
+is open (phase `stars`, ≤ 2 h); otherwise the passport, which switches to the claim
+when the moderator awards. **Scanning alone never gives a star** (Rafa, 04.12.2026).
+No login is needed to collect; the account form under the star only saves it for
+other devices, and «Email me a sign-in link» also creates a missing account and
+returns to the passport. **One star per session date** (sitting), not per topic for
+ever: a device that collected Bypassing on 01.10. collects again on 04.12.
+(`unique (session, token, awarded_on)`, docs/supabase-migration-007-star-per-sitting.sql).
 The moderator awards with **one button on the take-away slide** («★ Stern vergeben»,
 `slides/award-star.js`); the host view's `&award=1` still works. The award screens
 count this sitting's stars only (a re-run no longer lists last time's names).
@@ -89,8 +92,8 @@ account). Merging is computed client-side; workshop scale makes that trivial.
   press cannot wipe the leaderboard.
 - Every phone in the session — and anyone scanning the last-slide QR — sees
   the claim screen: pillar, topic, big **"Collect my star"** button.
-- Claiming inserts one `dm_stars` row; `unique (session, token)` stops
-  double-dipping. The window closes when the host starts the next lobby.
+- Claiming inserts one `dm_stars` row; `unique (session, token, awarded_on)` stops
+  double-dipping within a sitting (since 007; before: `unique (session, token)`). The window closes when the host starts the next lobby.
 - The star's **pillar** comes from the session registry (see below); its
   **topic** is the pack title; its **date** is the claim date. The passport
   renders exactly the sketch: one row per pillar, stars with dates.

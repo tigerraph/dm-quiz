@@ -98,7 +98,7 @@ const UNIQUE = {
   dm_players: ["session", "token", "round"],
   dm_answers: ["session", "token", "round", "q_index"],
   dm_kicks:   ["session", "token"],
-  dm_stars:   ["session", "token"],
+  dm_stars:   ["session", "token", "awarded_on"],   // one star per device per session per day (migration 007)
   dm_token_links: ["token_a", "token_b"],
 };
 
@@ -288,6 +288,7 @@ createServer(async (req, res) => {
       if (!LEGACY && table === "dm_stars" && !isAdmin(req) && (row.source === "manual" || row.session == null))
         return void res.writeHead(403, { "Content-Type": "application/json" })
           .end('{"code":"42501","message":"new row violates row-level security policy"}');
+      if (table === "dm_stars" && row.awarded_on == null) row.awarded_on = new Date().toISOString().slice(0, 10);
       const uq = UNIQUE[table];
       // like Postgres, a NULL never collides with anything
       if (uq && db[table].some(r => uq.every(k =>
