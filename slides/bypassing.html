@@ -385,7 +385,14 @@
 </section>
 
 <!-- 8 · Take-away -->
-<section class="slide bg-blue">
+<section class="slide bg-blue takeaway">
+  <style>
+    .takeaway .cards{gap:12px}
+    .takeaway .card{padding:12px 18px}
+    .takeaway .card .p{font-size:17px;line-height:1.36}
+    .takeaway .card .p b{font-weight:800}
+    .takeaway .card .p u{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:4px}
+  </style>
   <div class="kicker">4 — TAKE-AWAY · BOTTOM LINE ★</div>
   <div style="position:absolute;top:56px;right:88px;text-align:center">
     <div class="qrmini" id="qr-star"></div>
@@ -396,19 +403,19 @@
   <div class="cards">
     <div class="card"><div class="em">🔍</div><div>
       <div class="h" data-i18n="s8.c1h">Erst prüfen</div>
-      <div class="p" data-i18n="s8.c1p">Ist es wirklich falsch? Hat es einen wahren Kern, zuerst den anerkennen.</div>
+      <div class="p" data-i18n="s8.c1p">Ist die Behauptung <b>wirklich falsch</b>? Oft steckt ein <b>wahrer Kern</b> darin. Dann <u>sag zuerst, was daran stimmt</u>.</div>
     </div></div>
     <div class="card"><div class="em">⚖️</div><div>
       <div class="h" data-i18n="s8.c2h">Wahres Gegengewicht</div>
-      <div class="p" data-i18n="s8.c2p">Gleicher Gegenstand, Gegenrichtung, mindestens so stark — und es muss stimmen.</div>
+      <div class="p" data-i18n="s8.c2p">Bring eine <b>wahre Tatsache</b> zum gleichen Thema. Sie zeigt in die <b>Gegenrichtung</b>. Sie wiegt mindestens so schwer. Und sie <u>muss stimmen</u>.</div>
     </div></div>
     <div class="card"><div class="em">🗣️</div><div>
       <div class="h" data-i18n="s8.c3h">Offen sagen</div>
-      <div class="p" data-i18n="s8.c3p">«Kennst du auch diese Seite?» Wäre dir das peinlich, ist es Manipulation.</div>
+      <div class="p" data-i18n="s8.c3p">Sag <u>offen</u>, was du machst. Zum Beispiel: «Kennst du auch diese Seite?» Wäre dir das peinlich? Dann ist es <b>Manipulation</b>.</div>
     </div></div>
     <div class="card"><div class="em">🧾</div><div>
       <div class="h" data-i18n="s8.c4h">Sonst richtigstellen</div>
-      <div class="p" data-i18n="s8.c4p">Gibt es nichts Wahres dagegen: ausführlich erklären, nicht nur «stimmt nicht».</div>
+      <div class="p" data-i18n="s8.c4p">Manchmal findest du <b>keine wahre Gegen-Tatsache</b>. Dann <b>stell es richtig</b>. <u>Erklär ausführlich</u>, warum es nicht stimmt. Ein kurzes «stimmt nicht» reicht nicht.</div>
     </div></div>
   </div>
   <div class="foot">
@@ -496,10 +503,10 @@
     's5.foot':'Granados Samayoa &amp; Albarracín, University of Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687',
     's8.award':'Moderator: award the star →','s8.star':'★ Claim your star now','s8.h1':'“Contradicting misinformation? It’s pointless anyway.”',
     's8.lede':'Your kit for exactly that conversation:',
-    's8.c1h':'Check first','s8.c1p':'Is it really false? If it has a true core, acknowledge that first.',
-    's8.c2h':'A true counterweight','s8.c2p':'Same object, opposite direction, at least as strong — and it has to be true.',
-    's8.c3h':'Say it openly','s8.c3p':'“Do you know this side too?” If that would embarrass you, it’s manipulation.',
-    's8.c4h':'Otherwise correct','s8.c4p':'If nothing true speaks against it: explain in detail, not just “not true”.',
+    's8.c1h':'Check first','s8.c1p':'Is the claim <b>really false</b>? Often it has a <b>true core</b>. If so, <u>say first what is right about it</u>.',
+    's8.c2h':'A true counterweight','s8.c2p':'Bring in a <b>true fact</b> about the same thing. It points the <b>other way</b>. It weighs at least as much. And it <u>has to be true</u>.',
+    's8.c3h':'Say it openly','s8.c3p':'Say <u>openly</u> what you are doing. For example: “Do you know this side too?” Would that embarrass you? Then it is <b>manipulation</b>.',
+    's8.c4h':'Otherwise correct','s8.c4p':'Sometimes you find <b>no true counter-fact</b>. Then <b>correct the claim</b>. <u>Explain in detail</u> why it is wrong. A short “not true” is not enough.',
     's8.foot':'Bottom line → Master Checklist · Communication star ★ earned',
     's10.body':'The Learning Loop — design &amp; concept of the gamified workshop format',
     's10.cap':'Slides, quiz &amp; star — everything to revisit',
@@ -540,10 +547,10 @@
     's5.foot':'Granados Samayoa &amp; Albarracín, Université de Pennsylvanie · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687',
     's8.award':'Animation : attribuer l’étoile →','s8.star':'★ Récupère ton étoile','s8.h1':'«Contredire les fausses infos ? Ça ne sert à rien.»',
     's8.lede':'Ton kit pour exactement cette discussion :',
-    's8.c1h':'D’abord vérifier','s8.c1p':'Est-ce vraiment faux ? S’il y a un fond de vérité, le reconnaître d’abord.',
-    's8.c2h':'Un contrepoids vrai','s8.c2p':'Même objet, sens inverse, au moins aussi fort — et ça doit être vrai.',
-    's8.c3h':'Le dire ouvertement','s8.c3p':'«Tu connais aussi ce côté-là ?» Si ça te gênerait, c’est de la manipulation.',
-    's8.c4h':'Sinon, rectifier','s8.c4p':'Si rien de vrai ne s’y oppose : expliquer en détail, pas seulement «c’est faux».',
+    's8.c1h':'D’abord vérifier','s8.c1p':'L’affirmation est-elle <b>vraiment fausse</b> ? Souvent, elle a un <b>fond de vérité</b>. Dans ce cas, <u>dis d’abord ce qui est juste</u>.',
+    's8.c2h':'Un contrepoids vrai','s8.c2p':'Apporte un <b>fait vrai</b> sur le même sujet. Il va dans <b>l’autre sens</b>. Il pèse au moins autant. Et il <u>doit être vrai</u>.',
+    's8.c3h':'Le dire ouvertement','s8.c3p':'Dis <u>ouvertement</u> ce que tu fais. Par exemple : « Tu connais aussi ce côté-là ? » Ça te gênerait ? Alors c’est de la <b>manipulation</b>.',
+    's8.c4h':'Sinon, rectifier','s8.c4p':'Parfois, tu ne trouves <b>aucun fait vrai</b> à opposer. Alors <b>rectifie</b>. <u>Explique en détail</u> pourquoi c’est faux. Un simple « c’est faux » ne suffit pas.',
     's8.foot':'Bottom line → Master Checklist · étoile Communication ★ gagnée',
     's10.body':'The Learning Loop — design &amp; concept du format d’atelier gamifié',
     's10.cap':'Slides, quiz &amp; étoile — tout pour y revenir',
@@ -584,10 +591,10 @@
     's5.foot':'Granados Samayoa &amp; Albarracín, Università della Pennsylvania · Journal of Experimental Psychology: General, 2025, 154(1), 18–38 · doi:10.1037/xge0001687',
     's8.award':'Moderazione: assegna la stella →','s8.star':'★ Prenditi la stella','s8.h1':'«Contraddire le notizie false? Tanto non serve a niente.»',
     's8.lede':'Il tuo kit proprio per quella discussione:',
-    's8.c1h':'Prima verificare','s8.c1p':'È davvero falso? Se c’è un fondo di verità, riconoscerlo per primo.',
-    's8.c2h':'Un contrappeso vero','s8.c2p':'Stesso oggetto, direzione opposta, almeno altrettanto forte — e deve essere vero.',
-    's8.c3h':'Dirlo apertamente','s8.c3p':'«Conosci anche questo lato?» Se ti imbarazzerebbe, è manipolazione.',
-    's8.c4h':'Altrimenti rettificare','s8.c4p':'Se niente di vero si oppone: spiegare nel dettaglio, non solo «non è vero».',
+    's8.c1h':'Prima verificare','s8.c1p':'L’affermazione è <b>davvero falsa</b>? Spesso ha un <b>fondo di verità</b>. In quel caso <u>di’ prima che cosa è giusto</u>.',
+    's8.c2h':'Un contrappeso vero','s8.c2p':'Porta un <b>fatto vero</b> sullo stesso tema. Va nella <b>direzione opposta</b>. Pesa almeno altrettanto. E <u>deve essere vero</u>.',
+    's8.c3h':'Dirlo apertamente','s8.c3p':'Di’ <u>apertamente</u> che cosa stai facendo. Per esempio: «Conosci anche questo lato?» Ti imbarazzerebbe? Allora è <b>manipolazione</b>.',
+    's8.c4h':'Altrimenti rettificare','s8.c4p':'A volte non trovi <b>nessun fatto vero</b> da opporre. Allora <b>rettifica</b>. <u>Spiega nel dettaglio</u> perché è falso. Un semplice «non è vero» non basta.',
     's8.foot':'Bottom line → Master Checklist · stella Communication ★ guadagnata',
     's10.body':'The Learning Loop — design e concetto del formato di workshop gamificato',
     's10.cap':'Slide, quiz e stella — tutto da rivedere',
