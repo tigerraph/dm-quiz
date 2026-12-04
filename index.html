@@ -2948,7 +2948,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 01.12.2026 17:50"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 04.12.2026 16:01"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -3432,8 +3432,23 @@ const fetchRoster  = () => sbRpc("dm_roster", { p_session:SESSION, p_round:curRo
 const fetchAnswers = () => sbRpc("dm_round_answers", { p_session:SESSION, p_round:curRound() },
   "dm_answers?"+qsSession()+"&round=eq."+curRound()+"&select=token,name,q_index,choice,correct,points&limit=2000");
 const fetchKicks   = () => sbGet("dm_kicks?"+qsSession()+"&select=token&limit=500");
-const fetchSessionStars = () => sbRpc("dm_session_stars", { p_session:SESSION },
+const fetchAllSessionStars = () => sbRpc("dm_session_stars", { p_session:SESSION },
   "dm_stars?"+qsSession()+"&select=token,name&order=created_at.asc&limit=500");
+/* The award screen counts this sitting only. dm_session_stars lists every claim the
+   session ever had, so a re-run showed last time's people as collected today
+   (Rafa, 04.12.2026: «why is there 2 davids? karime is also not here»: one David
+   and Karime were the 01.10. run). Keep the devices whose star for this session
+   is dated on or after the day the claim window opened. One row per device is
+   the table's own rule (unique session + device). */
+async function fetchSessionStars(){
+  const all = await fetchAllSessionStars();
+  const since = liveState && liveState.started_at ? String(liveState.started_at).slice(0,10) : "";
+  if(!all || !all.length || !since) return all;
+  const rows = await fetchStarsFor(new Set(all.map(x=>x.token)));
+  if(!rows) return all;
+  const fresh = new Set(rows.filter(r=>r.session===SESSION && String(r.awarded_on||"").slice(0,10) >= since).map(r=>r.token));
+  return all.filter(x=>fresh.has(x.token));
+}
 const fetchStarsFor = toks => sbRpc("dm_stars_for_tokens", { p_tokens:[...toks] },
   "dm_stars?token=in.("+[...toks].map(encodeURIComponent).join(",")+")"
   +"&select=id,token,pillar,topic,session,awarded_on,source&order=awarded_on.asc&limit=500");
@@ -3456,7 +3471,11 @@ async function boot(){
   catch(e){ return fail("loadFail"); }
 
   if(DEMO && !HOST) return renderPassport();
-  if(VIEW === "mydm" && !HOST){ if(!SESSION) passBack = goHome; return renderPassport(); }
+  if(VIEW === "mydm" && !HOST){
+    if(SESSION && registry[SESSION]) return openStarQr();
+    if(!SESSION) passBack = goHome;
+    return renderPassport();
+  }
   if(VIEW === "daily" && !HOST){ passBack = goHome; return openDaily(); }
   if(VIEW === "session" && !HOST) return renderSessionPage(params.get("id") || "");
   if(VIEW === "login" && !HOST) return renderLogin();
@@ -4585,6 +4604,33 @@ function pillarOf(){ return (registry && registry[SESSION] || {}).pillar || ""; 
    view follows the host: lobby opens -> join screen, claim window opens ->
    claim screen. */
 let idleKey="";
+/* The take-away slide's star QR (?session=<id>&view=mydm). It used to open the
+   passport only: the sign-in form and no way to collect, so people signed in and
+   still got no star (Rafa, 04.12.2026: «claiming our star is broken. it lead to
+   login»). Now a session that ran in this sitting (≤ 2 h) shows the one-tap claim
+   at once, whether or not the moderator pressed «Award star» (scanning the
+   take-away slide is the award). No login needed: the star is kept on this
+   device and in the database; the account below the star only saves it for
+   other devices. With no sitting running, the passport waits and switches to
+   the claim by itself when the session starts or the host opens the window. */
+let starQr = false;
+function sittingNow(){
+  return !!(liveState && liveState.started_at
+    && serverNow() - Date.parse(liveState.started_at) <= SITTING_IDLE_MS);
+}
+function canClaimHere(){
+  return !!pillarOf() && !store.get("claimed_"+SESSION, false);
+}
+async function openStarQr(){
+  starQr = true;
+  try{ pack = await loadJSON("packs/" + registry[SESSION].pack); }catch(e){ pack = null; }
+  const st = await fetchState();
+  LIVE = st !== null;
+  if(LIVE) liveState = st[0] || null;
+  if(sittingNow() && canClaimHere()) return renderClaim();
+  if(!LIVE) return renderPassport();
+  startIdleLoop("passport");
+}
 function startIdleLoop(mode){
   clearInterval(pollId);
   idleKey = liveState ? liveState.round+":"+liveState.phase+":"+liveState.q_index : "";
@@ -4599,6 +4645,14 @@ async function tickIdle(){
   if(key === idleKey) return;
   idleKey = key;
   const ph = liveState.phase;
+  if(starQr){
+    // the star QR never drops into the game; it only waits for the star
+    if(sittingNow() && canClaimHere() && phase==="passport" && !acctBusy){
+      clearInterval(pollId); pollId=0;
+      renderClaim();
+    }
+    return;
+  }
   if(ph==="lobby" || ph==="question" || ph==="reveal"){
     clearInterval(pollId); pollId=0;
     renderJoin();
@@ -5153,8 +5207,9 @@ async function openAddStar(){
 
    The same form sits on the login page (?view=login) and on the passport (?view=mydm).
      log in        email + password (show/hide), «stay signed in», «Forgot password?»,
-                   or «Email me a sign-in link» (Supabase magic link, existing accounts only; an unknown
-                   address gets the same «if there is an account…» screen, nothing is revealed)
+                   or «Email me a sign-in link» (Supabase magic link; since 04.12.2026 it also creates the
+                   account, so «I don't remember if I have one» needs only the email. Offered on both forms.
+                   The link returns to the page it was asked from, e.g. the passport with the star.)
      create        email + new password (show/hide, 6 characters minimum)
      forgot        email -> Supabase sends the reset mail -> ?view=reset sets a new password
    Links in the mails come back with the session in the URL hash (GoTrue implicit flow);
@@ -5171,7 +5226,7 @@ const ACC_T = {
   forgotTitle:"Reset your password", forgotSub:"Enter your email. We send you a link to set a new password.",
   sendReset:"Send the link", backLogin:"Back to log in", sentTitle:"Check your inbox",
   sentReset:e=>`If there is an account for ${e}, a link to set a new password is on its way. It can take a few minutes; check your spam folder too.`,
-  sentMagic:e=>`If there is an account for ${e}, a sign-in link is on its way. Open it on this device. It can take a few minutes; check your spam folder too.`,
+  sentMagic:e=>`A sign-in link for ${e} is on its way. No account yet? The link creates one. Open it on this phone. It can take a few minutes; check your spam folder too.`,
   resend:"Send it again", wrongCreds:"Email or password is wrong.", rate:"Too many tries. Please wait a few minutes, then try again.",
   offline:"No connection. Check your internet and try again.",
   emailInvalid:"Please enter a valid email address.", linkExpired:"This link has expired or was already used. Ask for a new one.", expiredTitle:"Link expired", doneTitle:"All set",
@@ -5183,7 +5238,7 @@ const ACC_T = {
   forgotTitle:"Passwort zurücksetzen", forgotSub:"Gib deine E-Mail ein. Wir schicken dir einen Link, mit dem du ein neues Passwort setzt.",
   sendReset:"Link schicken", backLogin:"Zurück zur Anmeldung", sentTitle:"Schau in dein Postfach",
   sentReset:e=>`Falls es für ${e} einen Account gibt, ist ein Link für ein neues Passwort unterwegs. Das kann ein paar Minuten dauern; schau auch im Spam-Ordner nach.`,
-  sentMagic:e=>`Falls es für ${e} einen Account gibt, ist ein Anmelde-Link unterwegs. Öffne ihn auf diesem Gerät. Das kann ein paar Minuten dauern; schau auch im Spam-Ordner nach.`,
+  sentMagic:e=>`Ein Anmelde-Link für ${e} ist unterwegs. Noch kein Account? Der Link legt ihn an. Öffne ihn auf diesem Handy. Das kann ein paar Minuten dauern; schau auch im Spam-Ordner nach.`,
   resend:"Nochmals schicken", wrongCreds:"E-Mail oder Passwort stimmt nicht.", rate:"Zu viele Versuche. Warte bitte ein paar Minuten und versuche es dann nochmals.",
   offline:"Keine Verbindung. Prüfe dein Internet und versuche es nochmals.",
   emailInvalid:"Bitte gib eine gültige E-Mail-Adresse ein.", linkExpired:"Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.", expiredTitle:"Link abgelaufen", doneTitle:"Fertig",
@@ -5195,7 +5250,7 @@ const ACC_T = {
   forgotTitle:"Réinitialiser le mot de passe", forgotSub:"Indique ton e-mail. Nous t’envoyons un lien pour choisir un nouveau mot de passe.",
   sendReset:"Envoyer le lien", backLogin:"Retour à la connexion", sentTitle:"Regarde ta boîte mail",
   sentReset:e=>`Si un compte existe pour ${e}, un lien pour un nouveau mot de passe est en route. Cela peut prendre quelques minutes ; regarde aussi dans les spams.`,
-  sentMagic:e=>`Si un compte existe pour ${e}, un lien de connexion est en route. Ouvre-le sur cet appareil. Cela peut prendre quelques minutes ; regarde aussi dans les spams.`,
+  sentMagic:e=>`Un lien de connexion pour ${e} est en route. Pas encore de compte ? Le lien en crée un. Ouvre-le sur ce téléphone. Cela peut prendre quelques minutes ; regarde aussi dans tes spams.`,
   resend:"Renvoyer", wrongCreds:"L’e-mail ou le mot de passe est incorrect.", rate:"Trop d’essais. Attends quelques minutes, puis réessaie.",
   offline:"Pas de connexion. Vérifie ton internet et réessaie.",
   emailInvalid:"Indique une adresse e-mail valide.", linkExpired:"Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau.", expiredTitle:"Lien expiré", doneTitle:"C’est fait",
@@ -5207,7 +5262,7 @@ const ACC_T = {
   forgotTitle:"Reimposta la password", forgotSub:"Inserisci la tua e-mail. Ti inviamo un link per scegliere una nuova password.",
   sendReset:"Invia il link", backLogin:"Torna all’accesso", sentTitle:"Controlla la tua casella",
   sentReset:e=>`Se esiste un account per ${e}, un link per una nuova password è in arrivo. Può richiedere qualche minuto; controlla anche lo spam.`,
-  sentMagic:e=>`Se esiste un account per ${e}, un link di accesso è in arrivo. Aprilo su questo dispositivo. Può richiedere qualche minuto; controlla anche lo spam.`,
+  sentMagic:e=>`Un link di accesso per ${e} è in arrivo. Non hai ancora un account? Il link lo crea. Aprilo su questo telefono. Può richiedere qualche minuto; controlla anche la cartella spam.`,
   resend:"Invia di nuovo", wrongCreds:"E-mail o password non corrette.", rate:"Troppi tentativi. Aspetta qualche minuto e riprova.",
   offline:"Nessuna connessione. Controlla internet e riprova.",
   emailInvalid:"Inserisci un indirizzo e-mail valido.", linkExpired:"Questo link è scaduto o è già stato usato. Richiedine uno nuovo.", expiredTitle:"Link scaduto", doneTitle:"Fatto",
@@ -5321,8 +5376,8 @@ function acctHtml(){
     ${stayBox()}
     <button type="submit" class="btn small wide" ${acctBusy ? "disabled" : ""}>${esc(acctBusy ? at_().busy : (su ? t().signup : t().login))}</button>
     ${msgHtml()}
-    ${su ? "" : `<div class="ordiv"><span>${esc(at_().or)}</span></div>
-      <button type="button" class="btn ghost small wide" id="amagic">✉️ ${esc(at_().magic)}</button>`}
+    <div class="ordiv"><span>${esc(at_().or)}</span></div>
+    <button type="button" class="btn ghost small wide" id="amagic">✉️ ${esc(at_().magic)}</button>
     <p class="switch">${esc(su ? at_().haveAcct : at_().newHere)}
       <button type="button" class="lnk" data-mode="${su ? "login" : "signup"}">${esc(su ? t().login : t().signup)}</button></p>
   </form>`;
@@ -5359,18 +5414,21 @@ function authError(r, ctx){
   if(ctx === "login" && (r.status === 400 || code === "invalid_credentials" || code === "invalid_grant")) return at_().wrongCreds;
   return t().authFailed;
 }
+/* where a sign-in link brings the person back: the login page's «next», or the page the form sits on (the passport) */
+function backTo(){
+  if(params.get("next")) return params.get("next");
+  return phase === "passport" && location.search && location.search !== "?" ? location.search : "";
+}
 async function sendMail(kind){
   const em = acctEmail;
   setBusy(true); setAcctMsg("");
   const r = kind === "reset"
     ? await authReq("recover?redirect_to=" + encodeURIComponent(AUTH_BASE + "?view=reset"), { email: em })
-    : await authReq("otp?redirect_to=" + encodeURIComponent(AUTH_BASE + "?view=login" + (params.get("next") ? "&next=" + encodeURIComponent(params.get("next")) : "")),
-                    { email: em, create_user: false });
+    : await authReq("otp?redirect_to=" + encodeURIComponent(AUTH_BASE + "?view=login" + (backTo() ? "&next=" + encodeURIComponent(backTo()) : "")),
+                    { email: em, create_user: true });
   setBusy(false);
-  // never say whether an address has an account: an unknown email gets the same «check your inbox» screen
-  // (any 4xx except «too many», so nothing hangs on Supabase's exact error wording)
-  const unknown = kind === "magic" && r && !r.ok && r.status >= 400 && r.status < 500 && r.status !== 429;
-  if(r && (r.ok || unknown)){ acctAuth = kind === "reset" ? "sent-reset" : "sent-magic"; return setAcctMsg("", false, true); }
+  // the sign-in link now creates a missing account too, so a 4xx is a real problem (bad address, too many mails) and is shown
+  if(r && r.ok){ acctAuth = kind === "reset" ? "sent-reset" : "sent-magic"; return setAcctMsg("", false, true); }
   setAcctMsg(authError(r, kind === "reset" ? "reset" : "magic"), true);
 }
 

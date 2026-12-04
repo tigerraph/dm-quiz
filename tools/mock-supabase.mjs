@@ -202,10 +202,14 @@ createServer(async (req, res) => {
       if (u) mailLink(u, "recovery", url.searchParams.get("redirect_to") || `http://localhost:${PORT}/`);
       return void res.writeHead(200).end("{}");
     }
-    // sign-in link (magic link); create_user:false refuses an unknown email
+    // sign-in link (magic link); create_user:false refuses an unknown email, create_user:true makes the account
     if (ep === "otp" && req.method === "POST") {
       if (body.email && tooMany(body.email)) return void res.writeHead(429).end('{"error_code":"over_email_send_rate_limit","msg":"email rate limit exceeded"}');
-      const u = authUsers.get(body.email);
+      let u = authUsers.get(body.email);
+      if (!u && body.create_user && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email || "")) {
+        u = { id: "u" + ++seq, email: body.email, password: null };
+        authUsers.set(u.email, u);
+      }
       if (!u) return void res.writeHead(422).end('{"error_code":"otp_disabled","msg":"Signups not allowed for otp"}');
       mailLink(u, "magiclink", url.searchParams.get("redirect_to") || `http://localhost:${PORT}/`);
       return void res.writeHead(200).end("{}");

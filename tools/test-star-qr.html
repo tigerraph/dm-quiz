@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Harness for tools/test-star-qr.mjs: opens the take-away slide's star QR
+  (?session=<id>&view=mydm) in a phone-sized iframe on the mock server's origin.
+  Query: u = app URL, lang = preset language, claimed = mark this session as already
+  claimed on the device, award = after the first look, let the host open the claim
+  window, name = type this and tap «Collect my star», magic = then ask for a sign-in
+  link for this email. The result is written to <pre id="out"> as JSON.
+-->
+<meta charset="utf-8">
+<iframe id="f" style="width:380px;height:800px;border:0"></iframe>
+<pre id="out"></pre>
+<script>
+const q = new URLSearchParams(location.search);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const f = document.getElementById("f");
+const out = {};
+const peek = () => {
+  const w = f.contentWindow, d = f.contentDocument;
+  let phase = "?"; try { phase = w.eval("phase"); } catch (e) {}
+  return { phase, h1: (d.querySelector("h1") || {}).textContent || "",
+           claimBtn: !!d.getElementById("claim"), nameField: !!d.getElementById("pname"),
+           joinBtn: !!d.getElementById("go"), password: !!d.querySelector('input[type="password"]'),
+           magicBtn: !!d.getElementById("amagic"), sent: (d.querySelector(".acct .sent") || {}).textContent || "",
+           msg: (d.getElementById("amsg") || {}).textContent || "",
+           stars: d.querySelectorAll(".starcol.on").length };
+};
+const waitFor = async (pred, ms) => { for (let t = 0; t < ms; t += 100) { try { if (pred()) return true; } catch (e) {} await sleep(100); } return false; };
+const session = new URL(q.get("u"), location.href).searchParams.get("session");
+(async () => {
+  try {
+    localStorage.clear();
+    if (q.get("lang")) localStorage.setItem("dmq_lang", JSON.stringify(q.get("lang")));
+    if (q.get("claimed")) localStorage.setItem("dmq_claimed_" + session, "true");
+    f.src = q.get("u");
+    await waitFor(() => { const p = peek().phase; return p && p !== "boot" && p !== "?"; }, 8000);
+    await sleep(800);
+    out.first = peek();
+    if (q.get("award")) {
+      await fetch("/rest/v1/dm_state", { method: "POST", headers: { apikey: "mock", Authorization: "Bearer mock",
+        "Content-Type": "application/json", "Content-Profile": "dm" },
+        body: JSON.stringify({ session, phase: "stars", q_index: 2, round: 7, started_at: new Date().toISOString() }) });
+      await waitFor(() => peek().phase === "claim", 6000);
+      out.afterAward = peek();
+    }
+    if (q.get("name")) {
+      const d = f.contentDocument;
+      if (d.getElementById("pname")) d.getElementById("pname").value = q.get("name");
+      d.getElementById("claim").click();
+      await waitFor(() => peek().phase === "passport", 4000);
+      await sleep(1500);
+      out.afterClaim = peek();
+      out.device = f.contentWindow.eval("DEVICE");
+    }
+    if (q.get("magic")) {
+      const d = f.contentDocument;
+      d.getElementById("aemail").value = q.get("magic");
+      d.getElementById("aemail").dispatchEvent(new Event("input", { bubbles: true }));
+      d.getElementById("amagic").click();
+      await waitFor(() => !!f.contentDocument.querySelector(".acct .sent") || /\S/.test(peek().msg), 4000);
+      out.afterMagic = peek();
+    }
+  } catch (e) { out.error = String(e); }
+  document.getElementById("out").textContent = JSON.stringify(out);
+})();
+</script>

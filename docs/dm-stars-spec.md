@@ -45,6 +45,17 @@ has opened the beamer; scanning while the claim window is open drops you into
 the claim. The passport has its own QR (`&view=mydm`) on the last slide and is
 always reachable via the "My DM" button.
 
+*Changed 04.12.2026 (Rafa: «claiming our star is broken. it lead to login»):* the
+star QR (`&view=mydm`) used to open the passport only, with the sign-in form and no
+way to collect. Now, while a sitting of that session is running (latest `dm_state`
+row ≤ 2 h old), it opens the one-tap claim at once, award pressed or not; otherwise
+the passport, which switches to the claim when the window opens. No login is needed
+to collect; the account form under the star only saves it for other devices, and
+«Email me a sign-in link» also creates a missing account and returns to the passport.
+The moderator awards with **one button on the take-away slide** («★ Stern vergeben»,
+`slides/award-star.js`); the host view's `&award=1` still works. The award screens
+count this sitting's stars only (a re-run no longer lists last time's names).
+
 *Changed 05.11.2026 (Rafa): «none, or `done`» used to show the passport, so a
 phone that scanned the warm-up slide before the host had opened the session
 landed on «My DM» and its sign-up form instead of the game.*

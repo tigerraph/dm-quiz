@@ -102,7 +102,8 @@ try {
 
   // 5. the other two QRs still do what they say
   r = await phone(`/?session=${s0}&view=mydm`);
-  ok(r.first && r.first.phase === "passport", `${s0}&view=mydm: star passport (${r.first && r.first.phase})`);
+  // the star QR on the take-away slide: in a running sitting it is the one-tap claim (Rafa, 04.12.2026); tools/test-star-qr.mjs has the rest
+  ok(r.first && (r.first.phase === "claim" || r.first.phase === "passport") && !r.first.joinBtn, `${s0}&view=mydm: star claim or passport, never the game (${r.first && r.first.phase})`);
   await fetch(`${BASE}/__reset`);
   r = await phone(`/?session=${s0}&host=1`);
   const st = (await db()).dm_state.filter(x => x.session === s0);
