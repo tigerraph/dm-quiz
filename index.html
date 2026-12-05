@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B2329">
+<!-- Web app (stage 1 of the DM app, Rafa 05.12.2026): the Home Screen icon «My DM».
+     manifest.webmanifest opens ?view=start; sw.js keeps the page, icons and packs for
+     offline use, never the database. Icons: tools/render-app-icons.mjs. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="My DM">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Democracy Matters</title>
 <!-- Open Graph for link previews (WhatsApp, iMessage, Slack). Must stay above the
      inlined fonts: scrapers read only the first part of the file. No og:url on
@@ -718,6 +728,17 @@ body.site .acct .btn{min-height:44px; display:inline-flex; align-items:center; j
 .mysign .acct{margin-top:12px; width:100%;}
 /* the topic links on the star cards: a full tap target (review 04.12.2026) */
 .mystars .pillcard .matlink{display:inline-flex; align-items:center; min-height:44px;}
+/* web app: the one Home Screen line on My DM (stage 1 of the DM app, 05.12.2026) */
+.apphint{display:flex; align-items:center; gap:12px; max-width:440px; margin:4px 0 18px; padding:10px 6px 10px 14px;
+  background:var(--dark-2); border-radius:var(--radius); box-shadow:inset 3px 0 0 var(--teal);}
+.apphint .ic{flex:0 0 auto; width:30px; height:30px; border-radius:8px; display:grid; place-items:center;
+  background:var(--teal); color:var(--ink); font-weight:800;}
+.apphint p{margin:0; flex:1; font-size:.9rem; line-height:1.4; text-align:left;}
+.apphint .how{color:rgba(255,255,255,.78);}
+.apphint .btn{flex:0 0 auto;}
+.apphint .x{flex:0 0 auto; width:44px; height:44px; border:0; background:none; color:rgba(255,255,255,.7);
+  font:inherit; font-size:1.3rem; cursor:pointer; border-radius:10px;}
+.apphint .x:focus-visible{outline:3px solid var(--teal); outline-offset:-3px;}
 
 </style>
 </head>
@@ -3040,7 +3061,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 04.12.2026 18:37"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 05.12.2026 15:08"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -3094,6 +3115,7 @@ const I18N = {
   hostNeedsDb:"Live mode not reachable right now",
   hostNeedsDbSub:"The game carries on in solo mode: people scan the QR and each plays the questions on their own phone. Reload this page later to try live mode again.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Keep My DM on your Home Screen.", appHintIos:"Tap Share, then «Add to Home Screen».", appAdd:"Add", appHide:"Hide",
   passportSub:"Your star passport — one star per session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 stars in every pillar → DM Champion · 6 → DM Master",
@@ -3159,6 +3181,7 @@ const I18N = {
   hostNeedsDb:"Live-Modus gerade nicht erreichbar",
   hostNeedsDbSub:"Das Spiel läuft im Solo-Modus weiter: QR scannen, jede Person spielt die Fragen auf dem eigenen Handy. Diese Seite später neu laden, um den Live-Modus nochmals zu versuchen.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Behalte My DM auf deinem Home-Bildschirm.", appHintIos:"Tippe auf Teilen, dann auf «Zum Home-Bildschirm».", appAdd:"Hinzufügen", appHide:"Ausblenden",
   passportSub:"Dein Sterne-Pass — ein Stern pro Session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 Sterne in jedem Pfeiler → DM Champion · 6 → DM Master",
@@ -3228,6 +3251,7 @@ const I18N = {
   hostNeedsDb:"Mode direct injoignable pour le moment",
   hostNeedsDbSub:"Le jeu continue en mode solo : scanner le QR, chacun joue les questions sur son propre t\u00e9l\u00e9phone. Recharger cette page plus tard pour r\u00e9essayer le mode direct.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Garde My DM sur ton écran d'accueil.", appHintIos:"Touche Partager, puis « Sur l'écran d'accueil ».", appAdd:"Ajouter", appHide:"Masquer",
   passportSub:"Ton passeport d'\u00e9toiles \u2014 une \u00e9toile par session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 \u00e9toiles dans chaque pilier \u2192 DM Champion \u00b7 6 \u2192 DM Master",
@@ -3299,6 +3323,7 @@ const I18N = {
   hostNeedsDb:"Modalit\u00e0 dal vivo non raggiungibile al momento",
   hostNeedsDbSub:"Il gioco continua in modalit\u00e0 solo: scansionare il QR, ognuno gioca le domande sul proprio telefono. Ricaricare questa pagina pi\u00f9 tardi per riprovare la modalit\u00e0 dal vivo.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Tieni My DM sulla schermata Home.", appHintIos:"Tocca Condividi, poi «Aggiungi alla schermata Home».", appAdd:"Aggiungi", appHide:"Nascondi",
   passportSub:"Il tuo passaporto delle stelle \u2014 una stella per sessione.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 stelle in ogni pilastro \u2192 DM Champion \u00b7 6 \u2192 DM Master",
@@ -3569,6 +3594,8 @@ async function boot(){
     if(SESSION && registry[SESSION]) return openStarQr();
     return renderPassport();             // the bar leads home; no extra Back button
   }
+  // the Home Screen icon: today's session if there is one, else My DM (src/webapp.js)
+  if(VIEW === "start" && !HOST) return location.replace(WEBAPP.startTarget(registry, todayISO()));
   if(VIEW === "daily" && !HOST){ passBack = goHome; return openDaily(); }
   if(VIEW === "session" && !HOST) return renderSessionPage(params.get("id") || "");
   if(VIEW === "login" && !HOST) return renderLogin();
@@ -4555,6 +4582,47 @@ const DAILY = (() => {
   return { PER_DAY, LADDER, iso, dayNum, pool, pick, blank, norm, current, doneToday, complete, rank };
 })();
 
+/* Web app (stage 1 of the DM app, pick C, Rafa 05.12.2026) — pure logic, no DOM, no storage.
+ *
+ * Injected into index.html by build.mjs and tested on its own by tools/test-web-app.mjs.
+ *
+ * The Home Screen icon is «My DM» (manifest.webmanifest). It opens ?view=start, which
+ * goes where the session starts: on the day of a session, that session's join screen
+ * (the same address the QR on the beamer carries); on any other day, My DM.
+ * Nothing here reads or shows names: it looks at the session list only.
+ */
+const WEBAPP = (() => {
+  /* The session that is on today, or null. Drafts and rehearsal aliases (no own date)
+     never count; two on one day: the first in the list wins. */
+  function todaysSession(registry, today) {
+    for (const [id, s] of Object.entries(registry || {})) {
+      if (s && s.pack && !s.draft && s.date === today) return id;
+    }
+    return null;
+  }
+
+  /* Where ?view=start goes, as a relative address. */
+  function startTarget(registry, today) {
+    const id = todaysSession(registry, today);
+    return id ? "?session=" + encodeURIComponent(id) : "?view=mydm";
+  }
+
+  /* Which Home Screen hint a phone gets on My DM:
+       "none"    already opened from the icon, dismissed, or not a phone
+       "android" the browser offered an install prompt: one «Add» button
+       "ios"     iPhone/iPad Safari: Share, then «Add to Home Screen» (no prompt exists there) */
+  function hintKind({ standalone, dismissed, ua, canPrompt, touch }) {
+    if (standalone || dismissed) return "none";
+    if (canPrompt) return "android";
+    const iOS = /iPhone|iPad|iPod/.test(ua || "") || (/Macintosh/.test(ua || "") && touch > 1);
+    // in-app browsers (Instagram, Facebook …) and Chrome on iOS cannot add to the Home Screen the same way
+    const safari = /Safari\//.test(ua || "") && !/CriOS|FxiOS|EdgiOS|FBAN|FBAV|Instagram|Line\//.test(ua || "");
+    return iOS && safari ? "ios" : "none";
+  }
+
+  return { todaysSession, startTarget, hintKind };
+})();
+
 
 let dQs=[], dI=0, dRight=0, dPicked=-1, dOrder=[], dPractice=false, dBefore=null;
 function dailyState(){ return DAILY.norm(store.get("daily", null)); }
@@ -5130,9 +5198,10 @@ function paintPassport(stars){
   app.innerHTML = `${oneBar()}
     ${justClaimed ? `<div class="banner good">${esc(t().claimedTitle)}</div>` : ""}
     <h1>${esc(t().myDM)}</h1>
+    <div id="apphintslot"></div>
     ${main}
     ${extras}`;
-  bindSiteBar();
+  bindSiteBar(); paintAppHint();
   if(signed){ bindDailyEntry(renderPassport); myDmHeroTag(); }
   else if(!DEMO) bindAcct();
   const rb=document.getElementById("reviewbtn");
@@ -6691,6 +6760,47 @@ document.addEventListener("visibilitychange", ()=>{
   // a phone that was locked mid-question needs to catch up at once
   if(!document.hidden && LIVE && !HOST && pollId) tickPlayer();
 });
+
+/* ---------------- web app: offline shell + Home Screen hint ---------------- */
+/* sw.js keeps the page, icons and packs (never the database). Not on file:// previews. */
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
+let installPrompt = null;              // Android/Chrome: the browser's own «install» dialog, kept for the Add button
+window.addEventListener("beforeinstallprompt", e=>{
+  e.preventDefault(); installPrompt = e;
+  if(phase==="passport") paintAppHint();
+});
+window.addEventListener("appinstalled", ()=>{ installPrompt = null; store.set("apphint_off", true); paintAppHint(); });
+function appHintKind(){
+  const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  return WEBAPP.hintKind({ standalone, dismissed: !!store.get("apphint_off", false) || DEMO,
+    ua: navigator.userAgent, canPrompt: !!installPrompt, touch: navigator.maxTouchPoints || 0 });
+}
+/* One line on My DM (concept A: «keep My DM on your Home Screen»). No names, nothing sent anywhere. */
+function appHintHtml(){
+  const kind = appHintKind();
+  if(kind === "none") return "";
+  const how = kind === "ios" ? ` <span class="how">${esc(t().appHintIos)}</span>` : "";
+  return `<div class="apphint" role="note"><span class="ic" aria-hidden="true">＋</span>
+    <p><b>${esc(t().appHint)}</b>${how}</p>
+    ${kind === "android" ? `<button class="btn small" id="appadd" type="button">${esc(t().appAdd)}</button>` : ""}
+    <button class="x" id="apphide" type="button" aria-label="${esc(t().appHide)}">×</button></div>`;
+}
+function paintAppHint(){
+  const slot = document.getElementById("apphintslot");
+  if(!slot) return;
+  slot.innerHTML = appHintHtml();
+  const add = document.getElementById("appadd");
+  if(add) add.onclick = async ()=>{
+    if(!installPrompt) return;
+    installPrompt.prompt();
+    try{ await installPrompt.userChoice; }catch(e){}
+    installPrompt = null; paintAppHint();
+  };
+  const hide = document.getElementById("apphide");
+  if(hide) hide.onclick = ()=>{ store.set("apphint_off", true); paintAppHint(); };
+}
 
 boot();
 </script>

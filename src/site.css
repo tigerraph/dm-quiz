@@ -316,3 +316,14 @@ body.site .acct .btn{min-height:44px; display:inline-flex; align-items:center; j
 .mysign .acct{margin-top:12px; width:100%;}
 /* the topic links on the star cards: a full tap target (review 04.12.2026) */
 .mystars .pillcard .matlink{display:inline-flex; align-items:center; min-height:44px;}
+/* web app: the one Home Screen line on My DM (stage 1 of the DM app, 05.12.2026) */
+.apphint{display:flex; align-items:center; gap:12px; max-width:440px; margin:4px 0 18px; padding:10px 6px 10px 14px;
+  background:var(--dark-2); border-radius:var(--radius); box-shadow:inset 3px 0 0 var(--teal);}
+.apphint .ic{flex:0 0 auto; width:30px; height:30px; border-radius:8px; display:grid; place-items:center;
+  background:var(--teal); color:var(--ink); font-weight:800;}
+.apphint p{margin:0; flex:1; font-size:.9rem; line-height:1.4; text-align:left;}
+.apphint .how{color:rgba(255,255,255,.78);}
+.apphint .btn{flex:0 0 auto;}
+.apphint .x{flex:0 0 auto; width:44px; height:44px; border:0; background:none; color:rgba(255,255,255,.7);
+  font:inherit; font-size:1.3rem; cursor:pointer; border-radius:10px;}
+.apphint .x:focus-visible{outline:3px solid var(--teal); outline-offset:-3px;}
