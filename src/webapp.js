@@ -36,5 +36,12 @@ const WEBAPP = (() => {
     return iOS && safari ? "ios" : "none";
   }
 
-  return { todaysSession, startTarget, hintKind };
+  /* True when this session is dated today and the phone has no network: the join screen then
+     says so before offering solo play. Drafts and undated rehearsals never count. */
+  function offlineOnSessionDay(registry, id, today, online) {
+    const s = registry && registry[id];
+    return !!(s && s.pack && !s.draft && s.date === today && online === false);
+  }
+
+  return { todaysSession, startTarget, hintKind, offlineOnSessionDay };
 })();

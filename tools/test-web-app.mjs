@@ -38,6 +38,24 @@ test("start: the id is escaped", () => {
   assert.equal(W.startTarget({ "a b&c": { pack: "x.json", date: "2026-01-01" } }, "2026-01-01"), "?session=a%20b%26c");
 });
 
+test("offline: a session's own day with no network gets the offline line", () => {
+  assert.equal(W.offlineOnSessionDay(reg, "bypassing", "2026-12-04", false), true);
+  assert.equal(W.offlineOnSessionDay(reg, "bypassing", "2026-12-04", true), false);
+  assert.equal(W.offlineOnSessionDay(reg, "bypassing", "2026-12-05", false), false);   // not its day
+  assert.equal(W.offlineOnSessionDay(reg, "probe", "2026-12-04", false), false);      // undated rehearsal
+  assert.equal(W.offlineOnSessionDay(reg, "draftday", "2026-12-11", false), false);   // draft
+  assert.equal(W.offlineOnSessionDay(reg, "nope", "2026-12-04", false), false);
+  assert.equal(W.offlineOnSessionDay(null, "x", "2026-12-04", false), false);
+});
+test("offline: the join screen and My DM carry the offline lines in all four languages", () => {
+  const html = read("src", "template.html");
+  assert.equal((html.match(/offlineLive:"/g) || []).length, 4);
+  assert.equal((html.match(/offlineSign:"/g) || []).length, 4);
+  assert.ok(html.includes("WEBAPP.offlineOnSessionDay(registry, SESSION"));
+  assert.ok(html.includes("navigator.onLine === false"));
+  assert.ok(read("index.html").includes("You're offline. Connect to play along with the room."));
+});
+
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
 const IPAD_DESKTOP = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";
 const IG = IPHONE.replace("Safari/604.1", "Instagram 300.0");
@@ -94,6 +112,11 @@ test("offline cache: every listed pack is kept, drafts and odd names are not", (
   const real = SW.packsOf(JSON.parse(read("packs", "sessions.json")));
   assert.ok(real.length > 0);
   for (const p of real) assert.ok(existsSync(join(root, p)), p);
+});
+test("offline cache: the planned dates are precached, cache name bumped", () => {
+  assert.ok(SW.PRECACHE.includes("packs/dates.json"));
+  assert.equal(SW.CACHE, "dm-shell-v2");
+  assert.equal(SW.route(S + "packs/dates.json", S, "cors", "GET"), "asset");
 });
 test("offline cache: every precached file exists", () => {
   for (const p of SW.PRECACHE) if (p !== "./") assert.ok(existsSync(join(root, p)), p);

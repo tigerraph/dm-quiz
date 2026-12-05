@@ -14,9 +14,9 @@
  * Logic in route() is tested by tools/test-web-app.mjs.
  */
 "use strict";
-const CACHE = "dm-shell-v1";
+const CACHE = "dm-shell-v2";
 const NAV_TIMEOUT_MS = 4000;
-const PRECACHE = ["./", "manifest.webmanifest", "packs/sessions.json",
+const PRECACHE = ["./", "manifest.webmanifest", "packs/sessions.json", "packs/dates.json",
   "assets/app/icon-192.png", "assets/app/icon-512.png", "assets/app/apple-touch-icon.png"];
 
 /* "shell" = the page, "asset" = install file, icons, packs; null = not ours, leave it alone */

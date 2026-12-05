@@ -3061,7 +3061,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 05.12.2026 15:08"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 05.12.2026 15:19"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -3116,6 +3116,7 @@ const I18N = {
   hostNeedsDbSub:"The game carries on in solo mode: people scan the QR and each plays the questions on their own phone. Reload this page later to try live mode again.",
   myDM:"My DM", curriculum:"Curriculum",
   appHint:"Keep My DM on your Home Screen.", appHintIos:"Tap Share, then «Add to Home Screen».", appAdd:"Add", appHide:"Hide",
+  offlineLive:"You're offline. Connect to play along with the room.", offlineSign:"Sign in when you're online.",
   passportSub:"Your star passport — one star per session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 stars in every pillar → DM Champion · 6 → DM Master",
@@ -3182,6 +3183,7 @@ const I18N = {
   hostNeedsDbSub:"Das Spiel läuft im Solo-Modus weiter: QR scannen, jede Person spielt die Fragen auf dem eigenen Handy. Diese Seite später neu laden, um den Live-Modus nochmals zu versuchen.",
   myDM:"My DM", curriculum:"Curriculum",
   appHint:"Behalte My DM auf deinem Home-Bildschirm.", appHintIos:"Tippe auf Teilen, dann auf «Zum Home-Bildschirm».", appAdd:"Hinzufügen", appHide:"Ausblenden",
+  offlineLive:"Du bist offline. Verbinde dich, um mit dem Raum mitzuspielen.", offlineSign:"Melde dich an, wenn du online bist.",
   passportSub:"Dein Sterne-Pass — ein Stern pro Session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 Sterne in jedem Pfeiler → DM Champion · 6 → DM Master",
@@ -3252,6 +3254,7 @@ const I18N = {
   hostNeedsDbSub:"Le jeu continue en mode solo : scanner le QR, chacun joue les questions sur son propre t\u00e9l\u00e9phone. Recharger cette page plus tard pour r\u00e9essayer le mode direct.",
   myDM:"My DM", curriculum:"Curriculum",
   appHint:"Garde My DM sur ton écran d'accueil.", appHintIos:"Touche Partager, puis « Sur l'écran d'accueil ».", appAdd:"Ajouter", appHide:"Masquer",
+  offlineLive:"Tu es hors ligne. Connecte-toi pour jouer avec la salle.", offlineSign:"Connecte-toi quand tu es en ligne.",
   passportSub:"Ton passeport d'\u00e9toiles \u2014 une \u00e9toile par session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 \u00e9toiles dans chaque pilier \u2192 DM Champion \u00b7 6 \u2192 DM Master",
@@ -3324,6 +3327,7 @@ const I18N = {
   hostNeedsDbSub:"Il gioco continua in modalit\u00e0 solo: scansionare il QR, ognuno gioca le domande sul proprio telefono. Ricaricare questa pagina pi\u00f9 tardi per riprovare la modalit\u00e0 dal vivo.",
   myDM:"My DM", curriculum:"Curriculum",
   appHint:"Tieni My DM sulla schermata Home.", appHintIos:"Tocca Condividi, poi «Aggiungi alla schermata Home».", appAdd:"Aggiungi", appHide:"Nascondi",
+  offlineLive:"Sei offline. Connettiti per giocare insieme alla sala.", offlineSign:"Accedi quando sei online.",
   passportSub:"Il tuo passaporto delle stelle \u2014 una stella per sessione.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 stelle in ogni pilastro \u2192 DM Champion \u00b7 6 \u2192 DM Master",
@@ -3823,11 +3827,14 @@ function renderJoin(){
   phase="join"; document.body.classList.remove("site");   // the game keeps its quiet full screen
   justClaimed=false;
   const solo = !LIVE;
+  // a dated session's day with no network: say so, so solo play is a choice and not a silent fallback
+  const offlineLive = solo && !SOLO && WEBAPP.offlineOnSessionDay(registry, SESSION, todayISO(), navigator.onLine);
   app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
     ${langPills()}
     ${wordmarkHtml()}
     <h1>${esc(sessionTitle())}</h1>
+    ${offlineLive ? `<p class="sub offlineline" role="status">${esc(t().offlineLive)}</p>` : ""}
     ${solo ? `<p class="sub">${esc(t().soloSub)}</p>` : ""}
     <div class="namewrap">
       <input id="pname" maxlength="14" placeholder="${esc(t().namePh)}" value="${esc(myName)}"
@@ -4620,7 +4627,14 @@ const WEBAPP = (() => {
     return iOS && safari ? "ios" : "none";
   }
 
-  return { todaysSession, startTarget, hintKind };
+  /* True when this session is dated today and the phone has no network: the join screen then
+     says so before offering solo play. Drafts and undated rehearsals never count. */
+  function offlineOnSessionDay(registry, id, today, online) {
+    const s = registry && registry[id];
+    return !!(s && s.pack && !s.draft && s.date === today && online === false);
+  }
+
+  return { todaysSession, startTarget, hintKind, offlineOnSessionDay };
 })();
 
 
@@ -5194,7 +5208,9 @@ function paintPassport(stars){
   // signed out: the stars this phone holds, then today's account form right here, so a star just
   // collected is saved without leaving the page (the star fix, #36); the one sign-in replaces the form later
   else main = `${stars.length || justClaimed ? `<div class="mystars">${grid}</div>` : ""}${review}
-    <div class="mysign"><p class="sub">${esc(st().myDmSign)}</p>${acctHtml()}</div>`;
+    <div class="mysign">${navigator.onLine === false
+      ? `<p class="sub offlineline" role="status">${esc(t().offlineSign)}</p>`
+      : `<p class="sub">${esc(st().myDmSign)}</p>${acctHtml()}`}</div>`;
   app.innerHTML = `${oneBar()}
     ${justClaimed ? `<div class="banner good">${esc(t().claimedTitle)}</div>` : ""}
     <h1>${esc(t().myDM)}</h1>
@@ -5203,7 +5219,7 @@ function paintPassport(stars){
     ${extras}`;
   bindSiteBar(); paintAppHint();
   if(signed){ bindDailyEntry(renderPassport); myDmHeroTag(); }
-  else if(!DEMO) bindAcct();
+  else if(!DEMO && navigator.onLine !== false) bindAcct();
   const rb=document.getElementById("reviewbtn");
   if(rb) rb.onclick=()=>{ document.body.classList.remove("site"); renderReview(); };
   app.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
@@ -6771,6 +6787,7 @@ window.addEventListener("beforeinstallprompt", e=>{
   e.preventDefault(); installPrompt = e;
   if(phase==="passport") paintAppHint();
 });
+window.addEventListener("online", ()=>{ if(phase==="passport") renderPassport(); });   // the sign-in form comes back by itself
 window.addEventListener("appinstalled", ()=>{ installPrompt = null; store.set("apphint_off", true); paintAppHint(); });
 function appHintKind(){
   const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
