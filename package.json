@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tools/test-daily.mjs",
+    "test": "node tools/test-daily.mjs && node tools/test-web-app.mjs",
+    "app-icons": "node tools/render-app-icons.mjs",
     "mock": "node tools/mock-supabase.mjs",
     "new-topic": "node tools/new-topic.mjs",
     "check-topic": "node tools/check-topic.mjs",

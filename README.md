@@ -25,6 +25,7 @@ Skin: [`docs/design-tokens.md`](docs/design-tokens.md)
 | `/?session=<id>&solo=1` | Replay the quiz alone, even while the database is up |
 | `/?session=<id>` | Player view — join from a phone and follow the beamer |
 | `/?session=<id>&host=1` | Host view for the beamer — drives the game |
+| `/?view=start` | Where the Home Screen icon opens: today's session (join screen) on a session day, else My DM |
 
 ## Running a session
 
@@ -109,6 +110,26 @@ mails it would have sent, with their links.
 `?session=probe&host=1` is a scratch session pointing at the same pack. Use it
 to try the flow with real phones without leaving test names on a real
 session's leaderboard.
+
+## Home Screen app (web app)
+
+Stage 1 of the DM app (pick C, Rafa 05.12.2026; plan in the concept folder). Participants can keep
+**My DM** as an icon on the Home Screen; nothing to download, no App Store.
+
+- `manifest.webmanifest`: name «Democracy Matters», «My DM» under the icon, opens `?view=start`
+  (`src/webapp.js`: on a session day that session's join screen, the same address as the beamer QR;
+  any other day My DM). Drafts and undated rehearsals never count.
+- Icons: the wordmark on the dark ground (no logo, per `docs/design-tokens.md`), `assets/app/`,
+  rendered by `npm run app-icons` (needs Playwright, see `tools/render-app-icons.mjs`).
+- `sw.js`, the offline shell: keeps the page, the install file, the icons and the packs, network
+  first, so the icon opens on a flaky room Wi-Fi and replays and the daily lesson work offline.
+  It **never** touches the database (REST, auth, functions), other sites or any other file here, so
+  no name, answer or star is stored by it. The live quiz needs the network as before.
+- My DM shows one line on phones: iPhone Safari «Share, then Add to Home Screen»; Android an **Add**
+  button. Hidden once opened from the icon or dismissed (`dmq_apphint_off`).
+- On iPhone a Home Screen app keeps its own storage, apart from Safari: stars collected while signed
+  out stay in Safari. My DM already asks signed-out people to sign in («your stars on every device»).
+- Tests: `npm test` (`tools/test-web-app.mjs`), in CI.
 
 ## Daily lesson
 
@@ -339,6 +360,9 @@ It needs two repo secrets: `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
 
 ```
 src/template.html    the app — edit this
+src/webapp.js        Home Screen start + hint logic (web app)
+sw.js                offline shell: page, icons, packs; never the database
+manifest.webmanifest the Home Screen install file
 src/audio.js         synthesized audio engine, carried over unchanged
 src/config.json      Supabase URL + anon key
 build.mjs            template + fonts + qrcode + audio + config -> index.html

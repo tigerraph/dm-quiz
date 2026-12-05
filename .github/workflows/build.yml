@@ -41,7 +41,7 @@ jobs:
             exit 1
           fi
           echo "content/guide-*.html are current."
-      - name: Daily lesson logic (pick, streak, title ladder)
+      - name: Daily lesson logic (pick, streak, title ladder) and web app (start, Home Screen hint, offline cache never holds the database)
         run: npm test
       - name: Topic checks (packs, PDFs current, QR + timer in Chrome, i18n)
         run: npm run check-topic -- --all

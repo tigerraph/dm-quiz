@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B2329">
+<!-- Web app (stage 1 of the DM app, Rafa 05.12.2026): the Home Screen icon «My DM».
+     manifest.webmanifest opens ?view=start; sw.js keeps the page, icons and packs for
+     offline use, never the database. Icons: tools/render-app-icons.mjs. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="My DM">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Democracy Matters</title>
 <!-- Open Graph for link previews (WhatsApp, iMessage, Slack). Must stay above the
      inlined fonts: scrapers read only the first part of the file. No og:url on
@@ -476,6 +486,8 @@ const I18N = {
   hostNeedsDb:"Live mode not reachable right now",
   hostNeedsDbSub:"The game carries on in solo mode: people scan the QR and each plays the questions on their own phone. Reload this page later to try live mode again.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Keep My DM on your Home Screen.", appHintIos:"Tap Share, then «Add to Home Screen».", appAdd:"Add", appHide:"Hide",
+  offlineLive:"You're offline. Connect to play along with the room.", offlineSign:"Sign in when you're online.",
   passportSub:"Your star passport — one star per session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 stars in every pillar → DM Champion · 6 → DM Master",
@@ -541,6 +553,8 @@ const I18N = {
   hostNeedsDb:"Live-Modus gerade nicht erreichbar",
   hostNeedsDbSub:"Das Spiel läuft im Solo-Modus weiter: QR scannen, jede Person spielt die Fragen auf dem eigenen Handy. Diese Seite später neu laden, um den Live-Modus nochmals zu versuchen.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Behalte My DM auf deinem Home-Bildschirm.", appHintIos:"Tippe auf Teilen, dann auf «Zum Home-Bildschirm».", appAdd:"Hinzufügen", appHide:"Ausblenden",
+  offlineLive:"Du bist offline. Verbinde dich, um mit dem Raum mitzuspielen.", offlineSign:"Melde dich an, wenn du online bist.",
   passportSub:"Dein Sterne-Pass — ein Stern pro Session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 Sterne in jedem Pfeiler → DM Champion · 6 → DM Master",
@@ -610,6 +624,8 @@ const I18N = {
   hostNeedsDb:"Mode direct injoignable pour le moment",
   hostNeedsDbSub:"Le jeu continue en mode solo : scanner le QR, chacun joue les questions sur son propre t\u00e9l\u00e9phone. Recharger cette page plus tard pour r\u00e9essayer le mode direct.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Garde My DM sur ton écran d'accueil.", appHintIos:"Touche Partager, puis « Sur l'écran d'accueil ».", appAdd:"Ajouter", appHide:"Masquer",
+  offlineLive:"Tu es hors ligne. Connecte-toi pour jouer avec la salle.", offlineSign:"Connecte-toi quand tu es en ligne.",
   passportSub:"Ton passeport d'\u00e9toiles \u2014 une \u00e9toile par session.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 \u00e9toiles dans chaque pilier \u2192 DM Champion \u00b7 6 \u2192 DM Master",
@@ -681,6 +697,8 @@ const I18N = {
   hostNeedsDb:"Modalit\u00e0 dal vivo non raggiungibile al momento",
   hostNeedsDbSub:"Il gioco continua in modalit\u00e0 solo: scansionare il QR, ognuno gioca le domande sul proprio telefono. Ricaricare questa pagina pi\u00f9 tardi per riprovare la modalit\u00e0 dal vivo.",
   myDM:"My DM", curriculum:"Curriculum",
+  appHint:"Tieni My DM sulla schermata Home.", appHintIos:"Tocca Condividi, poi «Aggiungi alla schermata Home».", appAdd:"Aggiungi", appHide:"Nascondi",
+  offlineLive:"Sei offline. Connettiti per giocare insieme alla sala.", offlineSign:"Accedi quando sei online.",
   passportSub:"Il tuo passaporto delle stelle \u2014 una stella per sessione.",
   champion:"DM Champion", master:"DM Master",
   champRule:"3 stelle in ogni pilastro \u2192 DM Champion \u00b7 6 \u2192 DM Master",
@@ -951,6 +969,8 @@ async function boot(){
     if(SESSION && registry[SESSION]) return openStarQr();
     return renderPassport();             // the bar leads home; no extra Back button
   }
+  // the Home Screen icon: today's session if there is one, else My DM (src/webapp.js)
+  if(VIEW === "start" && !HOST) return location.replace(WEBAPP.startTarget(registry, todayISO()));
   if(VIEW === "daily" && !HOST){ passBack = goHome; return openDaily(); }
   if(VIEW === "session" && !HOST) return renderSessionPage(params.get("id") || "");
   if(VIEW === "login" && !HOST) return renderLogin();
@@ -1178,11 +1198,14 @@ function renderJoin(){
   phase="join"; document.body.classList.remove("site");   // the game keeps its quiet full screen
   justClaimed=false;
   const solo = !LIVE;
+  // a dated session's day with no network: say so, so solo play is a choice and not a silent fallback
+  const offlineLive = solo && !SOLO && WEBAPP.offlineOnSessionDay(registry, SESSION, todayISO(), navigator.onLine);
   app.innerHTML = `<div class="corner">${ctl()}</div>
   <div class="screen">
     ${langPills()}
     ${wordmarkHtml()}
     <h1>${esc(sessionTitle())}</h1>
+    ${offlineLive ? `<p class="sub offlineline" role="status">${esc(t().offlineLive)}</p>` : ""}
     ${solo ? `<p class="sub">${esc(t().soloSub)}</p>` : ""}
     <div class="namewrap">
       <input id="pname" maxlength="14" placeholder="${esc(t().namePh)}" value="${esc(myName)}"
@@ -1813,6 +1836,7 @@ function renderSoloDone(){
    learning mode, the explanation after every answer is the point.
    ================================================================ */
 __DAILY__
+__WEBAPP__
 
 let dQs=[], dI=0, dRight=0, dPicked=-1, dOrder=[], dPractice=false, dBefore=null;
 function dailyState(){ return DAILY.norm(store.get("daily", null)); }
@@ -2384,15 +2408,18 @@ function paintPassport(stars){
   // signed out: the stars this phone holds, then today's account form right here, so a star just
   // collected is saved without leaving the page (the star fix, #36); the one sign-in replaces the form later
   else main = `${stars.length || justClaimed ? `<div class="mystars">${grid}</div>` : ""}${review}
-    <div class="mysign"><p class="sub">${esc(st().myDmSign)}</p>${acctHtml()}</div>`;
+    <div class="mysign">${navigator.onLine === false
+      ? `<p class="sub offlineline" role="status">${esc(t().offlineSign)}</p>`
+      : `<p class="sub">${esc(st().myDmSign)}</p>${acctHtml()}`}</div>`;
   app.innerHTML = `${oneBar()}
     ${justClaimed ? `<div class="banner good">${esc(t().claimedTitle)}</div>` : ""}
     <h1>${esc(t().myDM)}</h1>
+    <div id="apphintslot"></div>
     ${main}
     ${extras}`;
-  bindSiteBar();
+  bindSiteBar(); paintAppHint();
   if(signed){ bindDailyEntry(renderPassport); myDmHeroTag(); }
-  else if(!DEMO) bindAcct();
+  else if(!DEMO && navigator.onLine !== false) bindAcct();
   const rb=document.getElementById("reviewbtn");
   if(rb) rb.onclick=()=>{ document.body.classList.remove("site"); renderReview(); };
   app.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
@@ -2620,6 +2647,48 @@ document.addEventListener("visibilitychange", ()=>{
   // a phone that was locked mid-question needs to catch up at once
   if(!document.hidden && LIVE && !HOST && pollId) tickPlayer();
 });
+
+/* ---------------- web app: offline shell + Home Screen hint ---------------- */
+/* sw.js keeps the page, icons and packs (never the database). Not on file:// previews. */
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", ()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
+let installPrompt = null;              // Android/Chrome: the browser's own «install» dialog, kept for the Add button
+window.addEventListener("beforeinstallprompt", e=>{
+  e.preventDefault(); installPrompt = e;
+  if(phase==="passport") paintAppHint();
+});
+window.addEventListener("online", ()=>{ if(phase==="passport") renderPassport(); });   // the sign-in form comes back by itself
+window.addEventListener("appinstalled", ()=>{ installPrompt = null; store.set("apphint_off", true); paintAppHint(); });
+function appHintKind(){
+  const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  return WEBAPP.hintKind({ standalone, dismissed: !!store.get("apphint_off", false) || DEMO,
+    ua: navigator.userAgent, canPrompt: !!installPrompt, touch: navigator.maxTouchPoints || 0 });
+}
+/* One line on My DM (concept A: «keep My DM on your Home Screen»). No names, nothing sent anywhere. */
+function appHintHtml(){
+  const kind = appHintKind();
+  if(kind === "none") return "";
+  const how = kind === "ios" ? ` <span class="how">${esc(t().appHintIos)}</span>` : "";
+  return `<div class="apphint" role="note"><span class="ic" aria-hidden="true">＋</span>
+    <p><b>${esc(t().appHint)}</b>${how}</p>
+    ${kind === "android" ? `<button class="btn small" id="appadd" type="button">${esc(t().appAdd)}</button>` : ""}
+    <button class="x" id="apphide" type="button" aria-label="${esc(t().appHide)}">×</button></div>`;
+}
+function paintAppHint(){
+  const slot = document.getElementById("apphintslot");
+  if(!slot) return;
+  slot.innerHTML = appHintHtml();
+  const add = document.getElementById("appadd");
+  if(add) add.onclick = async ()=>{
+    if(!installPrompt) return;
+    installPrompt.prompt();
+    try{ await installPrompt.userChoice; }catch(e){}
+    installPrompt = null; paintAppHint();
+  };
+  const hide = document.getElementById("apphide");
+  if(hide) hide.onclick = ()=>{ store.set("apphint_off", true); paintAppHint(); };
+}
 
 boot();
 </script>
