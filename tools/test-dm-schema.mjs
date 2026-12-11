@@ -147,6 +147,22 @@ await db.exec(`delete from dm.dm_stars where token like 'p-%'`);
 ok(!(await fails(() => db.exec(sql("supabase-migration-007-rollback.sql")))), "007 rollback runs");
 await db.exec(sql("supabase-migration-007-star-per-sitting.sql"));
 
+// 008: dm_identities readable only by its own account (security check 11.12.2026)
+const OTHER = "33333333-3333-3333-3333-333333333333";
+await db.exec(`insert into auth.users values ('${OTHER}', 'other@example.org') on conflict do nothing`);
+await as("authenticated", USER,  `insert into dm.dm_identities (user_id, token) values ('${USER}', 'own-1')`);
+await as("authenticated", OTHER, `insert into dm.dm_identities (user_id, token) values ('${OTHER}', 'other-1')`);
+ok(await count("anon", null, `select * from dm.dm_identities`) > 0, "before 008: anon lists dm_identities (the gap)");
+for (const run of ["008", "008 run again"]) {
+  await db.exec(sql("supabase-migration-008-identities-own-rows.sql"));
+  ok(await count("anon", null, `select * from dm.dm_identities`) === 0, `${run}: anon cannot list dm_identities`);
+  ok(await count("authenticated", USER, `select * from dm.dm_identities where token = 'own-1'`) === 1, `${run}: a user reads their own link`);
+  ok(await count("authenticated", USER, `select * from dm.dm_identities where user_id <> '${USER}'`) === 0, `${run}: a user sees nobody else's links`);
+  ok(await fails(() => as("authenticated", USER, `insert into dm.dm_identities (user_id, token) values ('${OTHER}', 'x-${run.length}')`)), `${run}: a user cannot link a device to another account`);
+}
+ok(!(await fails(() => db.exec(sql("supabase-migration-008-rollback.sql")))), "008 rollback runs");
+await db.exec(sql("supabase-migration-008-identities-own-rows.sql"));
+
 // guard: 005 missing → 006 refuses, moves nothing
 const fresh = new PGlite();
 await fresh.exec(`create role anon nologin; create role authenticated nologin; create role service_role nologin;
