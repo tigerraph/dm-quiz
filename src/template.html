@@ -2288,9 +2288,12 @@ function myTokens(){
 async function tokenClosure(){
   const mine = myTokens();
   if(AUTH && AUTH.uid){
-    const ids = await sbGet("dm_identities?user_id=eq."+encodeURIComponent(AUTH.uid)
+    // read with the login, not the anon key: anon may not list who linked which
+    // device (docs/supabase-migration-008-identities-own-rows.sql)
+    const r = await asUser("dm_identities?user_id=eq."+encodeURIComponent(AUTH.uid)
       +"&select=token&limit=200");
-    if(ids) ids.forEach(r=>mine.add(r.token));
+    const ids = (r && r.ok) ? await r.json().catch(()=>null) : null;
+    if(Array.isArray(ids)) ids.forEach(row=>mine.add(row.token));
   }
   const links = await sbGet("dm_token_links?select=token_a,token_b&limit=2000");
   if(links){

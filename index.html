@@ -3061,7 +3061,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 05.12.2026 15:19"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 11.12.2026 10:35"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -5088,9 +5088,12 @@ function myTokens(){
 async function tokenClosure(){
   const mine = myTokens();
   if(AUTH && AUTH.uid){
-    const ids = await sbGet("dm_identities?user_id=eq."+encodeURIComponent(AUTH.uid)
+    // read with the login, not the anon key: anon may not list who linked which
+    // device (docs/supabase-migration-008-identities-own-rows.sql)
+    const r = await asUser("dm_identities?user_id=eq."+encodeURIComponent(AUTH.uid)
       +"&select=token&limit=200");
-    if(ids) ids.forEach(r=>mine.add(r.token));
+    const ids = (r && r.ok) ? await r.json().catch(()=>null) : null;
+    if(Array.isArray(ids)) ids.forEach(row=>mine.add(row.token));
   }
   const links = await sbGet("dm_token_links?select=token_a,token_b&limit=2000");
   if(links){
