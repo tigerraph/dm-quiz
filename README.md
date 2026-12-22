@@ -167,6 +167,10 @@ No rebuild needed — packs are fetched at runtime.
    Confirmed dates that have no topic yet go into `packs/dates.json` with the `url` of their Impact
    Hub page (they show under «Coming up» and drop out once a session takes the date). Without a
    confirmed date the start page says «Date to follow»; the usual first Friday is never shown as a date.
+   **Daily check** (`.github/workflows/next-session.yml`, `tools/check-next-session.mjs`): once a day and
+   after each publish it compares date, time and room on dmatters.org and in the calendar file with the
+   Impact Hub page in `url`. It goes red with one sentence when they differ, when that page is gone, or
+   when no next session is entered 14 days before the usual first Friday. It never changes the site.
 3. Optional, for the start page and the Moderator kit: `npm run thumbs -- <id>`
    (first four slides as `assets/thumbs/<id>-<n>.jpg`; needs Playwright, see
    `tools/render-thumbs.mjs`) `npm run build` also turns `docs/runbook-<id>.md` into the
