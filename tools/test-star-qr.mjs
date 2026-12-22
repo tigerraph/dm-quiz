@@ -10,8 +10,8 @@
  *   2. award window open -> one-tap claim; collecting writes one dm_stars row, passport shows ★
  *   3. an award window from an earlier sitting -> passport
  *   4. already collected at this sitting -> passport; 5. collected at an earlier sitting -> again today
- *   6. after collecting, «Email me a sign-in link» works for a new address (creates the account)
- *      and the link brings the person back to the passport of this session, signed in, star kept
+ *   6. after collecting, the sign-in (email, 6-digit code) works for a new address, on the same page,
+ *      star kept and this phone linked to the account
  *
  * Run: node tools/test-star-qr.mjs
  */
@@ -104,19 +104,27 @@ try {
   rows = (await db()).dm_stars.filter(x => x.session === S && x.token === "dev-rafa").map(x => x.awarded_on).sort();
   ok(rows.length === 2 && rows[0] === "2026-10-01" && rows[1] === today, "two rows for this device: 01.10. and today", rows);
 
-  // 6. collect, then the sign-in link for an address with no account yet
+  // 6. collect, then sign in with an address that has no account yet: email, code, and the star is on the account
   await reset(); await seed({ phase: "stars", started_at: ago(10 * 60e3) });
   r = await phone(QR, { lang: "en", name: "Nina", magic: "nina.new@example.org" });
-  ok(r.afterClaim && r.afterClaim.stars === 1 && r.afterClaim.magicBtn, "after collecting: star shown, sign-in link offered", r.afterClaim);
-  ok(r.afterMagic && /sign-in link/i.test(r.afterMagic.sent) && /creates one/i.test(r.afterMagic.sent), "unknown email → «link is on its way, it creates the account»", r.afterMagic);
-  const mail = (await (await fetch(`${BASE}/__mail`)).json()).filter(m => m.to === "nina.new@example.org").pop();
-  ok(!!mail, "one sign-in mail in the mock outbox");
-  if (mail) {
-    const back = new URL(mail.link).searchParams.get("redirect_to") || "";
-    ok(back.includes("view=login") && back.includes(`next=${encodeURIComponent(`?session=${S}&view=mydm`)}`), "the link returns to this session's passport", back);
-  }
+  ok(r.afterClaim && r.afterClaim.stars === 1 && r.afterClaim.emailField && !r.afterClaim.password, "after collecting: star shown, sign-in offered with the email only, no password", r.afterClaim);
+  ok(r.afterSend && r.afterSend.codeField && /6 digits/.test(r.afterSend.sent), "email → «we sent 6 digits»", r.afterSend);
+  ok(r.wrongCode && !r.wrongCode.signedIn && r.wrongCode.codeField && /not right/.test(r.wrongCode.msg), "a wrong code says so and keeps the step", r.wrongCode);
+  ok(r.afterMagic && r.afterMagic.signedIn && r.afterMagic.phase === "passport" && r.afterMagic.stars === 1, "right code → signed in on the same page, star kept", r.afterMagic);
+  const links = (await db()).dm_identities.filter(x => x.token === r.device);
+  ok(links.length === 1, "this phone is linked to the account, so the star survives a lost phone", links);
   d = await db();
   ok(d.dm_stars.filter(x => x.session === S).length === 1, "still exactly one star row");
+
+  // 7. an account with the phone code: the mail's code alone does not sign in (22.12.2026)
+  await reset(); await seed({ phase: "stars", started_at: ago(10 * 60e3) });
+  r = await phone(QR, { lang: "en", name: "Mo", magic: "phone.mod@example.org", phone: "246810" });
+  ok(r.askedPhone && !r.askedPhone.signedIn && r.askedPhone.codeField && /your phone shows/.test(r.askedPhone.sent), "phone code open → asked for it, not signed in", r.askedPhone);
+  ok(r.wrongPhone && !r.wrongPhone.signedIn && /not right/.test(r.wrongPhone.msg), "a wrong phone code says so and keeps the step", r.wrongPhone);
+  ok(r.afterMagic && r.afterMagic.signedIn && r.afterMagic.stars === 1, "right phone code → signed in, star kept", r.afterMagic);
+  await reset(); await seed({ phase: "stars", started_at: ago(10 * 60e3) });
+  r = await phone(QR, { lang: "en", name: "Lu", magic: "phonenew.mod@example.org", phone: "246810" });
+  ok(r.askedPhone && !r.askedPhone.signedIn && /login\/phone/.test(r.askedPhone.msg), "no phone set up yet → says where to do it, not signed in", r.askedPhone);
 } finally {
   srv.kill();
 }

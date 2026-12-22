@@ -959,7 +959,7 @@ async function loadJSON(path){
 }
 async function boot(){
   document.documentElement.lang = lang;
-  await authCallback();                // a link from a reset or sign-in mail brings the session in the hash
+  await authCallback();                // the button in the sign-in mail brings address and code in the hash
   authRefresh();                       // keep a stored login alive; fire and forget
   try{ registry = await loadJSON("packs/sessions.json"); }
   catch(e){ return fail("loadFail"); }
@@ -974,7 +974,6 @@ async function boot(){
   if(VIEW === "daily" && !HOST){ passBack = goHome; return openDaily(); }
   if(VIEW === "session" && !HOST) return renderSessionPage(params.get("id") || "");
   if(VIEW === "login" && !HOST) return renderLogin();
-  if(VIEW === "reset" && !HOST) return renderReset();
 
   /* No session: the start page, My DM with the next session (concept B, Rafa 03.11.2026).
      It replaces the old «Pick a session» list. */
@@ -2207,7 +2206,7 @@ async function authReq(path, body, bearer){
   }catch(e){ return null; }
 }
 function setAuth(j){
-  AUTH = { at:j.access_token, rt:j.refresh_token,
+  AUTH = { at:j.access_token, rt:j.refresh_token, exp: Date.now() + (j.expires_in || 3600)*1000,
            uid:j.user && j.user.id, email:j.user && j.user.email };
   const keep = store.get("keep", true);
   store.set("auth", keep ? AUTH : null);
@@ -2226,8 +2225,16 @@ async function linkDeviceToUser(){
     });
   }catch(e){}
 }
-async function authRefresh(){
-  if(!AUTH || !AUTH.rt) return;
+/* The token for DM's database lives one hour. Signed in with the one login (src/account.js): our server gives a
+   new one while its cookie is good. A phone that signed in before that has a refresh token of its own (rt). */
+async function authRefresh(force){
+  if(!AUTH) return;
+  if(!AUTH.rt){
+    if(!force && AUTH.exp - Date.now() > 10*60*1000) return;
+    const d = await dmToken();
+    if(d && (d.status===401 || d.status===403)) clearAuth();
+    return;
+  }
   const r = await authReq("token?grant_type=refresh_token", { refresh_token:AUTH.rt });
   if(r && r.ok && r.j && r.j.access_token) setAuth(r.j);
   else if(r && (r.status===400 || r.status===401)) clearAuth();
@@ -2244,7 +2251,7 @@ async function asUser(path, init){
     headers: Object.assign({ apikey:SUPA_KEY, Authorization:"Bearer "+AUTH.at }, (init||{}).headers||{}) }));
   try{
     let r = await go();
-    if(r.status===401 && AUTH && AUTH.rt){ await authRefresh(); if(AUTH) r = await go(); }
+    if(r.status===401 && AUTH){ await authRefresh(true); if(AUTH) r = await go(); }
     return r;
   }catch(e){ return null; }
 }
@@ -2264,7 +2271,7 @@ async function adminStatus(){
   return adminState = (Array.isArray(j) && j.length) ? "admin" : "no";
 }
 
-/* The account form (log in, create, forgotten password, sign-in link) lives in src/account.js. */
+/* The account form (email, then the 6-digit code) lives in src/account.js. */
 
 /* ---------------- passport data ----------------
    A person's stars are the stars of every token connected to this device:

@@ -285,8 +285,15 @@
     };
     var call = function(path, retried){
       return get(path).then(function(r){
-        if (r.status !== 401 || retried || !auth.rt) return r;
+        if (r.status !== 401 || retried) return r;
         // expired token: refresh it the way My DM does, and keep My DM's copy in step
+        if (!auth.rt) return fetch('/auth/dm', { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json' }, body:'{}' })
+          .then(function(t){ return t.ok ? t.json() : null; }, function(){ return null; }).then(function(j){
+            if (!j || !j.access_token) return r;
+            auth = { at:j.access_token, exp:Date.now() + (j.expires_in || 3600) * 1000, uid:j.uid, email:j.email };
+            try { localStorage.setItem('dmq_auth', JSON.stringify(auth)); } catch (e) {}
+            return call(path, true);
+          });
         return fetch(URL_ + '/auth/v1/token?grant_type=refresh_token', { method:'POST',
           headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:JSON.stringify({ refresh_token:auth.rt }) })
           .then(function(t){ return t.ok ? t.json() : null; }).then(function(j){
