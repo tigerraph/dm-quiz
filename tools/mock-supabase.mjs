@@ -109,6 +109,7 @@ const sessions  = new Map();   // access/refresh token -> user id
    GET /__mail lists it, so the flows can be tested end to end without an inbox */
 const outbox = [];
 const codes = new Map(), logins = new Set();   // the one login: email -> code; emails signed in
+const phoneOk = new Set();     // logins that gave the code from the phone
 const links  = new Map();      // one-time token -> {uid, type, redirect}
 const sends  = new Map();      // email -> send times, for the 429 a real project returns
 function mailLink(u, type, redirect) {
@@ -160,7 +161,7 @@ createServer(async (req, res) => {
   res.setHeader("Date", new Date().toUTCString());
 
   // The one login as dmatters.org serves it (boomerang-web netlify/functions/auth.ts, auth-dm.ts): code by mail, a cookie, a DM token.
-  if (/^\/auth\/(code|verify|dm|dm\/delete|logout)$/.test(url.pathname) && req.method === "POST") {
+  if (/^\/auth\/(code|verify|dm|dm\/delete|logout|phone\/verify)$/.test(url.pathname) && req.method === "POST") {
     const ep = url.pathname.slice("/auth/".length), body = await readJson(req);
     const say = (status, j, cookie) => void res.writeHead(status, { "Content-Type": "application/json", ...(cookie !== undefined ? { "Set-Cookie": `mock_login=${cookie}; Path=/; HttpOnly` } : {}) }).end(JSON.stringify(j));
     const mail = (/mock_login=([^;]+)/.exec(req.headers.cookie || "") || [])[1];
@@ -180,8 +181,11 @@ createServer(async (req, res) => {
       codes.delete(email); logins.add(email);
       return say(200, { ok: true, email }, encodeURIComponent(email));
     }
-    if (ep === "logout") return say(200, { ok: true }, "");
+    if (ep === "logout") { phoneOk.delete(who); return say(200, { ok: true }, ""); }
     if (!who) return say(401, { ok: false });
+    // phone…@ has the phone code (its phone always shows 246810), phonenew…@ must set one up first
+    if (ep === "phone/verify") { if (body.code !== "246810") return say(401, { ok: false }); phoneOk.add(who); return say(200, { ok: true, phone: "ok" }); }
+    if (who.startsWith("phone") && !phoneOk.has(who)) return say(403, { ok: false, why: "phone", set: !who.startsWith("phonenew") });
     if (ep === "dm/delete") { logins.delete(who); return say(200, { ok: true, login: "deleted" }, ""); }
     if (!authUsers.has(who)) authUsers.set(who, { id: "u" + ++seq, email: who, password: null });
     const s1 = authSession(authUsers.get(who));

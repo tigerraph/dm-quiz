@@ -7,6 +7,8 @@
      POST /auth/verify  {email, token}   the right digits set the login cookie (HttpOnly, this page never sees it)
      POST /auth/dm                       a DM access token of one hour for DM's own database, where stars, linked
                                          phones and moderators stay as they are, under the same account ids
+                                         403 {why:"phone"}: this account asks for the code from the phone first
+     POST /auth/phone/verify {code}      that code
      POST /auth/logout · /auth/dm/delete
    Server side: boomerang-web netlify/functions/auth.ts and auth-dm.ts. They answer on dmatters.org only once the
    domain is on our hosting. Several addresses can open one account; adding one happens on the login's own page.
@@ -21,27 +23,31 @@ const ACC_T = {
   codeTitle:"Check your inbox", codeSub:e=>`We sent 6 digits to ${e}. It can take a minute; check your spam folder too.`, codeLbl:"6-digit code",
   resend:"Send a new code", other:"Use a different email", wrongCode:"That code is not right, or it has expired.",
   rate:"Too many tries. Please wait a few minutes, then try again.", offline:"No connection. Check your internet and try again.",
-  emailInvalid:"Please enter a valid email address.", later:"That did not work. Try again in a minute.", sentAgain:"A new code is on its way.", busy:"One moment …" },
+  emailInvalid:"Please enter a valid email address.", later:"That did not work. Try again in a minute.", sentAgain:"A new code is on its way.", busy:"One moment …",
+  phoneTitle:"Code from your phone", phoneSub:"Your account also asks for the 6 digits your phone shows. Open the Passwords app (or your authenticator app).", phoneWrong:"That code is not right. Use the newest one.", phoneSetup:"Your account needs a phone code first. Set it up at boomerang.ai/login/phone/, then log in here again." },
  de:{ hint:"Wir schicken dir 6 Ziffern per E-Mail. Kein Passwort. Neu hier? Der Code legt deinen Account an.", send:"Code per E-Mail schicken",
   codeTitle:"Schau in dein Postfach", codeSub:e=>`Wir haben 6 Ziffern an ${e} geschickt. Das kann eine Minute dauern; schau auch im Spam-Ordner nach.`, codeLbl:"6-stelliger Code",
   resend:"Neuen Code schicken", other:"Andere E-Mail verwenden", wrongCode:"Dieser Code stimmt nicht oder ist abgelaufen.",
   rate:"Zu viele Versuche. Warte bitte ein paar Minuten und versuche es dann nochmals.", offline:"Keine Verbindung. Prüfe dein Internet und versuche es nochmals.",
-  emailInvalid:"Bitte gib eine gültige E-Mail-Adresse ein.", later:"Das hat nicht geklappt. Versuche es in einer Minute nochmals.", sentAgain:"Ein neuer Code ist unterwegs.", busy:"Einen Moment …" },
+  emailInvalid:"Bitte gib eine gültige E-Mail-Adresse ein.", later:"Das hat nicht geklappt. Versuche es in einer Minute nochmals.", sentAgain:"Ein neuer Code ist unterwegs.", busy:"Einen Moment …",
+  phoneTitle:"Code von deinem Handy", phoneSub:"Dein Account fragt auch nach den 6 Ziffern, die dein Handy zeigt. Öffne die App Passwörter (oder deine Authenticator-App).", phoneWrong:"Dieser Code stimmt nicht. Nimm den neusten.", phoneSetup:"Dein Account braucht zuerst einen Handy-Code. Richte ihn auf boomerang.ai/login/phone/ ein und melde dich dann hier nochmals an." },
  fr:{ hint:"Nous t’envoyons 6 chiffres par e-mail. Pas de mot de passe. Nouveau ici ? Le code crée ton compte.", send:"Recevoir un code par e-mail",
   codeTitle:"Regarde ta boîte mail", codeSub:e=>`Nous avons envoyé 6 chiffres à ${e}. Cela peut prendre une minute ; regarde aussi dans tes spams.`, codeLbl:"Code à 6 chiffres",
   resend:"Envoyer un nouveau code", other:"Utiliser un autre e-mail", wrongCode:"Ce code est incorrect ou a expiré.",
   rate:"Trop d’essais. Attends quelques minutes, puis réessaie.", offline:"Pas de connexion. Vérifie ton internet et réessaie.",
-  emailInvalid:"Indique une adresse e-mail valide.", later:"Cela n’a pas fonctionné. Réessaie dans une minute.", sentAgain:"Un nouveau code est en route.", busy:"Un instant …" },
+  emailInvalid:"Indique une adresse e-mail valide.", later:"Cela n’a pas fonctionné. Réessaie dans une minute.", sentAgain:"Un nouveau code est en route.", busy:"Un instant …",
+  phoneTitle:"Code de ton téléphone", phoneSub:"Ton compte demande aussi les 6 chiffres affichés par ton téléphone. Ouvre l’app Mots de passe (ou ton app d’authentification).", phoneWrong:"Ce code est incorrect. Prends le plus récent.", phoneSetup:"Ton compte a d’abord besoin d’un code de téléphone. Configure-le sur boomerang.ai/login/phone/, puis reconnecte-toi ici." },
  it:{ hint:"Ti inviamo 6 cifre via e-mail. Nessuna password. Nuovo qui? Il codice crea il tuo account.", send:"Inviami un codice via e-mail",
   codeTitle:"Controlla la tua casella", codeSub:e=>`Abbiamo inviato 6 cifre a ${e}. Può richiedere un minuto; controlla anche lo spam.`, codeLbl:"Codice di 6 cifre",
   resend:"Invia un nuovo codice", other:"Usa un’altra e-mail", wrongCode:"Questo codice non è corretto o è scaduto.",
   rate:"Troppi tentativi. Aspetta qualche minuto e riprova.", offline:"Nessuna connessione. Controlla internet e riprova.",
-  emailInvalid:"Inserisci un indirizzo e-mail valido.", later:"Non ha funzionato. Riprova tra un minuto.", sentAgain:"Un nuovo codice è in arrivo.", busy:"Un momento …" }
+  emailInvalid:"Inserisci un indirizzo e-mail valido.", later:"Non ha funzionato. Riprova tra un minuto.", sentAgain:"Un nuovo codice è in arrivo.", busy:"Un momento …",
+  phoneTitle:"Codice dal tuo telefono", phoneSub:"Il tuo account chiede anche le 6 cifre mostrate dal tuo telefono. Apri l’app Password (o la tua app di autenticazione).", phoneWrong:"Questo codice non è corretto. Usa il più recente.", phoneSetup:"Il tuo account ha prima bisogno di un codice del telefono. Configuralo su boomerang.ai/login/phone/, poi accedi di nuovo qui." }
 };
 function at_(){ return ACC_T[lang] || ACC_T.en; }
 
 let acctMsg = null;   // {text, err}
-let acctAuth = "";    // "login" (the email) | "code"
+let acctAuth = "";    // "login" (the email) | "code" | "phone"
 let acctEmail = "";   // survives re-renders, so an error never wipes the field
 let acctCode = "";    // from the mail's button
 let acctBusy = false;
@@ -96,7 +102,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function msgHtml(){
   return `<p class="msg ${acctMsg && acctMsg.err ? "err" : ""}" id="amsg" role="${acctMsg && acctMsg.err ? "alert" : "status"}" aria-live="polite">${esc(acctMsg ? acctMsg.text : "")}</p>`;
 }
-function acctTitle(){ return AUTH ? t().account : acctAuth === "code" ? at_().codeTitle : t().login; }
+function acctTitle(){ return AUTH ? t().account : acctAuth === "code" ? at_().codeTitle : acctAuth === "phone" ? at_().phoneTitle : t().login; }
 
 function acctHtml(){
   if(AUTH){
@@ -109,16 +115,17 @@ function acctHtml(){
       ${msgHtml()}
     </div>`;
   }
-  if(acctAuth === "code"){
+  const phone = acctAuth === "phone";
+  if(phone || acctAuth === "code"){
     return `<form class="acct" id="aform" novalidate>
-      <p class="sent">${esc(at_().codeSub(acctEmail))}</p>
+      <p class="sent">${esc(phone ? at_().phoneSub : at_().codeSub(acctEmail))}</p>
       <label for="acode">${esc(at_().codeLbl)}</label>
       <input id="acode" class="codein" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6"
         required value="${esc(acctCode)}" placeholder="000000" aria-describedby="amsg">
       <button type="submit" class="btn small wide">${esc(t().login)}</button>
       ${msgHtml()}
       <div class="row">
-        <button type="button" class="lnk" id="aresend">${esc(at_().resend)}</button>
+        ${phone ? "" : `<button type="button" class="lnk" id="aresend">${esc(at_().resend)}</button>`}
         <button type="button" class="lnk" id="aother">${esc(at_().other)}</button>
       </div>
     </form>`;
@@ -154,7 +161,7 @@ function setBusy(on){
 /* what the person reads when something goes wrong */
 function loginError(r){
   if(!r) return at_().offline;
-  return r.status === 429 ? at_().rate : r.status === 401 ? at_().wrongCode : r.status === 400 ? at_().emailInvalid : at_().later;
+  return r.status === 429 ? at_().rate : r.status === 401 ? (acctAuth === "phone" ? at_().phoneWrong : at_().wrongCode) : r.status === 400 ? at_().emailInvalid : at_().later;
 }
 async function askCode(){
   setBusy(true); setAcctMsg("");
@@ -172,23 +179,31 @@ function bindAcct(){
   if(el("aform")) el("aform").onsubmit = async e=>{
     e.preventDefault();
     if(acctBusy) return;
-    if(acctAuth !== "code"){
+    const phone = acctAuth === "phone";
+    if(!phone && acctAuth !== "code"){
       acctEmail = (el("aemail").value || "").trim();
       return EMAIL_RE.test(acctEmail) ? askCode() : setAcctMsg(at_().emailInvalid, true);
     }
     const token = (el("acode").value || "").replace(/\D/g, "");
-    if(token.length !== 6) return setAcctMsg(at_().wrongCode, true);
-    acctCode = token;
+    if(token.length !== 6) return setAcctMsg(phone ? at_().phoneWrong : at_().wrongCode, true);
+    if(!phone) acctCode = token;
     setBusy(true); setAcctMsg("");
-    let r = await loginCall("verify", { email:acctEmail, token });
+    let r = await (phone ? loginCall("phone/verify", { code:token }) : loginCall("verify", { email:acctEmail, token }));
     if(r && r.ok) r = await dmToken();
     setBusy(false);
+    if(r && r.status === 403 && r.j && r.j.why === "phone"){   // the mail code was right; this account asks for the phone's code too
+      if(!r.j.set) return setAcctMsg(at_().phoneSetup, true);
+      acctAuth = "phone"; acctCode = "";
+      setAcctMsg("", false, true);
+      const f = el("acode"); if(f) f.focus();
+      return;
+    }
     if(!r || !r.ok) return setAcctMsg(loginError(r), true);
     acctEmail = ""; acctCode = ""; acctAuth = "login";
     setAcctMsg("", false, true);
   };
   if(el("aresend")) el("aresend").onclick = ()=>{ if(!acctBusy) askCode(); };
-  if(el("aother")) el("aother").onclick = ()=>{ acctAuth = "login"; acctCode = ""; acctMsg = null; acctRender(); const f = el("aemail"); if(f) f.focus(); };
+  if(el("aother")) el("aother").onclick = ()=>{ if(acctAuth === "phone") loginCall("logout"); acctAuth = "login"; acctCode = ""; acctMsg = null; acctRender(); const f = el("aemail"); if(f) f.focus(); };
   if(el("alogout")) el("alogout").onclick = async ()=>{ await signOutHere(); setAcctMsg("", false, true); };
   if(el("adelete")) el("adelete").onclick = async ()=>{
     if(!confirm(t().deleteConfirm)) return;

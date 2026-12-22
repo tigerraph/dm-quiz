@@ -115,6 +115,16 @@ try {
   ok(links.length === 1, "this phone is linked to the account, so the star survives a lost phone", links);
   d = await db();
   ok(d.dm_stars.filter(x => x.session === S).length === 1, "still exactly one star row");
+
+  // 7. an account with the phone code: the mail's code alone does not sign in (22.12.2026)
+  await reset(); await seed({ phase: "stars", started_at: ago(10 * 60e3) });
+  r = await phone(QR, { lang: "en", name: "Mo", magic: "phone.mod@example.org", phone: "246810" });
+  ok(r.askedPhone && !r.askedPhone.signedIn && r.askedPhone.codeField && /your phone shows/.test(r.askedPhone.sent), "phone code open → asked for it, not signed in", r.askedPhone);
+  ok(r.wrongPhone && !r.wrongPhone.signedIn && /not right/.test(r.wrongPhone.msg), "a wrong phone code says so and keeps the step", r.wrongPhone);
+  ok(r.afterMagic && r.afterMagic.signedIn && r.afterMagic.stars === 1, "right phone code → signed in, star kept", r.afterMagic);
+  await reset(); await seed({ phase: "stars", started_at: ago(10 * 60e3) });
+  r = await phone(QR, { lang: "en", name: "Lu", magic: "phonenew.mod@example.org", phone: "246810" });
+  ok(r.askedPhone && !r.askedPhone.signedIn && /login\/phone/.test(r.askedPhone.msg), "no phone set up yet → says where to do it, not signed in", r.askedPhone);
 } finally {
   srv.kill();
 }

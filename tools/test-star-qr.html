@@ -66,6 +66,18 @@ const session = new URL(q.get("u"), location.href).searchParams.get("session");
       out.wrongCode = peek();
       f.contentDocument.getElementById("acode").value = mail.code;
       f.contentDocument.querySelector("#aform [type=submit]").click();
+      if (q.get("phone")) {
+        await waitFor(() => /your phone shows|login\/phone/.test(peek().sent + peek().msg), 4000);
+        out.askedPhone = peek();
+        if (/your phone shows/.test(peek().sent)) {
+          f.contentDocument.getElementById("acode").value = "111111";
+          f.contentDocument.querySelector("#aform [type=submit]").click();
+          await waitFor(() => /\S/.test(peek().msg), 4000);
+          out.wrongPhone = peek();
+          f.contentDocument.getElementById("acode").value = q.get("phone");
+          f.contentDocument.querySelector("#aform [type=submit]").click();
+        }
+      }
       await waitFor(() => peek().signedIn, 4000);
       await sleep(1500);
       out.afterMagic = peek();

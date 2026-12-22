@@ -34,6 +34,9 @@ await db.exec(`
   create table auth.users (id uuid primary key, email text);
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid $$;
+  create function auth.jwt() returns jsonb language sql stable as
+    $$ select nullif(current_setting('request.jwt.claims', true), '')::jsonb $$;
+  create table auth.sessions (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users on delete cascade, not_after timestamptz);
   grant usage on schema auth to anon, authenticated, service_role;
   grant execute on function auth.uid() to anon, authenticated, service_role;
   grant usage on schema public to anon, authenticated, service_role;
@@ -74,10 +77,11 @@ async function runChecks(file, label, transform = s => s) {
     + (failed.length ? "  ✗ " + failed.map(r => `${r.check_name} (${r.detail})`).join("; ") : ""));
 }
 // run a statement as a role, the way PostgREST does (role + jwt claims, one transaction)
+const alive = {};   // the sign-in each person's token belongs to
 async function as(role, sub, q, params = []) {
   return db.transaction(async tx => {
     await tx.query(`select set_config('request.jwt.claims', $1, true)`,
-      [JSON.stringify(sub ? { role, sub } : { role })]);
+      [JSON.stringify(sub ? { role, sub, session_id: alive[sub] } : { role })]);
     await tx.exec(`set local role ${role}`);
     return (await tx.query(q, params)).rows;
   });
@@ -146,6 +150,44 @@ for (const run of ["007", "007 run again"]) {
 await db.exec(`delete from dm.dm_stars where token like 'p-%'`);
 ok(!(await fails(() => db.exec(sql("supabase-migration-007-rollback.sql")))), "007 rollback runs");
 await db.exec(sql("supabase-migration-007-star-per-sitting.sql"));
+
+// 008: a sign-in that has ended opens nothing, at once (22.12.2026)
+const signIn = async sub => { alive[sub] = (await db.query(`insert into auth.sessions (user_id) values ($1) returning id`, [sub])).rows[0].id; };
+const signOut = sub => db.query(`delete from auth.sessions where user_id = $1`, [sub]);
+const link = (sub, t) => as("authenticated", sub, `insert into dm.dm_identities (user_id, token) values ('${sub}', '${t}')`);
+await signIn(ADMIN); await signIn(USER); await signOut(ADMIN); await signOut(USER);
+ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) > 0, "before 008: an ended sign-in still sees every star (the gap)");
+for (const run of ["008", "008 run again"]) {
+  await db.exec(sql("supabase-migration-008-ended-sign-in.sql"));
+  await signIn(ADMIN); await signIn(USER);
+  await appWorks("dm", `after ${run}`);
+  await signOut(ADMIN); await signOut(USER);
+  for (const t of ["dm_stars", "dm_players", "dm_answers", "dm_admins"])
+    ok(await count("authenticated", ADMIN, `select * from dm.${t}`) === 0, `${run}: sign-in ended → the moderator's token lists no ${t}`);
+  ok(await fails(() => as("authenticated", ADMIN, `insert into dm.dm_stars (token, name, pillar, session, source) values ('e', 'E', 'civics', null, 'manual')`)), `${run}: … and adds no star`);
+  ok(await fails(() => link(USER, "late")), `${run}: … and an ended sign-in links no phone`);
+  await signIn(USER); alive[ADMIN] = alive[USER];
+  ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) === 0, `${run}: somebody else's sign-in does not count`);
+  await signIn(ADMIN); await db.query(`update auth.sessions set not_after = now() - interval '1 minute' where user_id = $1`, [ADMIN]);
+  ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) === 0, `${run}: nor one past its end`);
+}
+await db.exec(sql("supabase-migration-008-rollback.sql"));
+await signOut(ADMIN);
+ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) > 0, "008 rollback: as before");
+await db.exec(sql("supabase-migration-008-ended-sign-in.sql"));
+
+// the copy, the counts and «which of our accounts is empty» (docs/one-login-copy-and-count.sql)
+const EMPTY = "33333333-3333-3333-3333-333333333333";
+await db.exec(`alter table auth.users add column if not exists encrypted_password text; alter table auth.users add column if not exists created_at timestamptz default now();
+  insert into auth.users (id, email) values ('${EMPTY}', 'someone@boomerangideas.com');`);
+const parts = async () => (await db.exec(sql("one-login-copy-and-count.sql"))).filter(x => x.rows.length).map(x => x.rows);
+let [counts, ours] = await parts();
+ok(counts.length === 4 && counts.every(x => x.nothing_lost), "copy: nothing lost");
+ok(ours.length === 2 && ours.find(x => x.email === "someone@boomerangideas.com").empty === true && ours.find(x => x.email === "admin@example.org").empty === false,
+   "part 3: the empty company account says empty, the moderator's does not");
+await db.exec(`delete from auth.users where id = '${EMPTY}'; delete from dm.dm_admins;`);
+[counts] = await parts();
+ok(counts.filter(x => !x.nothing_lost).map(x => x.what).sort().join() === "accounts,moderators", "copy: a lost account and a lost moderator are noticed");
 
 // guard: 005 missing → 006 refuses, moves nothing
 const fresh = new PGlite();
