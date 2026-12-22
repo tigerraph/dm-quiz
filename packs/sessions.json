@@ -32,7 +32,18 @@
       "fr": "Contourner plutôt que démentir",
       "it": "Aggirare invece di smentire"
     },
-    "date": "2026-12-04"
+    "date": "2027-01-07",
+    "held": ["2026-12-04"],
+    "time": "15:00",
+    "room": "C2, Colab",
+    "minutes": 60,
+    "url": "https://zurich.impacthub.ch/en/event/community-of-practice-democracy-matters-07-01-2027/",
+    "question": {
+      "de": "Muss man einer Falschmeldung widersprechen? Oder gibt es einen besseren Weg?",
+      "en": "Do you have to contradict a false claim? Or is there a better way?",
+      "fr": "Faut-il toujours démentir une fausse information ? Ou y a-t-il une meilleure réponse ?",
+      "it": "Bisogna per forza smentire una notizia falsa? O c’è un modo migliore di rispondere?"
+    }
   },
   "elections": {
     "pack": "elections.json",

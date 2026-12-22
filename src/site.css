@@ -191,6 +191,7 @@ body.site .acct .btn{min-height:44px; display:inline-flex; align-items:center; j
 .c-date .tr{font-weight:800; font-size:1.05rem; color:var(--blue); margin-top:2px;}
 .c-date .og{font-size:.82rem; margin-top:6px;}
 .c-band .acts{display:flex; flex-direction:column; gap:6px; align-items:flex-start;}
+.c-band .btn.ghost{background:transparent; color:#fff; box-shadow:inset 0 0 0 2px #fff; min-height:48px; padding:13px 26px;}
 .c-band .btn.white{background:#fff; color:var(--blue); box-shadow:0 4px 0 rgba(0,0,0,.25); min-height:48px; padding:13px 26px;}
 .c-sec{margin-top:30px;}
 .c-one{font-weight:800; font-size:1.1rem; margin:10px 0 0;}

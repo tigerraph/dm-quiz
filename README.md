@@ -158,9 +158,15 @@ No rebuild needed — packs are fetched at runtime.
    (today or later) big, everything else below, newest first. Null shows as
    «date not on record». Optional for the start page visitors see without signing in:
    `time` (`"15:00"`, Zurich), `room` (`"C2"`), `cases` (per language, e.g. «Brazil · Serbia · USA»), `question` (per language, the band line under the title)
-   and `minutes` (calendar entry length, default 30, the sprint on every run sheet).
-   Planned dates that have no topic yet go into `packs/dates.json` (they show under «Coming up»
-   and drop out once a session takes the date).
+   and `minutes` (calendar entry length, default 30; as on the Impact Hub page).
+   A session that runs again keeps its one line (one quiz, one star QR): `date` is the next run,
+   `held` lists the earlier dates (`["2026-12-04"]`). Each of them stays among the past sessions
+   and opens that day's page (`?view=session&id=<id>&run=<date>`).
+   `url` is the session's Impact Hub event page (date, time, room, sign-up): the start page, My DM and
+   the session page link to it.
+   Confirmed dates that have no topic yet go into `packs/dates.json` with the `url` of their Impact
+   Hub page (they show under «Coming up» and drop out once a session takes the date). Without a
+   confirmed date the start page says «Date to follow»; the usual first Friday is never shown as a date.
 3. Optional, for the start page and the Moderator kit: `npm run thumbs -- <id>`
    (first four slides as `assets/thumbs/<id>-<n>.jpg`; needs Playwright, see
    `tools/render-thumbs.mjs`) `npm run build` also turns `docs/runbook-<id>.md` into the

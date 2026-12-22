@@ -43,14 +43,13 @@ auf PubMed Central.
 | danach | **Die Runde** | 13 | Nur die Titelfolie. Einstiegsfrage, falls es stockt: «Wann hast du zuletzt versucht, jemanden zu korrigieren? Wie wäre es mit Bypassing gelaufen?» |
 | Schluss | Abspann | 14 | Merci-Folie: QR auf die Teilnehmerseite (Folien, Quiz, Stern). |
 
-Die Session hat genau zwei Übungen: das Rollenspiel und die offene Runde (Entscheid vom
-04.12.2026). Auf allen anderen Folien schaut, liest oder hört der Raum zu. Jede Folie
+Die Session hat genau zwei Übungen: das Rollenspiel und die offene Runde. Auf allen anderen Folien schaut, liest oder hört der Raum zu. Jede Folie
 trägt oben einen Reiter, der in einem ganzen Satz sagt, was der Raum gerade tut.
 Die Übungsfolien (6, 7, 8 und 11) folgen dem DM-Template: eine Zeile Stichworte unter
 dem Titel und unten links die grosse Minutenzahl. Die ganzen Sätze stehen darunter,
 das Wichtigste ist unterstrichen oder fett.
 
-**Die Zeit (Entscheid vom 04.12.2026):** Das Rollenspiel hat 9 Minuten: etwa 1 Minute
+**Die Zeit:** Das Rollenspiel hat 9 Minuten: etwa 1 Minute
 erklären, drei Runden zu je 2 Minuten und 2 Minuten Auswertung. Die 2 zusätzlichen
 Minuten kommen aus der Diskussion. Sie hat darum 3 Minuten: 1 Minute für die zwei
 Grenzfälle und 2 Minuten offene Runde. Der Sprint bleibt bei 30 Minuten. Reicht die
