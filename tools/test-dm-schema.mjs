@@ -151,14 +151,14 @@ await db.exec(`delete from dm.dm_stars where token like 'p-%'`);
 ok(!(await fails(() => db.exec(sql("supabase-migration-007-rollback.sql")))), "007 rollback runs");
 await db.exec(sql("supabase-migration-007-star-per-sitting.sql"));
 
-// 008: a sign-in that has ended opens nothing, at once (22.12.2026)
+// 009: a sign-in that has ended opens nothing, at once (22.12.2026)
 const signIn = async sub => { alive[sub] = (await db.query(`insert into auth.sessions (user_id) values ($1) returning id`, [sub])).rows[0].id; };
 const signOut = sub => db.query(`delete from auth.sessions where user_id = $1`, [sub]);
 const link = (sub, t) => as("authenticated", sub, `insert into dm.dm_identities (user_id, token) values ('${sub}', '${t}')`);
 await signIn(ADMIN); await signIn(USER); await signOut(ADMIN); await signOut(USER);
-ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) > 0, "before 008: an ended sign-in still sees every star (the gap)");
-for (const run of ["008", "008 run again"]) {
-  await db.exec(sql("supabase-migration-008-ended-sign-in.sql"));
+ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) > 0, "before 009: an ended sign-in still sees every star (the gap)");
+for (const run of ["009", "009 run again"]) {
+  await db.exec(sql("supabase-migration-009-ended-sign-in.sql"));
   await signIn(ADMIN); await signIn(USER);
   await appWorks("dm", `after ${run}`);
   await signOut(ADMIN); await signOut(USER);
@@ -171,10 +171,10 @@ for (const run of ["008", "008 run again"]) {
   await signIn(ADMIN); await db.query(`update auth.sessions set not_after = now() - interval '1 minute' where user_id = $1`, [ADMIN]);
   ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) === 0, `${run}: nor one past its end`);
 }
-await db.exec(sql("supabase-migration-008-rollback.sql"));
+await db.exec(sql("supabase-migration-009-rollback.sql"));
 await signOut(ADMIN);
-ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) > 0, "008 rollback: as before");
-await db.exec(sql("supabase-migration-008-ended-sign-in.sql"));
+ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) > 0, "009 rollback: as before");
+await db.exec(sql("supabase-migration-009-ended-sign-in.sql"));
 
 // the copy, the counts and «which of our accounts is empty» (docs/one-login-copy-and-count.sql)
 const EMPTY = "33333333-3333-3333-3333-333333333333";

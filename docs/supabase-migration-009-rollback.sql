@@ -1,4 +1,4 @@
--- Rollback of 008: a token counts again until its hour is over, also after its sign-in has ended.
+-- Rollback of 009: a token counts again until its hour is over, also after its sign-in has ended.
 drop policy if exists "sign-in alive" on dm.dm_admins;
 drop policy if exists "sign-in alive" on dm.dm_identities;
 create or replace function dm.dm_is_admin() returns boolean

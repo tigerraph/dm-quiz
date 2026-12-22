@@ -1,9 +1,9 @@
 -- ============================================================================
--- 008 · A sign-in that has ended opens nothing any more, at once (22.12.2026, the one login)
+-- 009 · A sign-in that has ended opens nothing any more, at once (22.12.2026, the one login)
 -- Until now the database looked only at the signature of a token, and a token is good for an hour. So somebody whose sign-in was ended
 -- (address removed from the login, signed out everywhere) kept the moderator's view until the hour was over.
 -- Now: moderator rights, linked phones and the own admin row need the token's sign-in to be alive in auth.sessions.
--- Nobody is signed out by this; no row is changed. Needs 005 to 007. Safe to run twice. Rollback: 008-rollback.
+-- Nobody is signed out by this; no row is changed. Needs 005 to 007; fits with and without 008 (#41, each account sees only its own phones). Safe to run twice. Rollback: 009-rollback.
 -- Run once in the Supabase SQL editor (project bvglvdcndhqrvpnghrkp), BEFORE dmatters.org gets the one login.
 -- ============================================================================
 do $$
