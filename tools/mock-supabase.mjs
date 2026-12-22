@@ -108,6 +108,7 @@ const sessions  = new Map();   // access/refresh token -> user id
 /* mail the real project would send (password reset, sign-in link): kept here instead,
    GET /__mail lists it, so the flows can be tested end to end without an inbox */
 const outbox = [];
+const codes = new Map(), logins = new Set();   // the one login: email -> code; emails signed in
 const links  = new Map();      // one-time token -> {uid, type, redirect}
 const sends  = new Map();      // email -> send times, for the 429 a real project returns
 function mailLink(u, type, redirect) {
@@ -157,6 +158,35 @@ async function readJson(req) {
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   res.setHeader("Date", new Date().toUTCString());
+
+  // The one login as dmatters.org serves it (boomerang-web netlify/functions/auth.ts, auth-dm.ts): code by mail, a cookie, a DM token.
+  if (/^\/auth\/(code|verify|dm|dm\/delete|logout)$/.test(url.pathname) && req.method === "POST") {
+    const ep = url.pathname.slice("/auth/".length), body = await readJson(req);
+    const say = (status, j, cookie) => void res.writeHead(status, { "Content-Type": "application/json", ...(cookie !== undefined ? { "Set-Cookie": `mock_login=${cookie}; Path=/; HttpOnly` } : {}) }).end(JSON.stringify(j));
+    const mail = (/mock_login=([^;]+)/.exec(req.headers.cookie || "") || [])[1];
+    const who = mail && logins.has(decodeURIComponent(mail)) ? decodeURIComponent(mail) : "";
+    if (ep === "code") {
+      const email = String(body.email || "").trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say(400, { ok: false });
+      if (tooMany(email)) return say(429, { ok: false });
+      const code = String(100000 + ++seq);
+      codes.set(email, code);
+      outbox.push({ to: email, type: "code", code, lang: body.lang, link: `http://localhost:${PORT}/?view=login#${new URLSearchParams({ email, code })}`, at: new Date().toISOString() });
+      return say(200, { ok: true });
+    }
+    if (ep === "verify") {
+      const email = String(body.email || "").trim().toLowerCase();
+      if (codes.get(email) !== body.token) return say(401, { ok: false });
+      codes.delete(email); logins.add(email);
+      return say(200, { ok: true, email }, encodeURIComponent(email));
+    }
+    if (ep === "logout") return say(200, { ok: true }, "");
+    if (!who) return say(401, { ok: false });
+    if (ep === "dm/delete") { logins.delete(who); return say(200, { ok: true, login: "deleted" }, ""); }
+    if (!authUsers.has(who)) authUsers.set(who, { id: "u" + ++seq, email: who, password: null });
+    const s1 = authSession(authUsers.get(who));
+    return say(200, { ok: true, access_token: s1.access_token, expires_in: 3600, uid: s1.user.id, email: who });
+  }
 
   if (url.pathname.startsWith("/auth/v1/")) {
     const ep = url.pathname.slice("/auth/v1/".length);

@@ -4,8 +4,8 @@
   (?session=<id>&view=mydm) in a phone-sized iframe on the mock server's origin.
   Query: u = app URL, lang = preset language, claimed = mark this session as already
   collected on the device at the sitting of that date (YYYY-MM-DD), award = after the first look, let the host open the claim
-  window, name = type this and tap «Collect my star», magic = then ask for a sign-in
-  link for this email. The result is written to <pre id="out"> as JSON.
+  window, name = type this and tap «Collect my star», magic = then sign in
+  with this email and the code from the mock's outbox. The result is written to <pre id="out"> as JSON.
 -->
 <meta charset="utf-8">
 <iframe id="f" style="width:380px;height:800px;border:0"></iframe>
@@ -21,7 +21,7 @@ const peek = () => {
   return { phase, h1: (d.querySelector("h1") || {}).textContent || "",
            claimBtn: !!d.getElementById("claim"), nameField: !!d.getElementById("pname"),
            joinBtn: !!d.getElementById("go"), password: !!d.querySelector('input[type="password"]'),
-           magicBtn: !!d.getElementById("amagic"), sent: (d.querySelector(".acct .sent") || {}).textContent || "",
+           emailField: !!d.getElementById("aemail"), codeField: !!d.getElementById("acode"), signedIn: !!(() => { try { return w.eval("AUTH && AUTH.at"); } catch (e) {} })(), sent: (d.querySelector(".acct .sent") || {}).textContent || "",
            msg: (d.getElementById("amsg") || {}).textContent || "",
            stars: d.querySelectorAll(".starcol.on").length };
 };
@@ -56,9 +56,18 @@ const session = new URL(q.get("u"), location.href).searchParams.get("session");
     if (q.get("magic")) {
       const d = f.contentDocument;
       d.getElementById("aemail").value = q.get("magic");
-      d.getElementById("aemail").dispatchEvent(new Event("input", { bubbles: true }));
-      d.getElementById("amagic").click();
-      await waitFor(() => !!f.contentDocument.querySelector(".acct .sent") || /\S/.test(peek().msg), 4000);
+      d.querySelector("#aform [type=submit]").click();
+      await waitFor(() => peek().codeField || /\S/.test(peek().msg), 4000);
+      out.afterSend = peek();
+      const mail = (await (await fetch("/__mail")).json()).pop();
+      f.contentDocument.getElementById("acode").value = "000000";
+      f.contentDocument.querySelector("#aform [type=submit]").click();
+      await waitFor(() => /\S/.test(peek().msg), 4000);
+      out.wrongCode = peek();
+      f.contentDocument.getElementById("acode").value = mail.code;
+      f.contentDocument.querySelector("#aform [type=submit]").click();
+      await waitFor(() => peek().signedIn, 4000);
+      await sleep(1500);
       out.afterMagic = peek();
     }
   } catch (e) { out.error = String(e); }

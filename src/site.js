@@ -128,7 +128,7 @@ const SITE_T = {
   copy:"Copia il link delle slide", copyWhat:"Per un’altra persona che modera.", copied:"Copiato", copyFail:"Copia non riuscita: tieni premuto «Presenta»" }
 };
 function st(){ return SITE_T[lang] || SITE_T.en; }
-const SITE_PHASES = ["site-home","site-session","login","reset"];
+const SITE_PHASES = ["site-home","site-session","login"];
 const LOCALES = { en:"en-GB", de:"de-CH", fr:"fr-CH", it:"it-CH" };
 /* QR codes and «copy link» must point at the public site, also from a local preview */
 const SITE_BASE = (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))
@@ -234,7 +234,7 @@ function safeInline(node){
 /* ---------- the one bar (concept A «One bar, three places», Rafa 04.12.2026) ----------
    The same bar on every page except the game's full screen: «Democracy Matters» (home),
    the one language switch, and either «Sign in» or the account button «Name · n ★»,
-   which opens the account sheet (name, password, People for admins, sign out, delete).
+   which opens the account sheet (name, People for admins, sign out, delete).
    The star passport is no longer a page of its own: My DM holds it. */
 function loginHref(){
   const here = location.search.replace(/^\?/, "");
@@ -271,10 +271,10 @@ function bindSiteBar(){
 
 /* ---------- the account sheet: rises from the bottom on a phone, hangs under the bar on a desktop ---------- */
 let sheetEl = null, sheetName = false;
-function openSheet(){ sheetName = false; acctMode = ""; acctMsg = null; renderSheet(); }
+function openSheet(){ sheetName = false; acctMsg = null; renderSheet(); }
 function closeSheet(){
   if(!sheetEl) return;
-  sheetEl.remove(); sheetEl = null; sheetName = false; acctMode = ""; acctMsg = null;
+  sheetEl.remove(); sheetEl = null; sheetName = false; acctMsg = null;
   acctRender = phase === "passport" ? renderPassport : rerender;
   document.removeEventListener("keydown", sheetKey);
   const b = document.getElementById("acctbtn");
@@ -309,17 +309,9 @@ function renderSheet(){
       <div class="namewrap"><input id="sname" maxlength="14" value="${esc(myName)}" autocomplete="nickname" enterkeyhint="done"></div>
       <div class="row"><button type="submit" class="btn small">${esc(t().save)}</button>
         <button type="button" class="btn ghost small" id="snamecancel">${esc(t().cancel)}</button></div></form>`;
-  else if(acctMode === "pw") body = `<form id="apwform" class="acct" novalidate>
-      <input type="email" name="email" autocomplete="username" value="${esc(AUTH.email||"")}" hidden>
-      <label for="anewpw">${esc(t().newPw)}</label>
-      ${pwField("anewpw", "new-password", t().newPw)}
-      <p class="hint">${esc(at_().pwHint)}</p>
-      <div class="row"><button type="submit" class="btn small">${esc(t().save)}</button>
-        <button type="button" class="btn ghost small" id="acancel">${esc(t().cancel)}</button></div></form>`;
   else body = `<ul class="slist">
       <li><span class="li"><span class="ic" aria-hidden="true">✉️</span><span><b class="em">${esc(AUTH.email || "")}</b><span class="w">${esc(S.signedAs)}</span></span></span></li>
       ${item("snameedit", "✎", S.changeName, myName)}
-      ${item("achangepw", "🔑", t().changePw, "")}
       ${siteRole === "moderator" ? item("", "👥", S.people, S.peopleWhat, "content/admin.html#people") : ""}
       ${item("alogout", "↩", S.signOut, "")}
     </ul>
@@ -335,11 +327,6 @@ function renderSheet(){
   sheetEl.querySelectorAll("[data-close]").forEach(x=>x.onclick = closeSheet);
   bindAcct();
   const el = id => document.getElementById(id);
-  sheetEl.querySelectorAll("[data-eye]").forEach(x=>x.onclick = ()=>{
-    const i = el(x.dataset.eye), show = i.type === "password";
-    i.type = show ? "text" : "password";
-    x.textContent = show ? at_().hide : at_().show; x.setAttribute("aria-pressed", String(show));
-  });
   if(el("snameedit")) el("snameedit").onclick = ()=>{ sheetName = true; acctMsg = null; renderSheet(); el("sname").focus(); };
   if(el("snamecancel")) el("snamecancel").onclick = ()=>{ sheetName = false; renderSheet(); };
   if(el("snameform")) el("snameform").onsubmit = e=>{
@@ -351,24 +338,16 @@ function renderSheet(){
     renderSheet();
   };
   if(el("alogout")) el("alogout").onclick = async ()=>{
-    try{ await authReq("logout", {}, AUTH.at); }catch(e){}
-    clearAuth(); adminState = null; siteRole = "guest"; remoteStars = null;
+    await signOutHere(); adminState = null; siteRole = "guest"; remoteStars = null;
     closeSheet(); rerender();
   };
   if(el("adelete")) el("adelete").onclick = async ()=>{
     if(!confirm(t().deleteConfirm)) return;
-    // the database is insert-only for anon: deletion runs behind the delete-account edge function
-    let ok = false;
-    try{
-      const r = await fetch(SUPA_URL+"/functions/v1/delete-account", {
-        method:"POST", headers:{ apikey:SUPA_KEY, Authorization:"Bearer "+AUTH.at } });
-      ok = r.ok;
-    }catch(e){}
-    if(!ok) return setAcctMsg(t().deleteFailed, true);
-    clearAuth(); adminState = null; siteRole = "guest"; remoteStars = null;
+    if(!await deleteAccount()) return setAcctMsg(t().deleteFailed, true);
+    adminState = null; siteRole = "guest"; remoteStars = null;
     closeSheet(); rerender();
   };
-  const first = sheetEl.querySelector(sheetName ? "#sname" : acctMode === "pw" ? "#anewpw" : ".slist button, .slist a");
+  const first = sheetEl.querySelector(sheetName ? "#sname" : ".slist button, .slist a");
   if(first && document.activeElement && !sheetEl.contains(document.activeElement)) first.focus();
 }
 
@@ -882,12 +861,9 @@ function renderLogin(){
     Promise.race([linkDeviceToUser(), new Promise(r=>setTimeout(r, 1500))]).then(()=>location.replace(loginNext()));
     return;
   }
-  if(!acctAuth){ const m = params.get("mode"); acctAuth = ["signup","forgot"].includes(m) ? m : "login"; }
-  const intro = acctAuth === "login" || acctAuth === "signup";
   app.innerHTML = `${oneBar(true)}
     <div class="screen" style="padding-top:10px">
       <h1>${esc(acctTitle())}</h1>
-      ${intro ? `<p class="sub">${esc(st().loginSub)}</p>` : ""}
       ${acctHtml()}
       <a class="lnk" href="${esc(loginNext())}">${esc(t().cancel)}</a>
     </div>`;
@@ -898,5 +874,4 @@ function siteRerender(){
   if(phase === "site-home") renderHome();
   else if(phase === "site-session") renderSessionPage(siteId);
   else if(phase === "login") renderLogin();
-  else if(phase === "reset") renderReset();
 }
