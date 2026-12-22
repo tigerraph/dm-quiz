@@ -176,18 +176,45 @@ await signOut(ADMIN);
 ok(await count("authenticated", ADMIN, `select * from dm.dm_stars`) > 0, "009 rollback: as before");
 await db.exec(sql("supabase-migration-009-ended-sign-in.sql"));
 
-// the copy, the counts and «which of our accounts is empty» (docs/one-login-copy-and-count.sql)
-const EMPTY = "33333333-3333-3333-3333-333333333333";
-await db.exec(`alter table auth.users add column if not exists encrypted_password text; alter table auth.users add column if not exists created_at timestamptz default now();
-  insert into auth.users (id, email) values ('${EMPTY}', 'someone@boomerangideas.com');`);
+// the copy, the counts and «which of our accounts is an empty second one» (docs/one-login-copy-and-count.sql)
+await db.exec(`alter table auth.users add column if not exists encrypted_password text; alter table auth.users add column if not exists created_at timestamptz;
+  update auth.users set created_at = '2026-09-01';`);
 const parts = async () => (await db.exec(sql("one-login-copy-and-count.sql"))).filter(x => x.rows.length).map(x => x.rows);
-let [counts, ours] = await parts();
-ok(counts.length === 4 && counts.every(x => x.nothing_lost), "copy: nothing lost");
-ok(ours.length === 2 && ours.find(x => x.email === "someone@boomerangideas.com").empty === true && ours.find(x => x.email === "admin@example.org").empty === false,
-   "part 3: the empty company account says empty, the moderator's does not");
-await db.exec(`delete from auth.users where id = '${EMPTY}'; delete from dm.dm_admins;`);
+const person = async (n, email, since) => { const id = `${n}`.repeat(8) + "-0000-0000-0000-000000000000"; await db.query(`insert into auth.users (id, email, created_at) values ($1, $2, $3)`, [id, email, since]); return id; };
+// every sign-in links the phone (setAuth → linkDeviceToUser in src/template.html)
+const signsInOn = (id, phone) => db.query(`insert into dm.dm_identities (user_id, token) values ($1, $2) on conflict do nothing`, [id, phone]);
+const star = (phone, day) => db.query(`insert into dm.dm_stars (token, name, pillar, session, source, awarded_on) values ($1, 'R', 'comm', 'bypassing', 'claim', $2)`, [phone, day]);
+const about = async email => (await parts())[1].find(x => x.email === email) || {};
+
+// Rafa's two addresses: the older one with a star and the moderator right, then the company address on the same phone, too early
+const old = await person(4, "private@example.net", "2026-09-18"), work = await person(5, "work@boomerangideas.com", "2026-12-22");
+await db.query(`insert into dm.dm_admins (user_id) values ($1)`, [old]);
+await signsInOn(old, "phone-1"); await star("phone-1", "2026-12-04"); await signsInOn(work, "phone-1");
+let a = await about("work@boomerangideas.com"), o = await about("private@example.net");
+ok(a.empty === true && Number(a.own_stars) === 0 && Number(a.also_on_older) === 1 && a.older_account === "private@example.net", "two addresses, one phone: the newer account is empty, its star is the older one's");
+ok(o.empty === false && Number(o.own_stars) === 1 && o.moderator === true, "… and the older one, with the star and the right, is not");
+await signsInOn(work, "phone-2");
+ok((await about("work@boomerangideas.com")).empty === true, "a second phone linked at sign-in, no star on it: still empty");
+await db.exec(`insert into dm.dm_token_links (token_a, token_b, method) values ('phone-2', 'phone-3', 'fingerprint')`); await star("phone-3", "2026-10-01");
+a = await about("work@boomerangideas.com");
+ok(a.empty === false && Number(a.own_stars) === 1, "a star only the newer account can see, also over a joined phone: NOT empty, so nothing is lost by deleting");
+await signsInOn(old, "phone-2");
+a = await about("work@boomerangideas.com"); o = await about("private@example.net");
+ok(a.empty === true && Number(o.own_stars) === 2, "the older address signs in on that phone: it holds both stars, the newer account is empty");
+const lone = await person(6, "new@boomerang.ai", "2026-12-23"); await signsInOn(lone, "phone-9"); await star("phone-9", "2026-12-04");
+ok((await about("new@boomerang.ai")).empty === false, "a colleague's only account with a star is never called empty");
+
+// deleting the empty one, as the delete-account function does it: links, then the account
+const starRows = async () => Number((await db.query(`select count(*)::int n from dm.dm_stars`)).rows[0].n), had = await starRows();
+await db.query(`delete from dm.dm_identities where user_id = $1`, [work]); await db.query(`delete from auth.users where id = $1`, [work]);
+o = await about("private@example.net");
+ok(await starRows() === had && Number(o.own_stars) === 2 && o.moderator === true, "the empty account deleted: every star and the moderator right are still on the older one");
+
+let [counts] = await parts();
+ok(counts.length === 4 && counts.filter(x => !x.nothing_lost).every(x => ["accounts", "linked phones"].includes(x.what)), "count: no star and no moderator lost");
+await db.exec(`delete from dm.dm_admins`);
 [counts] = await parts();
-ok(counts.filter(x => !x.nothing_lost).map(x => x.what).sort().join() === "accounts,moderators", "copy: a lost account and a lost moderator are noticed");
+ok(counts.find(x => x.what === "moderators").nothing_lost === false, "count: a lost moderator is noticed");
 
 // guard: 005 missing → 006 refuses, moves nothing
 const fresh = new PGlite();
