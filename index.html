@@ -603,6 +603,7 @@ body.site .acct .btn{min-height:44px; display:inline-flex; align-items:center; j
 .c-date .tr{font-weight:800; font-size:1.05rem; color:var(--blue); margin-top:2px;}
 .c-date .og{font-size:.82rem; margin-top:6px;}
 .c-band .acts{display:flex; flex-direction:column; gap:6px; align-items:flex-start;}
+.c-band .btn.ghost{background:transparent; color:#fff; box-shadow:inset 0 0 0 2px #fff; min-height:48px; padding:13px 26px;}
 .c-band .btn.white{background:#fff; color:var(--blue); box-shadow:0 4px 0 rgba(0,0,0,.25); min-height:48px; padding:13px 26px;}
 .c-sec{margin-top:30px;}
 .c-one{font-weight:800; font-size:1.1rem; margin:10px 0 0;}
@@ -3061,7 +3062,7 @@ var qrcode = function() {
    Engine carried over from the noeggi-kahoot wedding app: timer,
    speed scoring, streak bonus, i18n, synthesized offline audio.
    ================================================================== */
-const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 05.12.2026 15:19"};
+const CFG = {"supabaseUrl":"https://bvglvdcndhqrvpnghrkp.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2Z2x2ZGNuZGhxcnZwbmdocmtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NzI1NTEsImV4cCI6MjEwMzI0ODU1MX0.KbfEhfxMpgpngP9iJQRqnmyF8hoiNo9vUJN3-c-k05Q","supabaseSchema":"dm","build":"build 22.12.2026 10:32"};
 const SUPA_URL = CFG.supabaseUrl || "";
 const SUPA_KEY = CFG.supabaseAnonKey || "";
 
@@ -5893,9 +5894,22 @@ function splitSessions(){
   const rest = ids.filter(id=>id!==hero).sort((a,b)=>{
     const ua = isUpcoming(a), ub = isUpcoming(b);
     return (ub - ua) || byDateDesc(a,b);
-  });
+  }).map(id=>({ id, date:registry[id].date }));
+  const runs = heldRuns(ids);
+  // a repeated session: its earlier dates sit among the past ones, newest first
+  for(const r of runs){
+    const at = rest.findIndex(x=>!(x.date && x.date >= todayISO()) && String(x.date||"") < r.date);
+    rest.splice(at < 0 ? rest.length : at, 0, r);
+  }
   return { hero, heroNext, rest };
 }
+/* A session that runs again keeps one id (one quiz, one star QR): «date» is the next or latest
+   run, «held» lists the earlier ones. Each earlier run is its own entry among the past sessions
+   and opens the session page as it was on that day (&run=<date>). */
+function heldRuns(ids){
+  return ids.flatMap(id=>(registry[id].held || []).filter(d=>d < todayISO() && d !== registry[id].date).map(date=>({ id, date, run:date })));
+}
+const sessionHref = r => "?view=session&amp;id=" + encodeURIComponent(r.id) + (r.run ? "&amp;run=" + encodeURIComponent(r.run) : "");
 function longDate(iso){
   if(!iso) return st().noDate;
   const d = new Date(iso + "T12:00:00");
@@ -6109,6 +6123,7 @@ function myDmHeroHtml(){
         <p class="sub" id="herotag"></p>
         <div class="acts">
           <a class="btn" href="${href}">${esc(st().openSession)}</a>
+          ${heroNext && registry[hero].url ? `<a class="btn ghost" href="${esc(registry[hero].url)}" target="_blank" rel="noopener">${esc(pt().signUp)} ↗</a>` : ""}
           ${mod ? `<a class="btn ghost" href="${href}#run">${esc(st().runH)}</a>` : ""}
         </div>
       </div>
@@ -6122,15 +6137,15 @@ function myDmHeroTag(){
 function earlierHtml(){
   const { rest } = splitSessions();
   if(!rest.length) return "";
-  return `<div><h2>${esc(rest.every(id=>!isUpcoming(id)) ? st().earlier : st().more)}</h2>
+  return `<div><h2>${esc(rest.every(r=>r.run || !isUpcoming(r.id)) ? st().earlier : st().more)}</h2>
     <div class="rowlist">${rest.map(rowItem).join("")}</div></div>`;
 }
 
-function rowItem(id){
-  const s = registry[id];
-  const tags = (s.draft ? `<span class="tag draft">Draft</span>` : "") + (isUpcoming(id) ? `<span class="tag next">${esc(st().nextSession)}</span>` : "");
-  return `<a class="rowitem" href="?view=session&amp;id=${encodeURIComponent(id)}">${thumb(id, 2)}
-    <span><b>${esc(L(s.title) || id)}</b><span class="meta">${esc(pillarLine(id))} · ${esc(longDate(s.date))}</span>
+function rowItem(r){
+  const id = r.id, s = registry[id];
+  const tags = (s.draft ? `<span class="tag draft">Draft</span>` : "") + (!r.run && isUpcoming(id) ? `<span class="tag next">${esc(st().nextSession)}</span>` : "");
+  return `<a class="rowitem" href="${sessionHref(r)}">${thumb(id, 2)}
+    <span><b>${esc(L(s.title) || id)}</b><span class="meta">${esc(pillarLine(id))} · ${esc(longDate(r.date))}</span>
     ${tags ? `<span class="chipline">${tags}</span>` : ""}</span><span class="go" aria-hidden="true">›</span></a>`;
 }
 
@@ -6142,41 +6157,41 @@ function rowItem(id){
    Next and coming-up dates: packs/sessions.json (sessions with a topic; time, room, cases)
    plus packs/dates.json (planned dates without a topic yet). Nothing about a date is written here. */
 const POSTER_T = {
- en:{ join:"Join the conversation", thisDay:wd=>"this " + wd, today:"today", topicTbc:"Topic to follow",
-  timeTbc:"Time and room to follow", room:"room", rhythm:"First Friday of every month",
+ en:{ join:"Join the conversation", thisDay:wd=>"this " + wd, today:"today", topicTbc:"Topic to follow", dateTbc:"Date to follow", signUp:"Sign up at Impact Hub",
+  timeTbc:"Time and room to follow", room:"room", rhythm:"Usually the first Friday of the month",
   open:"Open to all Impact Hub members and guests", save:"Save the date",
   what:"What happens", one:"Democracy is more than voting day. Let’s talk about it.",
-  where:"First Friday of every month at Impact Hub Zürich.",
+  where:"Usually the first Friday of the month at Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"On the day: scan the QR code on the slides.",
   cases:"Real cases", disc:"Discussion", discWhat:"Together, in the room.",
   soon:"Coming up", past:"Past topics",
   pause:"Pause", play:"Play", slogans:"Slogans", slogan:(i,n)=>`Slogan ${i} of ${n}`,
   saved:"Calendar file downloaded: open it to add the date." },
- de:{ join:"Diskutier mit", thisDay:wd=>"diesen " + wd, today:"heute", topicTbc:"Thema folgt",
-  timeTbc:"Zeit und Raum folgen", room:"Raum", rhythm:"Jeden ersten Freitag im Monat",
+ de:{ join:"Diskutier mit", thisDay:wd=>"diesen " + wd, today:"heute", topicTbc:"Thema folgt", dateTbc:"Datum folgt", signUp:"Beim Impact Hub anmelden",
+  timeTbc:"Zeit und Raum folgen", room:"Raum", rhythm:"Meist am ersten Freitag im Monat",
   open:"Offen für alle Mitglieder und Gäste des Impact Hub", save:"Termin speichern",
   what:"Was passiert", one:"Demokratie ist mehr als der Abstimmungssonntag. Reden wir darüber.",
-  where:"Jeden ersten Freitag im Monat im Impact Hub Zürich.",
+  where:"Meist am ersten Freitag im Monat im Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"Am Tag selbst: QR-Code auf den Folien scannen.",
   cases:"Echte Fälle", disc:"Diskussion", discWhat:"Gemeinsam, im Raum.",
   soon:"Demnächst", past:"Frühere Themen",
   pause:"Pause", play:"Abspielen", slogans:"Slogans", slogan:(i,n)=>`Slogan ${i} von ${n}`,
   saved:"Kalenderdatei geladen: öffnen, um den Termin einzutragen." },
- fr:{ join:"Rejoins la discussion", thisDay:wd=>"ce " + wd, today:"aujourd’hui", topicTbc:"Thème à venir",
-  timeTbc:"Heure et salle à venir", room:"salle", rhythm:"Le premier vendredi de chaque mois",
+ fr:{ join:"Rejoins la discussion", thisDay:wd=>"ce " + wd, today:"aujourd’hui", topicTbc:"Thème à venir", dateTbc:"Date à venir", signUp:"S’inscrire via l’Impact Hub",
+  timeTbc:"Heure et salle à venir", room:"salle", rhythm:"En général le premier vendredi du mois",
   open:"Ouvert à tous les membres et invités de l’Impact Hub", save:"Noter la date",
   what:"Au programme", one:"La démocratie, c’est plus que le jour du vote. Parlons-en.",
-  where:"Le premier vendredi de chaque mois à l’Impact Hub Zürich.",
+  where:"En général le premier vendredi du mois à l’Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"Le jour même : scanne le code QR sur les diapositives.",
   cases:"Cas réels", disc:"Discussion", discWhat:"Ensemble, dans la salle.",
   soon:"Prochainement", past:"Thèmes passés",
   pause:"Pause", play:"Lecture", slogans:"Slogans", slogan:(i,n)=>`Slogan ${i} sur ${n}`,
   saved:"Fichier calendrier téléchargé : ouvre-le pour ajouter la date." },
- it:{ join:"Unisciti alla discussione", thisDay:wd=>"questo " + wd, today:"oggi", topicTbc:"Tema in arrivo",
-  timeTbc:"Orario e sala in arrivo", room:"sala", rhythm:"Il primo venerdì di ogni mese",
+ it:{ join:"Unisciti alla discussione", thisDay:wd=>"questo " + wd, today:"oggi", topicTbc:"Tema in arrivo", dateTbc:"Data in arrivo", signUp:"Iscriviti tramite Impact Hub",
+  timeTbc:"Orario e sala in arrivo", room:"sala", rhythm:"Di solito il primo venerdì del mese",
   open:"Aperto a tutti i soci e agli ospiti dell’Impact Hub", save:"Segna la data",
   what:"Cosa succede", one:"La democrazia è più del giorno del voto. Parliamone.",
-  where:"Il primo venerdì di ogni mese all’Impact Hub Zürich.",
+  where:"Di solito il primo venerdì del mese all’Impact Hub Zürich.",
   quiz:"Quiz", quizWhat:"Il giorno stesso: scansiona il codice QR sulle slide.",
   cases:"Casi reali", disc:"Discussione", discWhat:"Insieme, in sala.",
   soon:"Prossimamente", past:"Temi passati",
@@ -6206,19 +6221,20 @@ function plannedDates(){
   if(!datesCache) datesCache = loadJSON("packs/dates.json").then(d=>Array.isArray(d && d.planned) ? d.planned : []).catch(()=>[]);
   return datesCache;
 }
-/* upcoming = sessions with a topic and a date today or later, plus planned dates not taken by one */
+/* upcoming = sessions with a topic and a date today or later, plus confirmed dates (with their Impact Hub
+   page) not taken by one. A date nobody confirmed is never shown: the band then says «Date to follow». */
 function posterDates(planned){
   const ids = siteSessions().filter(id=>!registry[id].draft);
   const withTopic = ids.filter(isUpcoming).map(id=>{
     const s = registry[id];
-    return { id, date:s.date, time:s.time || "", room:s.room || "", minutes:s.minutes || 0, title:L(s.title) || id, cases:L(s.cases), question:L(s.question), note:"" };
+    return { id, date:s.date, time:s.time || "", room:s.room || "", minutes:s.minutes || 0, title:L(s.title) || id, cases:L(s.cases), question:L(s.question), url:s.url || "", note:"" };
   });
   const taken = new Set(withTopic.map(x=>x.date)), today = todayISO();
-  const free = planned.filter(p=>p && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && p.date >= today && !taken.has(p.date))
-    .map(p=>({ id:"", date:p.date, time:p.time || "", room:p.room || "", minutes:p.minutes || 0, title:"", cases:"", question:"", note:L(p.note) }));
+  const free = planned.filter(p=>p && p.url && /^\d{4}-\d{2}-\d{2}$/.test(p.date) && p.date >= today && !taken.has(p.date))
+    .map(p=>({ id:"", date:p.date, time:p.time || "", room:p.room || "", minutes:p.minutes || 0, title:"", cases:"", question:"", url:p.url, note:L(p.note) }));
   const up = withTopic.concat(free).sort((a,b)=>a.date.localeCompare(b.date));
-  const byDateDesc = (a,b)=>String(registry[b].date||"").localeCompare(String(registry[a].date||""));
-  const past = ids.filter(id=>!isUpcoming(id)).sort(byDateDesc);
+  const past = ids.filter(id=>!isUpcoming(id)).map(id=>({ id, date:registry[id].date })).concat(heldRuns(ids))
+    .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   return { next:up[0] || null, later:up.slice(1), past };
 }
 const isoDay = iso => new Date(iso + "T12:00:00");
@@ -6254,17 +6270,18 @@ async function renderPoster(){
   let reduce = false; try{ reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
   if(poster.paused === null) poster.paused = reduce;      // less motion: still until the visitor presses Play
   const P = pt(), { next:n, later, past } = posterDates(planned);
-  const title = n ? (n.title ? [n.title, relDay(n.date)].filter(Boolean).join(" ") : st().nextSession) : "";
-  const band = n ? `<section class="c-band" aria-label="${esc(st().nextSession)}">
+  const title = n ? (n.title ? [n.title, relDay(n.date)].filter(Boolean).join(" ") : st().nextSession) : st().nextSession;
+  const band = `<section class="c-band" aria-label="${esc(st().nextSession)}">
       <div class="c-hd"><div class="jc">${esc(P.join)}</div><h2 class="t">${esc(title)}</h2></div>
-      <div class="c-q">${n.question ? `<p class="q">${qHtml(n.question)}</p>${n.cases ? `<p class="q cs">${esc(n.cases)}</p>` : ""}`
-        : `<p class="q" id="ctag">${n.id ? "" : esc(P.topicTbc) + "."}</p>`}</div>
+      <div class="c-q">${n && n.question ? `<p class="q">${qHtml(n.question)}</p>${n.cases ? `<p class="q cs">${esc(n.cases)}</p>` : ""}`
+        : `<p class="q" id="ctag">${n && n.id ? "" : esc(P.topicTbc) + "."}</p>`}</div>
       <div class="c-dt">
-        <div class="c-date"><div class="d">${esc(shortDay(n.date))}</div><div class="tr">${esc(timeRoom(n))}</div>
+        <div class="c-date"><div class="d">${esc(n ? shortDay(n.date) : P.dateTbc)}</div>${n ? `<div class="tr">${esc(timeRoom(n))}</div>` : ""}
           <div class="og">${esc(P.rhythm)} · ${esc(P.open)}</div></div>
-        <div class="acts"><button class="btn white" id="csave" type="button">${esc(P.save)}</button>
-          <span class="sr" role="status" aria-live="polite" id="csavelive"></span></div>
-      </div></section>` : `<p class="sub" style="margin-top:16px">${esc(st().noneYet)}</p>`;
+        ${n ? `<div class="acts">${n.url ? `<a class="btn white" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(P.signUp)} ↗</a>` : ""}
+          <button class="btn ${n.url ? "ghost" : "white"}" id="csave" type="button">${esc(P.save)}</button>
+          <span class="sr" role="status" aria-live="polite" id="csavelive"></span></div>` : ""}
+      </div></section>`;
   const how = `<section class="c-sec"><h3>${esc(P.what)}</h3>
       <p class="c-one">${esc(P.one)}</p><p class="c-where">${esc(P.where)}</p>
       <div class="c-how">
@@ -6275,11 +6292,11 @@ async function renderPoster(){
   const soon = later.length ? `<section class="c-sec"><h3>${esc(P.soon)}</h3><div class="c-soon">${later.map(x=>
       x.id ? `<a href="?view=session&amp;id=${encodeURIComponent(x.id)}"><b>${esc(shortDay(x.date))}</b><span>${esc(x.title)}</span></a>`
            : `<div><b>${esc(shortDay(x.date))}</b><span>${x.note ? esc(x.note) + ". " : ""}${esc(P.topicTbc)}</span></div>`).join("")}</div></section>` : "";
-  const pastHtml = past.length ? `<section class="c-sec"><h3>${esc(P.past)}</h3><div class="c-past">${past.map(id=>{
-      const s = registry[id], pl = PILLAR_EMOJI[s.pillar] || "";
-      return `<a class="c-pcard" href="?view=session&amp;id=${encodeURIComponent(id)}">
+  const pastHtml = past.length ? `<section class="c-sec"><h3>${esc(P.past)}</h3><div class="c-past">${past.map(r=>{
+      const id = r.id, s = registry[id], pl = PILLAR_EMOJI[s.pillar] || "";
+      return `<a class="c-pcard" href="${sessionHref(r)}">
         <img src="assets/thumbs/${encodeURIComponent(id)}-2.jpg" alt="" loading="lazy" onerror="this.remove()">
-        <span class="bd"><b>${esc(L(s.title) || id)}</b><span class="meta">${pl ? pl + "&nbsp; " : ""}${esc(longDate(s.date))}</span>
+        <span class="bd"><b>${esc(L(s.title) || id)}</b><span class="meta">${pl ? pl + "&nbsp; " : ""}${esc(longDate(r.date))}</span>
         <span class="why" data-bl="${esc(id)}" hidden><b>${esc(st().bottomLine)}</b><span></span></span></span></a>`;
     }).join("")}</div></section>` : "";
   app.innerHTML = `${oneBar()}
@@ -6303,9 +6320,9 @@ async function renderPoster(){
     if(tag && x && x.tag) tag.textContent = x.tag;
     if(cs && !cs.textContent) cs.textContent = x && x.tag ? x.tag : "";
   });
-  past.forEach(id=>takeHome(id).then(x=>{
-    const el = phase === "site-home" && app.querySelector(`[data-bl="${CSS.escape(id)}"]`);
-    if(el && x && x.bottom){ el.lastElementChild.innerHTML = x.bottom; el.hidden = false; }
+  new Set(past.map(r=>r.id)).forEach(id=>takeHome(id).then(x=>{
+    if(phase !== "site-home" || !x || !x.bottom) return;
+    app.querySelectorAll(`[data-bl="${CSS.escape(id)}"]`).forEach(el=>{ el.lastElementChild.innerHTML = x.bottom; el.hidden = false; });
   }));
 }
 function setSlogan(i, fade){
@@ -6379,7 +6396,7 @@ function icsFor(n, tag){
     when = [`DTSTART;VALUE=DATE:${ymd}`, `DTEND;VALUE=DATE:${nd.toISOString().slice(0,10).replace(/-/g, "")}`];
   }
   const room = n.room ? P.room.charAt(0).toUpperCase() + P.room.slice(1) + " " + n.room + ", " : "";
-  const about = [tag || (n.id ? "" : P.topicTbc + "."), m ? "" : P.timeTbc + ".", P.open + ".", link].filter(Boolean).join("\n");
+  const about = [tag || (n.id ? "" : P.topicTbc + "."), m ? "" : P.timeTbc + ".", P.open + ".", n.url, link].filter(Boolean).join("\n");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Democracy Matters//dmatters.org//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     ...(m ? ZRH.lines : []),
     "BEGIN:VEVENT", `UID:dm-${n.id || "session"}-${ymd}@dmatters.org`, `DTSTAMP:${stampNow}`, ...when,
@@ -6405,16 +6422,20 @@ async function renderSessionPage(id){
     app.innerHTML = `${oneBar()}${back}<h1>${esc(S.notFound)}</h1>`;
     return bindSiteBar();
   }
-  const mod = siteRole === "moderator";
+  // an earlier run of a session that is on again: that day's page, everything open, nothing to run
+  const run = (s.held || []).includes(params.get("run")) && params.get("run") < todayISO() ? params.get("run") : "";
+  const next = !run && isUpcoming(id), date = run || s.date;
+  const mod = siteRole === "moderator" && !run;
   const [take, info] = await Promise.all([takeHome(id), mod ? kitInfo(id) : null]);
   if(phase !== "site-session" || siteId !== id) return;
   if(location.hash === "#readon") readOpen = true;
-  const later = !!s.date && s.date > todayISO();          // before the day: no quiz answers, no slides yet
+  const later = !!date && date > todayISO();          // before the day: no quiz answers, no slides yet
   const li = (href, ic, title, what, fmt, blank) => `<li><a href="${esc(href)}"${blank ? ` target="_blank" rel="noopener"` : ""}>
       <span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(title)}</b>${what ? `<span class="w">${esc(what)}</span>` : ""}</span>
       <span class="go" aria-hidden="true">${fmt ? `<span class="fmt">${fmt}</span>` : "›"}</span></a></li>`;
   const everyone = `<ul class="slist">
-      ${later || isUpcoming(id) ? `<li><span class="li"><span class="ic" aria-hidden="true">▦</span><span><b>${esc(S.joinQuiz)}</b><span class="w">${esc(S.joinWhat)}</span></span></span></li>` : ""}
+      ${next && s.url ? li(s.url, "✍️", pt().signUp, timeRoom(s), "↗", true) : ""}
+      ${later || next ? `<li><span class="li"><span class="ic" aria-hidden="true">▦</span><span><b>${esc(S.joinQuiz)}</b><span class="w">${esc(S.joinWhat)}</span></span></span></li>` : ""}
       ${s.materials && !later ? li(pdfPath(id, lang), "📄", S.slides, S.slidesWhat, "PDF", true)
         + li(pdfPath("topic-card-" + id, lang), "🗂", S.topicCard, S.topicCardWhat, "PDF", true) : ""}
     </ul>
@@ -6426,7 +6447,7 @@ async function renderSessionPage(id){
     ${mod ? `<section class="runcard" id="run" aria-labelledby="runh">${runCardHtml(id, info)}</section>` : ""}
     <div class="hero plain">
       <div>
-        <div class="when">${isUpcoming(id) ? esc(S.nextSession) + " · " : ""}${esc(longDate(s.date))}</div>
+        <div class="when">${next ? esc(S.nextSession) + " · " : ""}${esc(longDate(date))}</div>
         <h1 class="h2">${esc(L(s.title) || id)}</h1>
         ${take && take.tag ? `<p class="sub">${esc(take.tag)}</p>` : ""}
         ${pillarLine(id) ? `<p class="rules" style="margin-top:8px">${esc(pillarLine(id))} ★</p>` : ""}
