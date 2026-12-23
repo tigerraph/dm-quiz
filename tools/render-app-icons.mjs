@@ -4,8 +4,7 @@
  *
  * The mark is «Ballot box» (picked by Rafa on 23.12.2026, docs/design-tokens.md); its drawings
  * live in src/mark/. The maskable icon shows it smaller, inside the central 80 % circle, so
- * Android can crop it to any shape. At 16 px the tick of the small drawing blurs, so that size
- * has a simpler one: the slip upright, every edge on a whole pixel.
+ * Android can crop it to any shape. The two tab icons use the small drawing (favicon.svg).
  *
  *   PLAYWRIGHT=~/Claude/Projects/boomerang-web/node_modules/playwright node tools/render-app-icons.mjs
  *
@@ -29,7 +28,7 @@ const ICONS = [
   { file: "apple-touch-icon.png", size: 180, svg: "app-icon" },   // iOS rounds the corners itself
   { file: "icon-maskable-512.png", size: 512, svg: "app-icon", scale: 0.5 / 0.62 },
   { file: "favicon-32.png", size: 32, svg: "favicon", clear: true },
-  { file: "favicon-16.png", size: 16, svg: "favicon-16", clear: true },
+  { file: "favicon-16.png", size: 16, svg: "favicon", clear: true },
 ];
 
 const page = ic => `<!doctype html><html><head><style>
