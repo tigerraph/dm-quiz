@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /*
- * Home Screen icons: the wordmark on the dark ground -> assets/app/*.png
+ * Icons and the link preview: the ballot box on the dark ground -> assets/app/*.png, assets/img/og.png
  *
- * DM has no logo (docs/design-tokens.md): the name set in Poppins ExtraBold is the
- * wordmark, as on assets/img/og.png. The icon stacks it on two lines, white on the
- * dark ground, with the teal accent under it. The maskable icon keeps everything
- * inside the central 80 % circle, so Android can crop it to any shape.
+ * The mark is «Ballot box» (picked by Rafa on 23.12.2026, docs/design-tokens.md); its drawings
+ * live in src/mark/. The maskable icon shows it smaller, inside the central 80 % circle, so
+ * Android can crop it to any shape. The two tab icons use the small drawing (favicon.svg).
  *
  *   PLAYWRIGHT=~/Claude/Projects/boomerang-web/node_modules/playwright node tools/render-app-icons.mjs
  *
@@ -19,27 +18,33 @@ import { createRequire } from "node:module";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const font = readFileSync(join(root, "assets", "fonts", "poppins-800-latin.woff2")).toString("base64");
+const svg = name => readFileSync(join(root, "src", "mark", name + ".svg"), "utf8");
+const GROUND = "#1B2329";
 
-// size: output px; pad: share of the edge kept empty on each side (maskable needs ~10 % + the circle)
+// size: output px; scale: how large the drawing sits on the ground (1 = as drawn); clear: transparent corners
 const ICONS = [
-  { file: "icon-512.png", size: 512, pad: 0.12 },
-  { file: "icon-192.png", size: 192, pad: 0.12 },
-  { file: "apple-touch-icon.png", size: 180, pad: 0.12 },   // iOS rounds the corners itself
-  { file: "icon-maskable-512.png", size: 512, pad: 0.22 },
-  { file: "favicon-32.png", size: 32, pad: 0.04, short: true },
+  { file: "icon-512.png", size: 512, svg: "app-icon" },
+  { file: "icon-192.png", size: 192, svg: "app-icon" },
+  { file: "apple-touch-icon.png", size: 180, svg: "app-icon" },   // iOS rounds the corners itself
+  { file: "icon-maskable-512.png", size: 512, svg: "app-icon", scale: 0.5 / 0.62 },
+  { file: "favicon-32.png", size: 32, svg: "favicon", clear: true },
+  { file: "favicon-16.png", size: 16, svg: "favicon", clear: true },
 ];
 
-const page = ({ size, pad, short }) => `<!doctype html><html><head><style>
+const page = ic => `<!doctype html><html><head><style>
+html,body{margin:0;width:${ic.size}px;height:${ic.size}px;background:${ic.clear ? "transparent" : GROUND};overflow:hidden}
+svg{display:block;width:${ic.size}px;height:${ic.size}px;transform:scale(${ic.scale || 1})}
+</style></head><body>${svg(ic.svg)}</body></html>`;
+
+// the link preview (og:image): the mark over the name
+const preview = `<!doctype html><html><head><style>
 @font-face{font-family:P;font-weight:800;src:url(data:font/woff2;base64,${font}) format('woff2');}
-html,body{margin:0;width:${size}px;height:${size}px;background:#1B2329;overflow:hidden}
-.w{position:absolute;inset:${size * pad}px;display:flex;flex-direction:column;justify-content:center;
-   font-family:P;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.02}
-.w span{display:block;white-space:nowrap}
-.bar{height:${Math.max(2, Math.round(size * 0.035))}px;width:34%;background:#5EB9A9;border-radius:99px;margin-top:${size * 0.05}px}
-</style></head><body><div class="w" id="w">${short
-  ? `<span style="font-size:${size * 0.62}px;text-align:center">D</span>`
-  : `<span id="a">Democracy</span><span id="b">Matters</span><div class="bar"></div>`}</div>
-</body></html>`;
+html,body{margin:0;width:1200px;height:630px;background:${GROUND};overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:P;font-weight:800;line-height:1}
+svg{display:block;height:150px;width:auto}
+p{margin:44px 0 0;color:#5EB9A9;font-size:27px;letter-spacing:.12em;text-indent:.12em}
+h1{margin:34px 0 0;color:#fff;font-size:97px;letter-spacing:-.01em;white-space:nowrap}
+</style></head><body>${svg("mark-on-dark")}<p>THE LEARNING LOOP</p><h1>Democracy Matters</h1></body></html>`;
 
 let pw;
 try {
@@ -50,21 +55,15 @@ try {
 }
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const browser = await pw.chromium.launch(existsSync(chrome) ? { executablePath: chrome } : {});
-mkdirSync(join(root, "assets", "app"), { recursive: true });
-for (const ic of ICONS) {
-  const p = await browser.newPage({ viewport: { width: ic.size, height: ic.size }, deviceScaleFactor: 1 });
-  await p.setContent(page(ic), { waitUntil: "load" });
-  await p.evaluate(async () => {
-    await document.fonts.ready;
-    // fit «Democracy» to the free width; «Matters» takes the same size
-    const w = document.getElementById("w"), a = document.getElementById("a"), b = document.getElementById("b");
-    if (!a) return;
-    a.style.fontSize = b.style.fontSize = "200px";
-    const fs = Math.floor(200 * w.clientWidth / a.scrollWidth);
-    a.style.fontSize = b.style.fontSize = fs + "px";
-  });
-  await p.screenshot({ path: join(root, "assets", "app", ic.file), omitBackground: false });
+async function shoot(html, width, height, file, clear) {
+  const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await p.setContent(html, { waitUntil: "load" });
+  await p.evaluate(() => document.fonts.ready);
+  mkdirSync(dirname(join(root, file)), { recursive: true });
+  await p.screenshot({ path: join(root, file), omitBackground: !!clear });
   await p.close();
-  console.log("assets/app/" + ic.file);
+  console.log(file);
 }
+for (const ic of ICONS) await shoot(page(ic), ic.size, ic.size, "assets/app/" + ic.file, ic.clear);
+await shoot(preview, 1200, 630, "assets/img/og.png");
 await browser.close();

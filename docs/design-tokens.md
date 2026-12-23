@@ -37,9 +37,10 @@ base64-inlined at build, so there is no runtime font request.
   stronger "wrong" signal, that needs a new colour decision.
 - **No confetti, no polaroids.** Stripped with the rest of the wedding skin,
   per the spec.
-- **No logo.** Democracy Matters has no mark of its own. The round «dP» mark in
-  the reference PDFs belongs to another organisation and never goes on a DM
-  surface; the name set in Poppins ExtraBold is the wordmark.
+- **The logo is the ballot box** (picked by Rafa on 23.12.2026): a slip with a tick
+  over a box, cream and green on the dark ground, drawings in `src/mark/`. It stands
+  before the name set in Poppins ExtraBold. The round «dP» mark in the reference
+  PDFs belongs to another organisation and never goes on a DM surface.
 - **The site is «Democracy Matters».** Tab title, link preview (og:title,
   og:image, twitter:title) and the site bar say only that, in every language.
   «Quiz» stays in the teal second word on the quiz game's own screens, where
