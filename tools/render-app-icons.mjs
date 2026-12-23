@@ -11,7 +11,7 @@
  * Needs Playwright, which this repo does not install (see tools/render-thumbs.mjs).
  * The PNGs are committed; run this only when the icon design changes.
  */
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -65,5 +65,7 @@ async function shoot(html, width, height, file, clear) {
   console.log(file);
 }
 for (const ic of ICONS) await shoot(page(ic), ic.size, ic.size, "assets/app/" + ic.file, ic.clear);
+// The slide, handout and role pages name no icon of their own: a browser then asks for these two at the root.
+copyFileSync(join(root, "assets/app/apple-touch-icon.png"), join(root, "apple-touch-icon.png"));   // favicon.ico: made once from src/mark/favicon.svg
 await shoot(preview, 1200, 630, "assets/img/og.png");
 await browser.close();
