@@ -250,7 +250,7 @@ function oneBar(onLogin){
          aria-label="${esc(st().acctLbl(acctName(), starCount()))}"><span class="nm">${esc(acctName())}</span> · <span id="barstars">${starCount()}</span> ★</button>`
     : onLogin ? "" : `<a class="btn ghost small" href="${esc(loginHref())}">${esc(st().signIn)}</a>`;
   return `<header class="sbar">
-    <a class="wordmark" href="./">${esc(t().brand)}</a>
+    <a class="wordmark" href="./">${MARK}${esc(t().brand)}</a>
     <span class="sright">
       <button class="langcycle" id="lc" type="button" aria-label="Language: ${lang.toUpperCase()}" title="${LANGS.map(l=>l.toUpperCase()).join(" / ")}">${lang.toUpperCase()}</button>
       ${right}

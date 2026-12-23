@@ -9,6 +9,7 @@
      offline use, never the database. Icons: tools/render-app-icons.mjs. -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/app/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="My DM">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,7 +19,7 @@
 <!-- Open Graph for link previews (WhatsApp, iMessage, Slack). Must stay above the
      inlined fonts: scrapers read only the first part of the file. No og:url on
      purpose — session links carry ?session=…, and these tags describe the app as
-     a whole. assets/img/og.png is the wordmark on the dark ground. The site is
+     a whole. assets/img/og.png is the mark and the name on the dark ground. The site is
      Democracy Matters (sessions, slides, quiz); «Quiz» names only the game. The
      tab title follows the page and the language at runtime (syncTitle below). -->
 <meta property="og:type" content="website">
@@ -87,6 +88,9 @@ a.iconbtn{display:grid; place-items:center; text-decoration:none; box-sizing:bor
 .wordmark{font-weight:800; letter-spacing:-.005em; white-space:nowrap;
           display:inline-flex; align-items:center; gap:.55em;}
 .wordmark .wm2{color:var(--teal);}
+.wordmark .mk{height:1.9em; width:auto; flex:none;}
+.qhead .wordmark{align-items:baseline;}   /* the name, not the mark, lines up with «Question 1/3» */
+.qhead .wordmark .mk{align-self:center;}
 
 /* ---------- centred screens ---------- */
 .screen{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -1052,11 +1056,13 @@ function renderError(){
 }
 /* The star screens are Curriculum, not Quiz — the passport outlives any
    single quiz session. */
+// the mark «Ballot box» (src/mark/mark-on-dark.svg), before the name in every header
+const MARK = '<svg class="mk" aria-hidden="true" focusable="false" viewBox="8 2 84 90"><path fill="#FDF2D0" fill-rule="evenodd" d="M29.47 50L22.92 12.88Q22.31 9.43 25.76 8.83L64.17 2.05Q67.61 1.45 68.22 4.89L76.18 50ZM33.81 37.4L48.56 47.73L64.79 21.58L56.3 16.3L45.64 33.48L39.54 29.21Z"/><path fill="#A8D272" fill-rule="evenodd" d="M11 56H89A3 3 0 0 1 92 59V68H86V89A3 3 0 0 1 83 92H17A3 3 0 0 1 14 89V68H8V59A3 3 0 0 1 11 56Z"/></svg>';
 function wordmarkHtml(cls, word){
   // word "" = the site itself («Democracy Matters», e.g. the error screen); undefined = the game
   const w = word === undefined ? t().quiz : word;
   return `<div class="kicker ${cls||""}"><span class="wordmark">`
-       + `${esc(t().brand)}${w ? ` <span class="wm2">${esc(w)}</span>` : ""}</span></div>`;
+       + `${MARK}${esc(t().brand)}${w ? ` <span class="wm2">${esc(w)}</span>` : ""}</span></div>`;
 }
 
 function langPills(){

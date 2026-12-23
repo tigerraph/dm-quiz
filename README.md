@@ -119,7 +119,7 @@ Stage 1 of the DM app (pick C, Rafa 05.12.2026; plan in the concept folder). Par
 - `manifest.webmanifest`: name «Democracy Matters», «My DM» under the icon, opens `?view=start`
   (`src/webapp.js`: on a session day that session's join screen, the same address as the beamer QR;
   any other day My DM). Drafts and undated rehearsals never count.
-- Icons: the wordmark on the dark ground (no logo, per `docs/design-tokens.md`), `assets/app/`,
+- Icons: the ballot box on the dark ground (`docs/design-tokens.md`, drawings in `src/mark/`), `assets/app/`,
   rendered by `npm run app-icons` (needs Playwright, see `tools/render-app-icons.mjs`).
 - `sw.js`, the offline shell: keeps the page, the install file, the icons and the packs, network
   first, so the icon opens on a flaky room Wi-Fi and replays and the daily lesson work offline.
